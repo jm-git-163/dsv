@@ -1,0 +1,5 @@
+# 셸 스크립트는 Cloud Shell·리눅스에서 돌므로 항상 LF(윈도우 CRLF 면 bash 문법 오류)
+*.sh text eol=lf
+*.command text eol=lf
+Dockerfile text eol=lf
+.github/workflows/*.yml text eol=lf
