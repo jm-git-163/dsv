@@ -38,7 +38,22 @@ SOURCES = [  # (분류, 제목, 파일)
     ("자습", "프롬프트 자료(zip)", PAD / "prompt.zip"),
     ("자습", "adv-lab 실습(zip)", PAD / "adv-lab.zip"),
     ("2주차", "2주차 실습자료(zip)", PAD / "2주차_실습자료.zip"),
+    # 2026-11-27 추가 자료(Desktop/매치업 강의): 5·6주차 강의안, RAG·LangGraph, 최종.zip(설계문서 11/20 최신판 + 새 문서 3개)
+    ("5주차", "5주차 2차시 파인튜닝·RAG 고도화", DESK / "5주차_2차시_FineTuning_RAG고도화.pdf"),
+    ("5주차", "5주차 3차시 ML 파이프라인 구성", DESK / "5주차_3차시_ML파이프라인_구성.pdf"),
+    ("5주차", "5주차 4차시 ML 파이프라인 운영·거버넌스", DESK / "5주차_4차시_ML파이프라인_운영거버넌스.pdf"),
+    ("6주차", "6주차 1차시 멀티에이전트 최종 아키텍처", DESK / "6주차_1차시_멀티에이전트_최종아키텍처.pdf"),
+    ("6주차", "6주차 2차시 프로젝트 설계 진행", DESK / "6주차_2차시_프로젝트설계진행.pdf"),
+    ("별첨", "RAG·LangGraph·Claude Code 완전정복", DESK / "RAG_LangGraph_ClaudeCode_완전정복.pdf"),
+    ("설계문서", "교수님 설계문서(최종): RFC 강의 반영 생애주기 보강", UNZ / "final" / "CCD_RFC_강의반영_생애주기_보강.pptx"),
+    ("설계문서", "교수님 설계문서(최종): Claude 보안 하네스 아키텍처", UNZ / "final" / "Claude_보안_하네스_아키텍처.pptx"),
+    ("설계문서", "교수님 설계문서(최종): Claude 플랫폼 에이전트 아키텍처", UNZ / "final" / "Claude_플랫폼_에이전트_아키텍처.pptx"),
+    ("내 자료", "내 계획서: 시니어 디지털 안심연습장 프로젝트 계획서", DESK / "시니어_디지털_안심연습장_프로젝트계획서.pptx"),
+    ("내 자료", "내 발표: DSV 시니어 금융사기 대응 훈련 시뮬레이터", DESK / "DSV_시니어_금융사기대응_훈련시뮬레이터.pptx"),
 ]
+# 최종.zip 의 11/20 최신판이 있으면 패들릿 판 대신 쓴다(같은 이름 5개)
+_FINAL = UNZ / "final"
+SOURCES = [(c, t, (_FINAL / f.name) if (c == "설계문서" and (_FINAL / f.name).exists()) else f) for c, t, f in SOURCES]
 TEXT_EXT = {".md", ".txt", ".py", ".json", ".yaml", ".yml", ".sql", ".csv", ".ts", ".tsx", ".js", ".html", ".toml", ".ini", ".cfg", ".sh", ".dockerfile"}
 
 

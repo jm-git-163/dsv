@@ -12,7 +12,7 @@
 변경마다 (기존 PASS 유지 / 새 AC PASS / 깨진 것 / 고친 것)을 `sdd/04_verify/dsv_verify.md`에 적는다. SKIP은 통과가 아니다.
 
 ## AC ↔ 증빙 추적표 (feature spec 에서 자동 생성)
-AC 91개(2026-11-26 집계) — 자동 게이트(proof·e2e) 84 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 64 passed(2026-11-26), 화면 점검 E2E `proof/e2e/s*.py` 46개.
+AC 96개(2026-11-27 집계, v30 드리프트 반영 + 새 AC 5개: AC-DV·DC·DS·PD·LC) — 자동 게이트(proof·e2e) 89 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 72 passed(2026-11-27 proof, 커밋 41e2e1d 기준 — 그 전 커밋 기준은 69), 화면 점검 E2E `proof/e2e/s*.py` 48개(s10~s62).
 
 | AC | 증빙(테스트·E2E·평가) | 자동 게이트 |
 |---|---|---|
@@ -35,7 +35,7 @@ AC 91개(2026-11-26 집계) — 자동 게이트(proof·e2e) 84 · 수동 7(운�
 | AC-H4 | test_ach4 | proof(pytest) test_ach4_grounded_with_source_and_date |
 | AC-H5 | test_ach5, eval '모름' 100% | proof(pytest) test_ach5_not_found_instead_of_guessing |
 | AC-H6 | test_ach6 | proof(pytest) test_ach6_scam_message_high_risk |
-| AC-H7 | test_ach7 | proof(pytest) test_ach7_parallel_and_partial_failure · test_ach7b_structured_error_follows_lecture_d53 |
+| AC-H7 | test_ach7 · 실제 동시 실행·시간 제한 | proof(pytest) test_ach7_parallel_and_partial_failure · test_ach7b_structured_error_follows_lecture_d53 · test_subagents_really_run_in_parallel · test_subagent_timeout_really_cuts |
 | AC-H8 | test_ach8 | proof(pytest) test_ach8_pii_masked_before_agents |
 | AC-H9 | test_ach9 | proof(pytest) test_ach9_handoff_needs_approval |
 | AC-H10 | test_ach10 | proof(pytest) test_ach10_companion_points_to_people |
@@ -70,7 +70,7 @@ AC 91개(2026-11-26 집계) — 자동 게이트(proof·e2e) 84 · 수동 7(운�
 | AC-R1 | tests/test_cards.py::test_hybrid_vector_eval · evals/cards_results.json | proof(pytest) |
 | AC-R2 | tests/test_cards.py::test_a2ui_parts_are_whitelisted_and_phones_official · test_off_topic_gets_no_buttons · proof/e2e/s30_answer_buttons.py | proof(pytest) |
 | AC-P2 | tests/test_cards.py::test_stale_public_info_flagged_after_expiry | proof(pytest) |
-| AC-M1 | proof/e2e/s31_move_cook.py | e2e |
+| AC-M1 | proof/e2e/s53_react_life.py(새 화면: 누르는 걷기 버튼 없음) · s31_move_cook.py(기존 화면) | e2e |
 | AC-C1 | proof/e2e/s31_move_cook.py | e2e |
 | AC-HP | proof/e2e/s32_home_pick.py · tools/ux_audit.py | e2e |
 | AC-V1 | tests/test_tts.py | proof(pytest) |
@@ -98,12 +98,17 @@ AC 91개(2026-11-26 집계) — 자동 게이트(proof·e2e) 84 · 수동 7(운�
 | AC-LF | proof/e2e/s53_react_life.py · s42_react_shell.py | e2e |
 | AC-CH | proof/e2e/s54_react_ansimi_install.py | e2e |
 | AC-PS | proof/e2e/s55_lesson_phone_sim.py · s56_lesson_phone_sim_iphone.py · s48_react_classroom.py | e2e |
-| AC-EX | tests/test_scenarios.py · tests/test_flag_highlight.py · proof/e2e/s43_react_scam.py | proof(pytest) · e2e |
+| AC-EX | tests/test_scenarios.py · tests/test_flag_highlight.py · proof/e2e/s43_react_scam.py · s44_react_smish.py(5문제) | proof(pytest) · e2e |
 | AC-SF | tests/test_scenarios.py (acsf1~acsf4) · proof/e2e/s60_errands.py(번호 입력 칸 없음) | proof(pytest) · e2e |
 | AC-MS | proof/e2e/s57_missions.py · s58_missions_b.py · s46 · s47 | e2e |
 | AC-ER | proof/e2e/s60_errands.py · s47 · s57 | e2e |
-| AC-GM | proof/e2e/s59_dreamstep.py | e2e |
+| AC-GM | proof/e2e/s59_dreamstep.py(v30: 생활 문제만·별 2+α) | e2e |
 | AC-LLM | tests/test_llm.py | proof(pytest) |
 | AC-IN | proof/e2e/s54_react_ansimi_install.py | e2e |
 | AC-PV | tests/test_helper.py::test_question_never_travels_in_url · proof/e2e/s42_react_shell.py | proof(pytest) · e2e |
 | AC-TR | proof/e2e/s45_react_promise.py | e2e |
+| AC-DV | proof/e2e/s56_lesson_phone_sim_iphone.py · s55_lesson_phone_sim.py · s48_react_classroom.py(브라우저 정보 짐작은 코드 확인만) | e2e |
+| AC-DC | tests/test_collect_welfare.py(5개) · proof/e2e/s62_welfare_latest.py | proof(pytest) · e2e |
+| AC-DS | proof/e2e/s61_daily_saying.py | e2e |
+| AC-PD | proof/e2e/s53_react_life.py | e2e |
+| AC-LC | proof/e2e/s44_react_smish.py · s59_dreamstep.py · s42_react_shell.py(연습 탭 순서는 E2E 없음) | e2e |

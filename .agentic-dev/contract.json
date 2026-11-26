@@ -16,7 +16,7 @@
   "cards_eval": "evals/cards_results.json"
  },
  "integrations": {
-  "llm": "Azure OpenAI (Managed Identity)",
+  "llm": "Claude (ANTHROPIC_API_KEY, default claude-opus-5-5, effort low) -> Azure OpenAI (key or Managed Identity) -> scripted fallback (app/llm.py, AC-LLM)",
   "hosting": "App Service for Containers",
   "3d": "Marble splats via Spark (non-commercial demo)"
  },

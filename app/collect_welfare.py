@@ -4,7 +4,7 @@
   GET https://apis.data.go.kr/B554287/NationalWelfareInformationsV001/NationalWelfarelistV001
   필수: serviceKey · callTp=L · pageNo · numOfRows(≤500) · srchKeyCode(001 제목) / 선택: age(나이)
   응답(XML): wantedList > totalCount · resultCode · servList*(servId · servNm · servDgst · servDtlLink · jurMnofNm · rprsCtadr · sprtCycNm · srvPvsnNm · onapPsbltYn ...)
-웹페이지를 긁지 않고 공식 Open API만 쓴다(약관). 인증키는 사람이 공공데이터포털에서 발급해 환경 변수 DATA_GO_KR_KEY 에 넣는다(코드·이미지에 넣지 않음).
+웹페이지를 긁지 않고 공식 Open API만 쓴다(약관). 인증키는 사람이 공공데이터포털에서 발급해 환경 변수 DATA_GO_KR_API_KEY(강의 표준 이름)에 넣는다(코드·이미지에 넣지 않음).
 
   브론즈: <data>/raw/welfare/<YYYYMMDD>.xml   받은 그대로(같은 날 다시 받으면 덮어씀 — 멱등)
   실버  : 필수 칸 검사 · 공백 정리 · servId 중복 제거 · 상세 링크는 복지로 주소만 허용 · 이상한 줄은 dropped 로 기록
@@ -48,7 +48,8 @@ def data_dir() -> pathlib.Path:
 
 
 def key() -> str:
-    return os.getenv("DATA_GO_KR_KEY", "").strip()
+    """강의 실습 환경 변수 이름(DATA_GO_KR_API_KEY)이 기본. 예전 이름(DATA_GO_KR_KEY)도 받는다."""
+    return (os.getenv("DATA_GO_KR_API_KEY") or os.getenv("DATA_GO_KR_KEY") or "").strip()
 
 
 class CollectError(RuntimeError):

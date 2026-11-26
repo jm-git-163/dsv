@@ -1,4 +1,42 @@
 # ADR-002 AKS 대신 App Service(컨테이너)
-- 상황: 1인 개발, 3일 일정. 쿠버네티스 운영 역량·시간이 없다.
-- 결정: ACR + App Service for Containers(S1). 배포 슬롯(DEV→PROD swap), /healthz 상태 검사, 관리 ID, Application Insights.
-- 한계: 세션 상태가 메모리에 있고 DB가 SQLite라 다중 인스턴스 확장은 ARR 선호도(기본 켜짐)에 의존한다. 확장이 필요해지면 Azure SQL/Redis로 옮긴다.
+- 상태: accepted(2026-11-26 실제 배포로 확인) · 결정자: 1인 개발자 · 관련 AC: AC-10(스모크 실패 시 되돌림), AC-03(p95 3초) · 관련 문서: `08_nonfunctional/capacity.md`, `05_operate/01_runbooks/app.md`
+
+## 맥락
+- 워크로드: FastAPI 컨테이너 1개(`Dockerfile`), GPU 없음(AI는 외부 API — Claude 또는 Azure OpenAI, `app/llm.py`). 모델 서빙을 직접 하지 않는다.
+- 트래픽: 복지관 수업 1회 30명 동시 → 약 2 RPS, 발표 피크 20 VU(`capacity.md`). 상시·예측 가능한 낮은 부하.
+- 상태: 대화 세션은 서버 메모리, 연습 기록은 SQLite(`/home/data/play.db`, `deploy/azure_deploy.sh` 앱 설정). 즉 **상태가 있는** 단일 인스턴스 앱이다.
+- 운영 역량: 1인 개발, 일정 3일, 쿠버네티스 운영 경험 없음.
+- 배포 요구: 새 버전을 먼저 확인하고 바꾸기·되돌리기(AC-10), 관리 ID로 이미지 받기(키 없는 연결).
+
+## 결정
+ACR + App Service for Containers(Linux S1 1대)에 배포 슬롯(DEV → PROD swap), `/healthz` 상태 검사, 관리 ID(AcrPull), Application Insights 리소스를 쓴다.
+
+## 근거
+- 비례성(4주 2차시 p.11 축3): "모델 1~2개·K8s 운영 경험이 부족하면 매니지드 대안부터 — AKS를 고르면 기각 사유를 ADR에 남긴다." 우리는 모델 서빙 0개, K8s 경험 0이다.
+- 호스팅 결정 트리(1주 1차시 p.25): GPU 불필요 → VM·AKS GPU 노드풀 탈락. 트래픽이 상시·예측 가능 → App Service(오토스케일). K8s 운영 경험 부족 → PaaS.
+- 배포 슬롯이 AC-10(스모크 실패 시 되돌림)을 스크립트 한 줄(`az webapp deployment slot swap`)로 해결한다(`deploy/release.sh`).
+- `/home` 영구 저장소(`WEBSITES_ENABLE_APP_SERVICE_STORAGE=true`)에 SQLite를 두면 재시작해도 기록이 남는다 — 외부 DB 없이 시작할 수 있다.
+
+### 호스팅 4안 비교 (1주 1차시 p.24 '호스팅 대안 4종'을 이 앱에 대입)
+| 기준 | VM | **App Service(컨테이너)** | Container Apps | AKS |
+|---|---|---|---|---|
+| 비용(구조) | VM 상시 과금 + 디스크·공인 IP. 패치·백업 시간 비용 | 플랜(S1) 1대 상시 과금. DEV 슬롯은 같은 플랜 자원을 나눠 씀(플랜을 하나 더 만들지 않음) | 사용량 과금, scale-to-zero로 유휴 비용 감소 | 노드 VM 상시 과금(최소 노드 수) + 운영 인력 시간 |
+| 운영 부담 | 최고 수준(OS 패치·런타임·확장·가용성 직접) | 낮음(플랫폼이 OS·런타임 관리) | 낮음 | 가장 높음(노드풀·업그레이드·인그레스·보안 운영) |
+| 배포 슬롯(확인 → 교체 → 되돌리기) | 없음(직접 구성) | **있음**(S1 이상, DEV → PROD swap, swap back) | 슬롯 없음, 리비전 단위 트래픽 분할 | 없음(롤링·카나리를 직접 구성) |
+| 상태 저장(메모리 세션 + SQLite) | 디스크에 그대로 가능, 단 1대 | `/home` 영구 저장소에 SQLite 유지, 세션은 ARR 선호도(기본 켜짐) | 컨테이너 로컬 상태는 재시작·축소 때 유실 → 외부 저장소 필요 | PVC·외부 DB 필요 |
+| 스케일 | 수동 또는 VMSS 별도 구성 | 수동·자동 확장 규칙(S1), 단 상태 때문에 1대 유지가 현실적 | KEDA 기반 이벤트 스케일·0까지 축소 | HPA·KEDA 세밀 제어 |
+| 이 앱에 맞나 | GPU·자체 모델이 없어서 이득 없음 | **맞음**: 슬롯이 AC-10을 그대로 해결, 상태를 그대로 둘 수 있음 | 부분: 간헐 트래픽엔 싸지만 SQLite·메모리 세션을 먼저 옮겨야 함 | 과설계 |
+
+> 금액(원/월)은 Azure 가격표로 확인해야 한다 — 이 저장소에는 실측 청구 금액이 없다(대조표 #121 '금액 계산 없음').
+
+## 기각 대안
+| 대안 | 기각 사유 | 다시 검토할 조건 |
+|---|---|---|
+| AKS | 모델 서빙 0개·K8s 운영 경험 0인데 운영 부담이 가장 크다(비례성 위반). 3일 일정 안에 노드풀·인그레스·업그레이드를 운영할 수 없다 | 자체 모델(vLLM 등)·GPU 추론을 여러 개 같이 운영하거나 여러 팀이 플랫폼을 공유할 때 |
+| Container Apps | 슬롯 대신 리비전 트래픽 분할이라 지금의 swap 스크립트(`release.sh`)를 다시 짜야 하고, 메모리 세션·SQLite를 외부 저장소(Redis·Azure SQL)로 먼저 옮겨야 한다 | 상태를 외부로 옮긴 뒤 트래픽이 간헐적·버스트형이라 유휴 비용이 문제가 될 때(scale-to-zero) |
+| VM 단독 | OS 패치·확장·가용성을 직접 운영해야 하고, GPU·자체 모델이 없어서 제어권이 주는 이득이 없다 | 외부 AI API를 쓸 수 없는 데이터 주권 요구가 생겨 자체 호스팅 모델이 필요할 때 |
+
+## 결과
+- 좋아지는 것: 2026-11-26 실제로 v1 배포(`azure_deploy.sh`) → v2를 DEV 슬롯 `/healthz` 확인 뒤 PROD와 swap(`release.sh`)까지 했다(`05_operate/02_delivery_status/README.md`).
+- 감수하는 것: 세션이 메모리, DB가 SQLite라 여러 대로 늘리면 ARR 선호도에 기댄다. S1은 켜 두는 동안 요금이 나간다(발표 뒤 리소스 정리 필요, 대조표 #16).
+- 후속 작업: 수평 확장이 필요해지면 Azure SQL/Redis로 상태를 옮긴 뒤 자동 확장 규칙·Container Apps를 다시 비교한다. 앱 계측(App Insights SDK)은 다음 단계.

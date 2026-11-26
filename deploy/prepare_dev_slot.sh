@@ -10,7 +10,7 @@ az role assignment create --assignee-object-id "$PID" --assignee-principal-type 
    --scope "$(az acr show -n "$ACR" --query id -o tsv)" -o none 2>/dev/null || echo "(AcrPull 권한은 이미 있음)"
 az webapp config set -g "$RG" -n "$APP" --slot dev --generic-configurations '{"acrUseManagedIdentityCreds": true, "healthCheckPath": "/healthz"}' -o none
 # PROD 앱 설정 중 키 종류를 DEV 에 그대로 복사(값은 화면에 찍지 않음)
-for NAME in ELEVENLABS_API_KEY ELEVENLABS_VOICE_ID KAKAO_JS_KEY ANTHROPIC_API_KEY DATA_GO_KR_KEY AZURE_OPENAI_ENDPOINT AZURE_OPENAI_DEPLOYMENT APPLICATIONINSIGHTS_CONNECTION_STRING; do
+for NAME in ELEVENLABS_API_KEY ELEVENLABS_VOICE_ID KAKAO_JS_KEY ANTHROPIC_API_KEY DATA_GO_KR_API_KEY DATA_GO_KR_KEY AZURE_OPENAI_ENDPOINT AZURE_OPENAI_DEPLOYMENT APPLICATIONINSIGHTS_CONNECTION_STRING; do
   V=$(az webapp config appsettings list -g "$RG" -n "$APP" --query "[?name=='$NAME'].value | [0]" -o tsv)
   [ -n "$V" ] && az webapp config appsettings set -g "$RG" -n "$APP" --slot dev --settings "$NAME=$V" -o none && echo "• DEV 에 $NAME 복사"
 done

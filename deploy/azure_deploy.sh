@@ -49,7 +49,7 @@ fi
 # 선택: Claude 로 AI 대답(app/llm.py). 없으면 공식 자료 대본 대사로 동작
 [ -n "${ANTHROPIC_API_KEY:-}" ] && SETTINGS+=(ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY")
 # 선택: 복지 서비스 자동 수집(공공데이터포털 인증키, app/collect_welfare.py). 있으면 서버가 켜질 때·하루마다 /home/data/gold/welfare.json 갱신
-[ -n "${DATA_GO_KR_KEY:-}" ] && SETTINGS+=(DATA_GO_KR_KEY="$DATA_GO_KR_KEY")
+[ -n "${DATA_GO_KR_API_KEY:-}" ] && SETTINGS+=(DATA_GO_KR_API_KEY="$DATA_GO_KR_API_KEY")
 az webapp config appsettings set -g "$RG" -n "$APP" --settings "${SETTINGS[@]}" -o none
 az webapp config set -g "$RG" -n "$APP" --generic-configurations '{"healthCheckPath": "/healthz"}' -o none   # 새 az 에서 --health-check-path 가 빠짐(2026-11-26 Cloud Shell)
 
