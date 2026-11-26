@@ -20,6 +20,24 @@ STATIC = pathlib.Path(__file__).resolve().parent.parent / "static"
 AI_NOTICE = "이 통화는 연습용입니다. AI가 만든 가상 대화예요. 실제 사람이 아닙니다."
 MAX_TURNS = 12  # agent-loop cap (w1-2 AC-3): never loop forever, end with a structured reason
 
+# 운영 지표(강의 4주차 관측): App Insights 연결 문자열이 있을 때만 OpenTelemetry 로 요청 수·지연·오류를 보낸다(azure-monitor-opentelemetry).
+# 개인정보: 읽어 줄 문장이 주소(?t=)에 실리는 /api/tts 와 상태 확인 /healthz 는 추적에서 뺀다(AC-PV). 패키지가 없거나 실패해도 앱은 그대로 뜬다.
+def _telemetry() -> str:
+    import os
+    if not os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING"):
+        return "off"
+    os.environ.setdefault("OTEL_PYTHON_FASTAPI_EXCLUDED_URLS", "api/tts,healthz")
+    os.environ.setdefault("OTEL_SERVICE_NAME", "dsv-app")
+    try:
+        from azure.monitor.opentelemetry import configure_azure_monitor
+        configure_azure_monitor()
+        return "on"
+    except Exception as e:   # noqa: BLE001 — 계측 실패가 서비스를 멈추면 안 된다
+        logging.getLogger("dsv").warning("telemetry off: %s", type(e).__name__)
+        return "error"
+
+
+TELEMETRY = _telemetry()
 app = FastAPI(title="Dream Safe Village")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
@@ -139,7 +157,7 @@ def public_config():
 
 @app.get("/healthz")
 def healthz():
-    return {"status": "ok", "llm_mode": llm.mode(), "scenarios": len(SCENARIOS)}
+    return {"status": "ok", "llm_mode": llm.mode(), "scenarios": len(SCENARIOS), "telemetry": TELEMETRY}
 
 
 def _sse(ev: dict) -> str:

@@ -179,10 +179,19 @@ def _err(name: str, q: str, category: str, message: str, retryable: bool, legacy
                       "coverageGap": f"{GAP_TEXT.get(name, name)}을(를) 이번 답에 넣지 못했어요"}}
 
 
-async def _safe(name: str, coro, timeout: float = 6.0, q: str = "") -> dict:
+AGENT_TIMEOUT = 6.0   # 서브에이전트 한 개에 주는 시간(초). 넘으면 그 부분만 '늦어요'로 빼고 나머지로 답한다
+
+
+async def _in_thread(fn, q: str, f: dict) -> dict:
+    """서브에이전트 본문은 검색·LLM 호출 같은 '기다리는 동기 작업'이라, 이벤트 루프에서 그대로 돌리면 gather 가 한 줄씩 돈다
+    (2026-11-27 강의 대조에서 발견: 1초짜리 둘이 2초). 작업 줄(스레드)마다 따로 돌려 진짜로 겹치게 하고, wait_for 시간 제한도 실제로 걸리게 한다."""
+    return await asyncio.to_thread(lambda: asyncio.run(fn(q, f)))
+
+
+async def _safe(name: str, coro, timeout: float | None = None, q: str = "") -> dict:
     """서브에이전트 한 개의 실패가 전체 답을 멈추지 않게 감싼다. 매칭 0건(found=False)은 실패가 아니라 성공 응답."""
     try:
-        return await asyncio.wait_for(coro, timeout)
+        return await asyncio.wait_for(coro, AGENT_TIMEOUT if timeout is None else timeout)
     except asyncio.TimeoutError:
         return _err(name, q, "transient", "응답이 늦어요", True)
     except AgentError as e:
@@ -232,8 +241,8 @@ async def run(sid: str, question: str, fail: set[str] | None = None, mode: str =
                 raise AgentError("unavailable", f"{n} 일시 오류", True)
             tasks.append(_safe(n, boom(), q=q))
         else:
-            tasks.append(_safe(n, AGENTS[n](q, f), q=q))
-    results = await asyncio.gather(*tasks)          # independent sub-tasks run in parallel
+            tasks.append(_safe(n, _in_thread(AGENTS[n], q, f), q=q))
+    results = await asyncio.gather(*tasks)          # 서로 다른 작업 줄에서 동시에(시간 = 가장 느린 하나)
     for res in results:
         yield {"type": "result", **res}
     failed = [x["agent"] for x in results if not x["ok"]]

@@ -104,3 +104,17 @@ def test_nl2sql_execution_timeout():
     with _pt.raises(nl2sql.UnsafeSQL, match="timeout"):
         nl2sql.execute(con, heavy, timeout_s=0.2)
     assert nl2sql.execute(con, "SELECT 1 AS a") == [{"a": 1}]   # 평범한 질의는 그대로
+
+
+def test_telemetry_is_optional_and_never_breaks_startup(monkeypatch):
+    """운영 지표(App Insights)는 연결 문자열이 있을 때만 켜지고, 패키지가 없거나 실패해도 앱은 뜬다. TTS·healthz 주소는 추적에서 뺀다(AC-PV)."""
+    import sys
+    from app import main
+    monkeypatch.delenv("APPLICATIONINSIGHTS_CONNECTION_STRING", raising=False)
+    assert main._telemetry() == "off"
+    monkeypatch.setenv("APPLICATIONINSIGHTS_CONNECTION_STRING", "InstrumentationKey=00000000-0000-0000-0000-000000000000")
+    monkeypatch.delenv("OTEL_PYTHON_FASTAPI_EXCLUDED_URLS", raising=False)
+    monkeypatch.setitem(sys.modules, "azure.monitor.opentelemetry", None)      # 패키지가 없는 상황
+    assert main._telemetry() == "error"
+    import os
+    assert "api/tts" in os.environ["OTEL_PYTHON_FASTAPI_EXCLUDED_URLS"]

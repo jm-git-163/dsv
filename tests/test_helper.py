@@ -122,3 +122,48 @@ def test_ach7b_structured_error_follows_lecture_d53():
     assert bad["isError"] and er["errorCategory"] == "transient" and er["isRetryable"] is True
     assert er["attemptedQueries"] and "alternatives" in er and er["coverageGap"]
     assert ev[-1]["coverage_gaps"] == [er["coverageGap"]]
+
+
+# ---- 2026-11-27: '동시 실행'이 진짜인지(강의 대조표 #81·#82). 1초씩 걸리는 서브에이전트 두 개 → 2초가 아니라 1.5초 안
+def test_subagents_really_run_in_parallel(monkeypatch):
+    import time as _t
+    def slow(tag):
+        async def agent(q, f):
+            _t.sleep(1.0)                       # 검색·LLM 호출처럼 기다리는 동기 작업
+            return {"agent": tag, "ok": True, "card": None}
+        return agent
+    monkeypatch.setitem(helper.AGENTS, "guide", slow("guide"))
+    monkeypatch.setitem(helper.AGENTS, "scam", slow("scam"))
+    monkeypatch.setattr(helper, "_summarise", lambda results: "ok")
+    monkeypatch.setattr(helper, "route", lambda q, f: {"intents": ["guide", "scam"]})
+    t0 = _t.perf_counter(); ev = run("par1", "아무 질문")
+    took = _t.perf_counter() - t0
+    assert [e["agent"] for e in ev if e["type"] == "result"] == ["guide", "scam"]
+    assert took < 1.6, f"동시에 돌지 않음: {took:.2f}초"
+
+
+def test_subagent_timeout_really_cuts(monkeypatch):
+    import time as _t
+    async def stuck(q, f):
+        _t.sleep(2.0)
+        return {"agent": "scam", "ok": True}
+    async def quick(q, f):
+        return {"agent": "guide", "ok": True, "card": None}
+    monkeypatch.setitem(helper.AGENTS, "scam", stuck)
+    monkeypatch.setitem(helper.AGENTS, "guide", quick)
+    monkeypatch.setattr(helper, "AGENT_TIMEOUT", 0.5)
+    monkeypatch.setattr(helper, "_summarise", lambda results: "ok")
+    monkeypatch.setattr(helper, "route", lambda q, f: {"intents": ["guide", "scam"]})
+    # 서버는 계속 켜져 있어서 답('final')이 나가는 순간이 사용자가 기다리는 시간이다(asyncio.run 이 끝날 때 남은 작업 줄을 기다리는 시간은 빼고 잰다)
+    import asyncio as _a
+    async def go():
+        t0 = _t.perf_counter(); out = []
+        async for e in helper.run("par2", "아무 질문"):
+            out.append(e)
+            if e["type"] == "final":
+                return out, _t.perf_counter() - t0
+    ev, took = _a.run(go())
+    res = {e["agent"]: e for e in ev if e["type"] == "result"}
+    assert res["guide"]["ok"] and not res["scam"]["ok"] and res["scam"]["error"]["errorCategory"] == "transient"
+    assert took < 1.2, f"시간 제한이 안 걸림: {took:.2f}초"
+    assert ev[-1]["coverage_gaps"]                     # 빠진 부분을 알려 줌
