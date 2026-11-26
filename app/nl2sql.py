@@ -104,15 +104,74 @@ FEWSHOT = """질문: 최근 3회 결과 → SELECT result, difficulty FROM sessi
 질문: 가장 많이 속은 수법 → SELECT tactic, COUNT(*) AS risky_count FROM plays WHERE choice_label='risky' GROUP BY tactic ORDER BY risky_count DESC LIMIT 5"""
 
 
+# --- 질의 카탈로그 RAG(교수님 화이트보드 설계, 2026-11-27) ------------------------------------
+# RAG 문서 하나 = 제목·의도·설명·쿼리·키워드·파라미터(data/sql_catalog.json). 질문과 가까운 문서를
+# 단어 BM25 + 글자 2-gram BM25 → RRF(k=60)로 찾고, 위 3개를 LLM few-shot 예시로 넣는다(고정 예시 FEWSHOT 대신).
+# LLM 이 없을 때(모의 모드)는 1등 문서의 쿼리에 파라미터만 채워 쓴다. 정해 둔 규칙(template_sql)이 항상 먼저.
+import json as _json
+import pathlib as _pl
+
+from app.rag import BM25, _bigrams, _words
+
+CATALOG_PATH = _pl.Path(__file__).resolve().parent.parent / "data" / "sql_catalog.json"
+_CAT: dict = {}
+
+
+def catalog() -> dict:
+    if not _CAT:
+        items = _json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["items"]
+        texts = [" ".join([i["title"], i["intent"], i["desc"], " ".join(i["keywords"])]) for i in items]
+        _CAT.update(items=items, w=BM25([_words(t) for t in texts]), c=BM25([_bigrams(t) for t in texts]))
+    return _CAT
+
+
+def retrieve(question: str, k: int = 3) -> list[tuple[dict, float]]:
+    """하이브리드 검색: 단어·글자 조각 두 BM25 순위를 RRF 로 합친다. 겹치는 말이 없으면 빈 목록(엉뚱한 예시를 주지 않음)."""
+    c = catalog()
+    w, g = c["w"].scores(_words(question)), c["c"].scores(_bigrams(question))
+    if max(w, default=0) <= 0 and max(g, default=0) <= 0.5:
+        return []
+    def rank(xs):
+        return {i: r for r, i in enumerate(sorted(range(len(xs)), key=lambda i: -xs[i]), 1)}
+    rw, rg = rank(w), rank(g)
+    fused = sorted(((1 / (60 + rw[i]) + 1 / (60 + rg[i]), i) for i in range(len(w))), reverse=True)
+    return [(c["items"][i], round(sc, 5)) for sc, i in fused[:k]]
+
+
+def _fill(item: dict, question: str) -> str | None:
+    """카탈로그 쿼리의 :alias·:n 을 질문에서 채운다. 필요한 이름이 없으면 None(추측하지 않음)."""
+    sql = item["sql"]
+    if "alias" in item["params"]:
+        a = _alias(question)
+        if not a:
+            return None
+        sql = sql.replace(":alias", "'" + a.replace("'", "") + "'")   # _alias 는 글자·숫자·밑줄만 잡는다
+    m = re.search(r"(\d+)\s*(?:회|번|개)", question)
+    return sql.replace(":n", str(min(int(m.group(1)), 100) if m else 3))
+
+
+def fewshot_text(question: str) -> tuple[str, list[str]]:
+    hits = retrieve(question, 3)
+    ex = lambda i: i["sql"].replace(":alias", "'엄마'").replace(":n", "3")
+    return "\n".join(f"질문 유형: {i['title']} ({i['intent']}) → {ex(i)}" for i, _ in hits), [i["id"] for i, _ in hits]
+
+
 def to_sql(question: str, mode: str = "linked") -> tuple[str, str]:
     linked = mode == "linked"
     sql = template_sql(question, linked)
     if sql:
         return sql, "template"
-    if linked and llm.mode() != "mock":
-        text, src = llm.chat(f"SQLite 스키마: {SCHEMA_DOC}\n예시:\n{FEWSHOT}\nSELECT 한 문장만 출력.", question, "")
+    if not linked:
+        raise UnsafeSQL("질문을 SQL로 바꿀 수 없음")
+    if llm.mode() != "mock":
+        shots, _ids = fewshot_text(question)          # 카탈로그에서 찾은 비슷한 예시 3개(동적 few-shot)
+        text, src = llm.chat(f"SQLite 스키마: {SCHEMA_DOC}\n비슷한 질문 예시:\n{shots}\nSELECT 한 문장만 출력.", question, "")
         if text:
             return text.strip().strip("`").removeprefix("sql").strip(), "llm"
+    for item, _sc in retrieve(question, 1):           # LLM 이 없으면 1등 카탈로그 쿼리에 파라미터만 채운다
+        sql = _fill(item, question)
+        if sql:
+            return sql, f"catalog:{item['id']}"
     raise UnsafeSQL("질문을 SQL로 바꿀 수 없음")
 
 
@@ -129,7 +188,7 @@ def ask(question: str, mode: str = "linked") -> dict:
         con.close()
     # 상한(LIMIT 100)에 닿으면 '일부만 보여 줌'을 알린다(w3-2 p.15 partial_result)
     return {"question": question, "status": "ok" if rows else "empty", "sql": safe, "via": how, "rows": rows,
-            "partial": len(rows) >= 100}
+            "partial": len(rows) >= 100, "examples": [i["id"] for i, _ in retrieve(question, 3)]}
 
 
 SQL_TIMEOUT_S = float(__import__("os").getenv("NL2SQL_TIMEOUT_S", "2"))
