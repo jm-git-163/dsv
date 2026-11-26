@@ -1,0 +1,6 @@
+# 코드: app/helper.py handoff_agent
+name: handoff
+role: 사람 연결 — 디지털배움터·112·1332 공식 번호와 가족에게 보낼 문자 '초안'
+model: 없음
+tools: 없음 — 보내기는 앱이 하지 않는다
+hitl: needs_approval=true — 초안만 만들고 보내는 것은 어르신이 직접 (AC-H9, 사람 승인)

@@ -1,0 +1,6 @@
+# 코드: app/helper.py life_agent
+name: life
+role: 생활·복지·교육(디지털배움터 등) 안내 — guide 와 같은 검색을 life·safety 카테고리로
+model: 없음(검색)
+tools: [kb.answer (life·safety), cards.related]
+failure_policy: guide 와 같음(근거 없으면 모른다)

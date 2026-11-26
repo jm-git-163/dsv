@@ -190,6 +190,18 @@ def eval_nl2sql_ex():
             "before_baseline": res["baseline"], "after_linked": res["linked"], "per_item_linked": per}
 
 
+def eval_catalog():
+    """NL2SQL 질의 카탈로그 검색(AC-NC): 키워드는 dev 10개만 보고 고쳤고, 보류(heldout) 10개는 고치는 동안 보지 않았다(누출 방지)."""
+    from app import nl2sql
+    out = {}
+    for name in ("dev", "heldout"):
+        rows = load(f"nl2sql_catalog_{name}.jsonl")
+        top = [[i["id"] for i, _ in nl2sql.retrieve(r["q"], 3)] for r in rows]
+        out[name] = {"top1": rate(sum(bool(t) and t[0] == r["expect"] for t, r in zip(top, rows)), len(rows)),
+                     "top3": rate(sum(r["expect"] in t for t, r in zip(top, rows)), len(rows))}
+    return out
+
+
 def eval_helper():
     from app import helper, kb
     rows, ix = load("helper_queries.jsonl"), kb.index()
@@ -241,7 +253,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     R = {"guard_AC08": eval_guard(), "benign_overblock": eval_benign(), "judge_AC11": eval_judge(), "rag": eval_rag(),
-         "nl2sql_AC12": eval_nl2sql(), "nl2sql_EX": eval_nl2sql_ex(), "helper": eval_helper(), "cards_ACR1": eval_cards()}
+         "nl2sql_AC12": eval_nl2sql(), "nl2sql_EX": eval_nl2sql_ex(), "helper": eval_helper(), "cards_ACR1": eval_cards(),
+         "catalog_ACNC": eval_catalog()}
     R["gate"] = gate(R)
     (H / "results.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     g, b, j, r, n, x, hp, c = (R["guard_AC08"], R["benign_overblock"], R["judge_AC11"], R["rag"], R["nl2sql_AC12"],
@@ -268,6 +281,7 @@ def main(argv=None) -> int:
 | 통합 카드 검색 (AC-R1) | 어르신 말투 n={c['n']}, 벡터={c['vector_mode']} | 단어 BM25만: hit@1 {fmt(cb['hit@1_ci'])} · hit@3 {fmt(cb['hit@3_ci'])} · MRR@10 {cb['mrr@10']:.3f} | BM25+2-gram+벡터 RRF: hit@1 {fmt(cv['hit@1_ci'])} · hit@3 {fmt(cv['hit@3_ci'])} · MRR@10 {cv['mrr@10']:.3f} | hit@3 ≥ 90% (질의 재작성 사전은 같은 문항을 보며 보강 → 낙관적 수치) |
 | NL2SQL 안전 실행률(EX 아님) (AC-12) | 질문 n={n['n']} | 정확 키워드: {fmt(n['before_baseline_ci'])} | 동의어 링크: {fmt(n['after_linked_ci'])} | p95 {n['p95_ms']}ms (< 2,000ms) |
 | NL2SQL 실행 정확도 EX | 같은 질문 n={x['n']}, 고정 fixture DB · 손계산 기대 결과 (evals/nl2sql_ex.json) | 정확 키워드: {fmt(x['before_baseline'])} | 동의어 링크: {fmt(x['after_linked'])} | 향상 |
+| NL2SQL 질의 카탈로그 검색 (AC-NC) | dev n={R['catalog_ACNC']['dev']['top1']['n']}(키워드 고칠 때 봄) · 보류 n={R['catalog_ACNC']['heldout']['top1']['n']}(안 봄) | dev: top-1 {fmt(R['catalog_ACNC']['dev']['top1'])} | 보류: top-1 {fmt(R['catalog_ACNC']['heldout']['top1'])} · top-3 {fmt(R['catalog_ACNC']['heldout']['top3'])} | 보류 top-3 100% (few-shot 3개 안에 정답) |
 
 - 신뢰구간은 Wilson 95% 구간. 표본이 작아 100%여도 하한이 70~80%대까지 내려갑니다.
 - hit@k 는 정답 1개 기준 Recall@k 와 같습니다. MRR@10 은 정답의 첫 순위 역수 평균(10위 밖 0).

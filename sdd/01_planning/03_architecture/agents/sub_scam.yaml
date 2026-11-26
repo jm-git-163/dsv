@@ -1,0 +1,7 @@
+# 코드: app/helper.py scam_agent
+name: scam_check
+role: 받은 문자·전화 내용에서 사기 신호 8종(링크·재촉·돈·앱 설치·기관·미끼·비밀·개인정보)을 찾아 위험도를 낸다
+model: 없음(정규식 신호 + 안내 카드)
+tools: [kb.answer (scam·safety 카테고리)]
+output: {level high|medium|low, flags[], advice, card, actions[보호나라 확인·118·112·1332]}
+failure_policy: 신호가 없어도 '안전하다'고 하지 않는다 — "뚜렷한 신호는 없지만 링크·돈·앱 요구가 나오면 멈추세요"

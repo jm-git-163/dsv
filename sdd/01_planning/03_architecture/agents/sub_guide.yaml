@@ -1,0 +1,7 @@
+# 코드: app/helper.py guide_agent
+name: guide
+role: 휴대폰 사용법을 공식 자료로 만든 안내 카드에서만 답한다
+model: 없음(검색) — 사용법 답에 LLM 을 쓰지 않는다(환각 방지)
+tools: [kb.answer (하이브리드 검색 · 기종 필터 · 근거 임계값), cards.related (배움 교실 강의·혜택 부품만, A2UI식)]
+output: {card(출처·날짜), ui[]}
+failure_policy: 근거 점수가 임계값 아래면 '모른다' + 사람 연결 안내 (AC-H5)

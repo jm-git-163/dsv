@@ -1,0 +1,12 @@
+# 코드: app/agents.py Judge
+name: judge
+role: 어르신의 대답을 safe / risky / neutral 로 판정한다. 선택지 연습에서는 대본에 붙은 라벨이 정답이고 판정 결과는 함께 기록해 불일치를 평가에 쓴다(app/main.py scam_turn)
+goal: 판정 정확도 ≥ 90% (CI eval gate) — 지금 94% (Wilson 95% CI 는 evals/results.md)
+model: 없음(루브릭 v2 규칙) — '확률적 유도'가 아니라 같은 입력이면 늘 같은 판정
+tools:
+  - rag.by_tactic         # 판정 뒤 '안전한 행동' 문장을 수법 문서에서 가져옴(출처 있는 문장만)
+input: {reply, tactic}
+output: {label, feedback}
+notes: 부정 표현('설치하지 않을게요')은 거절로 계산. v1→v2 개선은 evals/results.md Before/After
+failure_policy: 판단이 갈리면 neutral + "의심되면 끊고 직접 확인" — 틀린 칭찬을 하지 않는다
+tests: evals/judge_labels.jsonl (run_eval --gate)

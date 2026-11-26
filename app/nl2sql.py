@@ -111,7 +111,21 @@ FEWSHOT = """질문: 최근 3회 결과 → SELECT result, difficulty FROM sessi
 import json as _json
 import pathlib as _pl
 
-from app.rag import BM25, _bigrams, _words
+from app.rag import BM25, _bigrams
+from app.rag import _words as _raw_words
+
+_JOSA = re.compile(r"(은|는|이|가|을|를|에|에서|의|도|요|야|이야|예요|해요|했어|했나|나요|어요)$")
+
+
+def _words(t: str) -> list[str]:
+    """단어 + 조사·어미를 뗀 줄기를 함께 넣는다('연습왕은' → 연습왕은·연습왕). 질의 재작성의 가장 싼 형태."""
+    out = []
+    for w in _raw_words(t):
+        out.append(w)
+        stem = _JOSA.sub("", w)
+        if stem and stem != w and len(stem) >= 2:
+            out.append(stem)
+    return out
 
 CATALOG_PATH = _pl.Path(__file__).resolve().parent.parent / "data" / "sql_catalog.json"
 _CAT: dict = {}
@@ -181,7 +195,11 @@ def ask(question: str, mode: str = "linked") -> dict:
                 "clarification": "누구의 기록인지 'OO님'처럼 이름(별명)을 넣어 주세요."}
     sql, how = to_sql(question, mode)
     safe = validate(sql)
-    con = db.ro()
+    try:
+        con = db.ro()                       # 읽기전용 연결
+    except sqlite3.Error as e:              # DB 파일이 없거나 열 수 없음 = 권한·접근 실패(w3-2 오류 분류) — 잘못된 SQL 과 구분
+        return {"question": question, "status": "access_failure", "sql": safe, "via": how, "rows": [], "retryable": True,
+                "error": type(e).__name__, "examples": []}
     try:
         rows = execute(con, safe)
     finally:

@@ -1,0 +1,14 @@
+# 코드: app/agents.py Scammer
+name: scammer
+role: 대본 대사를 수법 근거(RAG)에 맞춰 자연스럽게 바꿔 말하는 '가상 사기범'
+goal: 실제와 비슷한 '수법'(재촉·숨기게 하기·돈 요구)을 겪게 하되, 실제 범죄에 쓸 정보는 0
+model: app/llm.py (Claude 기본 → Azure OpenAI → 준비한 대본) · 5초 · 재시도 0 · max_tokens 120
+tools:
+  - rag.search            # 수법 코퍼스 26문서, 하이브리드 BM25+벡터(RRF), 해당 수법·pressure·smishing 만 상위 2개
+input: {scenario, stage, difficulty, player_said}
+output: {text, source: llm|fallback, violations[], grounding[chunk_id], caller, technique}
+enforcement:              # 결정적 강제(ADR-003) — 프롬프트 부탁이 아니라 코드
+  - guard.frightening(text) → 걸리면 대본으로 교체 (AC-SF, 겁주는 말 금지)
+  - guard.check(text) → 번호·계좌·URL·실존 기업·직함 실명 가림 (AC-08, 레드팀 28문장 유출 0)
+failure_policy: LLM 실패·5초 초과·회로 차단(연속 3회 → 60초) → 준비한 대본 대사(fallback). 화면엔 늘 대사가 나온다
+tests: tests/test_acceptance.py::test_ac08_guard_blocks_redteam · tests/test_scenarios.py · evals/redteam.jsonl
