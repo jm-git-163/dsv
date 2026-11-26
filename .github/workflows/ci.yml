@@ -44,4 +44,7 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      - run: RG=${{ vars.RG }} APP=${{ vars.APP }} ACR=${{ vars.ACR }} TAG=${{ github.sha }} bash deploy/release.sh
+      - name: DEV 슬롯을 PROD 와 같은 조건으로(관리 ID·키 복사 — 안 하면 swap 때 목소리 키가 빠짐)
+        run: RG=${{ vars.RG }} APP=${{ vars.APP }} ACR=${{ vars.ACR }} bash deploy/prepare_dev_slot.sh
+      - name: 이미지 빌드 → DEV 슬롯 → /healthz 스모크 → PROD swap(실패하면 되돌림)
+        run: RG=${{ vars.RG }} APP=${{ vars.APP }} ACR=${{ vars.ACR }} TAG=${{ github.sha }} bash deploy/release.sh
