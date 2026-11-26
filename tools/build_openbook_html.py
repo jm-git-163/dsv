@@ -1,5 +1,5 @@
 """오픈북 검색 페이지: portfolio/study/오픈북_검색.html (인터넷 없이 열리는 파일 하나).
-- 검색: 쉬운 말 노트(portfolio/study/0*.md) 결과를 먼저, 그 아래 강사님 자료 원문(corpus.json) — 몇 주차 몇 쪽인지 표시
+- 검색: 쉬운 말 노트(portfolio/study/[0-9][0-9]_*.md — 00~11) 결과를 먼저, 그 아래 강사님 자료 원문(corpus.json) — 몇 주차 몇 쪽인지 표시
 - 노트 탭: 쉬운 말 노트 전체(목차 포함)
 실행: python tools/build_openbook.py 다음에  python tools/build_openbook_html.py"""
 import json, pathlib, re, html
@@ -10,7 +10,7 @@ ST = ROOT / "portfolio" / "study"
 corpus = json.loads((ST / "corpus.json").read_text(encoding="utf-8"))
 # 노트마다 흩어진 '예상 문제'·'퀴즈' 절을 한 파일로 모은다(시험 직전 훑어보기용)
 qa = ["# 00 오픈북 예상 문제 모음\n\n각 노트의 '예상 문제'·'퀴즈' 절을 모은 것이에요. 답 옆의 쪽 번호로 원문을 확인하세요.\n"]
-for p in sorted(ST.glob("0[1-9]_*.md")):
+for p in [q for q in sorted(ST.glob("[0-9][0-9]_*.md")) if not q.name.startswith("00_")]:  # 01~ 노트(10·11 포함)
     md = p.read_text(encoding="utf-8")
     for m in re.finditer(r"(?ms)^(#{2,4}) ([^\n]*(?:예상 문제|퀴즈)[^\n]*)\n(.*?)(?=^#{2,4} |\Z)", md):
         lec = ""
@@ -19,7 +19,7 @@ for p in sorted(ST.glob("0[1-9]_*.md")):
         qa.append(f"## {p.stem} · {lec} › {m.group(2).strip()}\n\n{m.group(3).strip()}\n")
 (ST / "00_예상문제_모음.md").write_text("\n".join(qa), encoding="utf-8")
 notes = []
-for p in sorted(ST.glob("0*.md")):
+for p in sorted(ST.glob("[0-9][0-9]_*.md")):
     md = p.read_text(encoding="utf-8")
     # '## ' 단위로 잘라 검색 단위로 쓴다
     parts = re.split(r"(?m)^(?=#{2,4} )", md)
@@ -35,7 +35,7 @@ for p in sorted(ST.glob("0*.md")):
         notes.append({"cat": "쉬운 말 노트", "doc": p.stem, "loc": head, "text": part.strip(), "id": f"n-{p.stem}-{k}"})
 notes_html = ""
 toc = []
-for p in sorted(ST.glob("0*.md")):
+for p in sorted(ST.glob("[0-9][0-9]_*.md")):
     body = markdown.markdown(p.read_text(encoding="utf-8"), extensions=["tables", "fenced_code", "toc"])
     toc.append(f'<a href="#doc-{html.escape(p.stem)}">{html.escape(p.stem)}</a>')
     notes_html += f'<section class="note" id="doc-{html.escape(p.stem)}">{body}</section>'
