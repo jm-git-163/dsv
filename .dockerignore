@@ -1,0 +1,27 @@
+__pycache__
+*.pyc
+data/play.db
+data/gold
+.venv
+venv
+tests
+evals
+# 시크릿: 이미지에 절대 넣지 않는다(설정은 App Service 앱 설정 / Key Vault)
+.env
+.env.*
+*.pem
+*.key
+# 이미지에 필요 없는 큰 폴더(업로드 시간 줄이기). 화면은 이미 빌드된 static/new 를 쓴다
+web
+node_modules
+tmp
+design
+portfolio
+proof
+sdd
+tools
+deploy
+.claude
+.git
+*.pptx
+*.riv

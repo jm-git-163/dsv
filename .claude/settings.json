@@ -1,0 +1,39 @@
+{
+ "permissions": {
+  "deny": [
+   "Read(./.env*)",
+   "Read(./**/*.pem)",
+   "Bash(rm -rf *)",
+   "Bash(az group delete*)",
+   "Bash(git push --force*)"
+  ],
+  "allow": [
+   "Bash(python -m pytest*)",
+   "Bash(python proof/run_proof.py)",
+   "Bash(python -m evals.run_eval)"
+  ]
+ },
+ "disableBypassPermissionsMode": "disable",
+ "hooks": {
+  "PreToolUse": [
+   {
+    "matcher": "Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python .claude/hooks/guard_destructive.py"
+     }
+    ]
+   },
+   {
+    "matcher": "Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "python .claude/hooks/pre_commit_secret_scan.py"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head><link rel="icon" href="/static/icons/icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF1E6">
+<meta name="description" content="어르신을 위한 사기예방·디지털 생활 연습장. 실제 결제·송금·전화 없이 안전하게 연습해요.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="꿈결 안심">
+<title>꿈결 안심 마을 — 디지털·사기예방 연습장</title>
+<link rel="preload" href="/static/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.js","three/addons/":"/static/vendor/three/addons/","@sparkjsdev/spark":"/static/vendor/spark.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <button class="tbtn" id="homeBtn" aria-label="처음 화면으로">처음으로</button>
+  <h1 id="title">꿈결 안심 마을</h1>
+  <button class="tbtn" id="sayBtn" aria-label="안내를 다시 듣기">다시 듣기</button>
+</header>
+<main id="app" aria-live="polite"></main>
+<noscript><p style="padding:20px">이 연습장은 자바스크립트가 필요해요.</p></noscript>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

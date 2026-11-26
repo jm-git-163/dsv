@@ -1,0 +1,6 @@
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
+pydantic>=2.7
+openai>=1.50
+anthropic>=2.14
+azure-identity>=1.17

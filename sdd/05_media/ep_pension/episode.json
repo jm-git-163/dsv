@@ -1,0 +1,50 @@
+{
+ "label": "안심이 TV 7화",
+ "title": "기초연금, 놓치지 마세요",
+ "checked": "2026-11-25",
+ "sources": [
+  "보건복지부 2026년 기초연금 선정기준액(단독 247만 원, 부부 395만 2천 원)",
+  "2026년 기준연금액 월 최대 349,700원(단독)",
+  "대한민국 정책브리핑: 생일 달 한 달 전부터 신청, ☎129·1355"
+ ],
+ "scenes": [
+  {
+   "img": "Elderly couple at a cozy kitchen table reading a letter, warm morning light, coins in a small jar",
+   "narr": "만 65세 이상 어르신께 매달 드리는 기초연금, 혹시 놓치고 계시진 않나요?",
+   "cap": "기초연금, 놓치지 마세요",
+   "kind": "title"
+  },
+  {
+   "img": "A balance scale with a small house on one side and coins on the other, soft pastel",
+   "narr": "2026년에는 혼자 사시면 월 소득인정액 247만 원, 부부는 395만 2천 원 이하면 받을 수 있어요.",
+   "cap": "단독 247만 원 · 부부 395만 2천 원 이하",
+   "kind": "chips"
+  },
+  {
+   "img": "Grandmother receiving a warm envelope each month from a calendar",
+   "narr": "혼자 사시는 어르신은 한 달에 최대 34만 9천7백 원을 받을 수 있어요.",
+   "cap": "단독 최대 월 349,700원",
+   "kind": "step"
+  },
+  {
+   "img": "Adult child and elderly parent hugging, the child's paycheck shown separately and faded (no text)",
+   "narr": "자녀 소득은 보지 않아요. 예전에 떨어졌어도 기준이 올랐으니 다시 확인해 보세요.",
+   "cap": "자녀 소득 무관 · 떨어졌어도 다시 확인",
+   "kind": "chips"
+  },
+  {
+   "img": "Grandmother at a community center desk with a kind staff member, birthday cake icon on a calendar",
+   "narr": "생일 달 한 달 전부터 주민센터나 국민연금공단에서 신청해요. 몸이 불편하면 1355에 전화하세요.",
+   "cap": "주민센터 · 국민연금공단 · ☎ 1355",
+   "kind": "chips"
+  },
+  {
+   "img": "Grandmother and cute round clay mascot thumbs up at sunset window",
+   "narr": "다른 혜택도 함께 찾아볼까요?",
+   "cap": "내 혜택 찾아보기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "pension"
+}

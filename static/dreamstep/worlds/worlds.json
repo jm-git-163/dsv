@@ -1,0 +1,11 @@
+{
+  "_guide": "마블에서 내보낸 파일을 이 폴더에 넣고 아래 형식으로 등록합니다. 키: lobby, l1~l5 (크리스마스판 전용은 뒤에 _xmas, 없으면 기본 항목 사용). at: start | cp1 | cp2 | cp3 | goal | [x,y,z]. 자세한 항목은 js/worlds.js 머리말 참고. 꿈결 안심 마을판(?dsv=1)은 기본 항목(l1~l5)을 씀.",
+  "lobby": { "worlds": [ { "splat": "worlds/moon_pavilion.spz", "at": "start", "scale": 1, "dy": 0 } ] },
+  "lobby_xmas": { "worlds": [ { "splat": "worlds/xmas_plaza.spz", "at": "start", "scale": 1, "dy": 0 } ] },
+  "l1": { "worlds": [ { "splat": "worlds/hanok_courtyard.spz", "at": "start", "scale": 1.5, "dy": -9, "dz": -8, "clip": 45 } ] },
+  "l3": { "hideStart": true, "worlds": [ { "splat": "worlds/xmas_station.spz", "at": "start", "scale": 1, "dy": 0, "yaw": 90, "clip": 45 } ] },
+  "l4": { "worlds": [ { "splat": "worlds/xmas_lake.spz", "at": "cp1", "scale": 1, "dy": 0, "range": 600 } ] },
+  "l5": { "hideStart": true, "hideDecor": true, "worlds": [ { "splat": "worlds/xmas_plateau.spz", "at": "start", "scale": 1, "dy": 0, "range": 900 } ] },
+  "l4_xmas": { "worlds": [ { "splat": "worlds/xmas_lake.spz", "at": "cp1", "scale": 1, "dy": 0, "range": 600 } ] },
+  "l5_xmas": { "hideStart": true, "hideDecor": true, "worlds": [ { "splat": "worlds/xmas_plateau.spz", "at": "start", "scale": 1, "dy": 0, "range": 900 } ] },
+  "l3_xmas": { "hideStart": true, "worlds": [ { "splat": "worlds/xmas_station.spz", "at": "start", "scale": 1, "dy": 0, "yaw": 90, "clip": 45 } ] }}

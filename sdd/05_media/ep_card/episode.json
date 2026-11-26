@@ -1,0 +1,60 @@
+{
+ "label": "안심이 TV 2화",
+ "title": "신청 안 한 카드가 왔다고요?",
+ "checked": "2026-11-25",
+ "sources": [
+  "금융감독원 카드배송 사칭 보이스피싱 소비자경보(경고)",
+  "금융회사·공공기관은 앱 설치를 요구하지 않음",
+  "국가기관은 자금이체를 요구하지 않음"
+ ],
+ "scenes": [
+  {
+   "img": "Delivery person silhouette at an apartment door holding a small card envelope, grandmother peeking from door, puzzled",
+   "narr": "카드 배송 기사입니다. 신청하신 카드가 나왔어요. 그런데 신청한 적이 없죠?",
+   "cap": "신청 안 한 카드가 왔다고요?",
+   "kind": "title",
+   "sfx": "notification"
+  },
+  {
+   "img": "Phone showing an incoming call with a friendly-looking but fake headset operator silhouette",
+   "narr": "본인이 아니면 이 번호로 신고하세요. 바로 이 번호가 가짜 고객센터예요.",
+   "cap": "알려 준 번호 = 가짜 고객센터",
+   "kind": "step",
+   "tone": "warn"
+  },
+  {
+   "img": "Phone with a glowing app-install progress ring and puppet strings attached to the phone from above",
+   "narr": "가짜 고객센터는 보안 점검을 한다며 앱을 깔라고 해요. 깔면 휴대폰이 사기범 손에 넘어가요.",
+   "cap": "앱 설치 요구 → 휴대폰이 넘어가요",
+   "kind": "flow",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother turning over her real bank card to look at the back, warm kitchen table",
+   "narr": "신청 안 한 카드 이야기는 일단 끊고, 내 카드 뒷면에 적힌 대표번호로 직접 확인하세요.",
+   "cap": "① 끊고 · ② 카드 뒷면 대표번호로 확인",
+   "kind": "chips"
+  },
+  {
+   "img": "A shield made of light in front of a phone, government building silhouette in the distance, calm",
+   "narr": "카드사와 공공기관은 앱 설치를 요구하지 않아요. 검찰이나 금감원은 돈을 옮기라고 하지 않아요.",
+   "cap": "앱 설치 · 돈 이체 요구 = 사기",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother calling on phone with a determined calm face, an emergency light softly glowing",
+   "narr": "혹시 돈을 보냈다면 바로 112나 은행에 전화해서 지급정지를 해 달라고 하세요.",
+   "cap": "돈을 보냈다면 ☎ 112 · 은행 지급정지",
+   "kind": "chips",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother and cute round clay mascot thumbs up at sunset window",
+   "narr": "앱 설치와 이체 지시는 단호하게 거절! 연습해 볼까요?",
+   "cap": "카드 배송 사기 연습하기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "card"
+}

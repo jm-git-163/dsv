@@ -1,0 +1,60 @@
+{
+ "label": "안심이 TV 1화",
+ "title": "사기는 '짜여진 각본'이에요",
+ "checked": "2026-11-25",
+ "sources": [
+  "금융감독원 소비자경보(2026.11.12) 기관 사칭",
+  "경찰청 '짜여진 각본의 주인공이 되지 마세요'",
+  "금감원: 국가기관은 자금이체를 요구하지 않음"
+ ],
+ "scenes": [
+  {
+   "img": "Grandmother at home answering a landline-style smartphone call, slightly puzzled, warm afternoon light",
+   "narr": "안녕하세요, 안심이예요. 오늘은 사기범이 쓰는 각본을 미리 보여 드릴게요.",
+   "cap": "사기는 '짜여진 각본'이에요",
+   "kind": "title",
+   "sfx": "notification"
+  },
+  {
+   "img": "Close-up of phone screen glowing with an incoming call, a faint mask-shaped shadow behind it suggesting a disguised caller (no text)",
+   "narr": "1단계는 미끼예요. 주민센터인데요, 누가 어르신 이름으로 서류를 떼려 해요, 하고 걸어와요.",
+   "cap": "1단계 · 미끼 \"주민센터인데요\"",
+   "kind": "step"
+  },
+  {
+   "img": "Several glowing phone handsets connected by soft lines like a relay chain, all with the same shadowy figure",
+   "narr": "2단계는 릴레이예요. 알려 준 번호로 걸면, 그때부터 상대는 모두 한 패예요.",
+   "cap": "2단계 · 다른 번호로 넘기기",
+   "kind": "step",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother sitting alone in a dim room with a phone pressed to her ear, family photo frames turned away, mood tense but not scary",
+   "narr": "3단계는 고립이에요. 전화를 끊지 말라고 하고, 가족에게도 말하지 말라고 해요.",
+   "cap": "3단계 · 끊지 마, 말하지 마",
+   "kind": "step",
+   "tone": "warn"
+  },
+  {
+   "img": "A clay piggy bank with coins floating away toward a dark doorway",
+   "narr": "4단계는 돈이에요. 안전 계좌, 확인용 송금, 이름만 다를 뿐 모두 사기예요.",
+   "cap": "4단계 · \"안전 계좌로 옮기세요\"",
+   "kind": "step",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother confidently pressing the end-call button, calm smile, soft glow",
+   "narr": "정답은 하나예요. 일단 끊고, 내가 아는 대표번호로 직접 확인하세요. 국가기관은 돈을 옮기라고 하지 않아요.",
+   "cap": "끊고 → 대표번호로 직접 확인",
+   "kind": "flow"
+  },
+  {
+   "img": "Grandmother and a cute round clay mascot giving thumbs up at a sunny window",
+   "narr": "끊고, 혼자 판단하지 말고, 확인하기. 이제 직접 연습해 볼까요?",
+   "cap": "사기 전화 연습하기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "script"
+}

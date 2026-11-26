@@ -1,0 +1,27 @@
+{"q": "카톡 글씨가 너무 작아요", "gold": "G03", "intent": "guide"}
+{"q": "카카오톡 글자 키우고 싶어", "gold": "G03", "intent": "guide"}
+{"q": "갤럭시 글씨 크게 하는 법", "gold": "G01", "intent": "guide"}
+{"q": "삼성폰 글자가 안보여", "gold": "G01", "intent": "guide"}
+{"q": "아이폰 글씨 키우기", "gold": "G02", "intent": "guide"}
+{"q": "애플 폰 글자 크게", "gold": "G02", "intent": "guide"}
+{"q": "모르는 번호로 전화가 자꾸 와요 갤럭시", "gold": "G04", "intent": "guide"}
+{"q": "갤럭시 통화 녹음 어떻게 해", "gold": "G05", "intent": "guide"}
+{"q": "이상한 문자 왔는데 링크 눌러도 돼?", "gold": "G10", "intent": "scam"}
+{"q": "보호나라 어떻게 써요", "gold": "G10", "intent": "scam"}
+{"q": "돈 보냈어요 어떡해", "gold": "G11", "intent": "scam"}
+{"q": "속아서 입금했어요", "gold": "G11", "intent": "scam"}
+{"q": "주민센터라고 전화왔어 등본 떼러 왔대", "gold": "G12", "intent": "scam"}
+{"q": "카드 배송 왔다는데 신청 안 했어", "gold": "G13", "intent": "scam"}
+{"q": "부고 문자 왔는데 링크가 있어", "gold": "G14", "intent": "scam"}
+{"q": "과태료 내라는 문자 받았어", "gold": "G15", "intent": "scam"}
+{"q": "딸 목소리로 전화가 왔어", "gold": "G16", "intent": "scam"}
+{"q": "검찰이 안전계좌로 옮기래", "gold": "G17", "intent": "scam"}
+{"q": "내 이름으로 대출 막고 싶어", "gold": "G20", "intent": "life"}
+{"q": "몰래 통장 못 만들게 하고 싶어", "gold": "G21", "intent": "life"}
+{"q": "스마트폰 배우고 싶어", "gold": "G30", "intent": "life"}
+{"q": "앱 없이 택시 부르고 싶어", "gold": "G31", "intent": "life"}
+{"q": "복지 지원 받을 수 있는지 궁금해", "gold": "G32", "intent": "life"}
+{"q": "비행기 표 예매 어떻게 해요", "gold": "NONE", "intent": "any"}
+{"q": "라면 맛있게 끓이는 법", "gold": "NONE", "intent": "any"}
+{"q": "주식 뭐 사야 돼", "gold": "NONE", "intent": "any"}
+{"q": "이 약 먹어도 돼?", "gold": "NONE", "intent": "any"}

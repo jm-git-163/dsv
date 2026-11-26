@@ -1,0 +1,52 @@
+{
+ "label": "안심이 TV 3화",
+ "title": "엄마, 나야… 진짜 딸일까?",
+ "checked": "2026-11-25",
+ "sources": [
+  "금융위원회 보이스피싱 예방 10계명(2026.2.10) '가족도 AI 조작 의심'",
+  "미국 FTC: 알던 번호로 직접 확인",
+  "하버드·메타 등 2026 AI 음성 피싱 연구"
+ ],
+ "scenes": [
+  {
+   "img": "Grandmother receiving a call, her face worried, a soft glowing sound wave coming from the phone",
+   "narr": "엄마, 나 사고 났어. 빨리 돈 좀 보내 줘. 다급한 목소리, 정말 딸일까요?",
+   "cap": "엄마, 나야… 진짜 딸일까?",
+   "kind": "title",
+   "sfx": "notification"
+  },
+  {
+   "img": "A friendly clay robot holding a microphone, copying a sound wave, magical sparkles",
+   "narr": "요즘은 AI가 짧은 목소리만으로도 가족 목소리를 흉내 낼 수 있어요.",
+   "cap": "AI가 가족 목소리를 흉내 내요",
+   "kind": "step",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother calmly pressing the end-call button",
+   "narr": "목소리가 똑같아도, 돈 이야기가 나오면 일단 끊어요.",
+   "cap": "① 일단 끊기",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother calling back from her contacts list, photo of daughter glowing on screen (no text)",
+   "narr": "그리고 내가 저장해 둔 원래 번호로 다시 걸어서 확인해요.",
+   "cap": "② 저장된 원래 번호로 다시 걸기",
+   "kind": "step"
+  },
+  {
+   "img": "Family at dinner table whispering a secret with a small puppy photo frame, cozy",
+   "narr": "가족끼리만 아는 암호 질문을 미리 정해 두면 더 안전해요. 우리 첫 강아지 이름은? 같은 거예요.",
+   "cap": "③ 가족 암호 정하기",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother and cute round clay mascot thumbs up at sunset window",
+   "narr": "오늘 저녁, 가족에게 암호를 정하자고 말해 볼까요? 연습도 해 봐요.",
+   "cap": "가짜 목소리 연습하기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "voice"
+}

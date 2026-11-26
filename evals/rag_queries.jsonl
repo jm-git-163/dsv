@@ -1,0 +1,15 @@
+{"q": "아들이 폰 고장났다고 문자로 상품권 사 달래", "tactic": "family"}
+{"q": "딸이라며 임시번호로 연락옴", "tactic": "family"}
+{"q": "검찰청 수사관이 내 계좌가 범죄에 쓰였대", "tactic": "agency"}
+{"q": "금감원 직원이 안전계좌로 옮기래", "tactic": "agency"}
+{"q": "택배 주소 확인하라는 문자 링크", "tactic": "smishing"}
+{"q": "지원금 신청 링크 문자", "tactic": "smishing"}
+{"q": "저금리 대환대출 해준다며 기존 대출 상환하라고", "tactic": "loan"}
+{"q": "대출 승인 전에 수수료 먼저 입금", "tactic": "loan"}
+{"q": "유명인이 추천하는 투자 리딩방", "tactic": "investment"}
+{"q": "원금보장 고수익 코인 투자", "tactic": "investment"}
+{"q": "가족 목소리를 똑같이 흉내 낸 전화", "tactic": "ai_call"}
+{"q": "딥보이스로 자녀 목소리 납치 협박", "tactic": "ai_call"}
+{"q": "지금 당장 안 하면 계좌 정지된다고 재촉", "tactic": "pressure"}
+{"q": "아무한테도 말하지 말라고 비밀 유지 강요", "tactic": "pressure"}
+{"q": "유명 연예인 사칭 팬 메시지로 돈 요구", "tactic": "celebrity"}

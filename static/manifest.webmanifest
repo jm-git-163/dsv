@@ -1,0 +1,23 @@
+{
+  "name": "꿈결 안심 마을 — 디지털·사기예방 연습장",
+  "short_name": "꿈결 안심",
+  "description": "어르신을 위한 사기예방·디지털 생활 연습장. 실제 결제·송금·전화 없이 안전하게 연습해요.",
+  "lang": "ko",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6EC",
+  "theme_color": "#FFF1E6",
+  "categories": ["education", "lifestyle", "utilities"],
+  "icons": [
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "사기 전화 막기", "url": "/?go=scam", "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "안심이 TV", "url": "/?go=tv", "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "배움 교실", "url": "/?go=classroom", "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

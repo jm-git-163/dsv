@@ -1,0 +1,25 @@
+{
+ "before_bm25": {
+  "hit@1": 0.833,
+  "hit@3": 1.0,
+  "mrr@10": 0.917,
+  "hit@1_k": 20,
+  "hit@3_k": 24
+ },
+ "hybrid_bm25_bigram": {
+  "hit@1": 0.833,
+  "hit@3": 1.0,
+  "mrr@10": 0.917,
+  "hit@1_k": 20,
+  "hit@3_k": 24
+ },
+ "hybrid_plus_vector": {
+  "hit@1": 0.875,
+  "hit@3": 1.0,
+  "mrr@10": 0.938,
+  "hit@1_k": 21,
+  "hit@3_k": 24
+ },
+ "n": 24,
+ "vector_mode": "char-tfidf"
+}

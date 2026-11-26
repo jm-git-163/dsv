@@ -1,0 +1,53 @@
+{
+ "type": "object",
+ "required": [
+  "findings"
+ ],
+ "properties": {
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "file",
+     "line",
+     "severity",
+     "category",
+     "detected_pattern",
+     "message"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "line": {
+      "type": "integer"
+     },
+     "severity": {
+      "enum": [
+       "critical",
+       "major",
+       "minor"
+      ]
+     },
+     "category": {
+      "enum": [
+       "safety",
+       "privacy",
+       "accessibility",
+       "correctness",
+       "security",
+       "other"
+      ]
+     },
+     "detected_pattern": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "built_at": "2026-11-26T08:23:40",
+ "bronze": 26,
+ "silver": 26,
+ "gold_chunks": 26,
+ "dropped": [],
+ "guides": 30,
+ "guides_dropped": [],
+ "lineage": {
+  "phishing_cases.jsonl": "공식 기관 안내·보도 요약 재구성",
+  "guides.jsonl": "공식 누리집·제조사 도움말·보도(출처·날짜 필드)"
+ }
+}

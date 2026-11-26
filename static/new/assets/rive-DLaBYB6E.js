@@ -1,0 +1,1 @@
+var e=`/new/assets/rive-B1DS2KXt.wasm`;export{e as default};

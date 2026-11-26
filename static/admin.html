@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운영자 분석 — 꿈결 안심 마을</title>
+<style>
+body{font-family:"Pretendard","Noto Sans KR",sans-serif;max-width:960px;margin:0 auto;padding:24px;color:#1B2433;background:#F6F7FB}
+h1{font-size:26px}.box{background:#fff;border:1px solid #D5DBE6;border-radius:14px;padding:18px;margin:14px 0}
+input{width:100%;font-size:18px;padding:12px;border:2px solid #D5DBE6;border-radius:10px;box-sizing:border-box}
+button{font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid #0E7C70;background:#E3F4F1;color:#0E7C70;margin:4px 4px 0 0;cursor:pointer}
+pre{background:#0F172A;color:#E2E8F0;padding:12px;border-radius:10px;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid #E5E7EB;padding:8px;text-align:left}
+.err{color:#C2410C;font-weight:700}
+</style></head><body>
+<h1>📊 운영자 분석 (자연어 → SQL)</h1>
+<p>읽기 전용 연결 · SELECT만 허용 · 테이블 허용 목록(sessions, plays) · LIMIT 자동 추가</p>
+<div class="box">
+<input id="q" placeholder="예: 어떤 수법에 가장 많이 속았나" maxlength="200">
+<div id="ex"></div>
+</div>
+<div class="box"><b>생성된 SQL</b> <span id="via"></span><pre id="sql">-</pre><div id="out"></div></div>
+<script>
+const ex=["어떤 수법에 가장 많이 속았나","수법별 간파율","장면별 평균 걸린 시간","문자 링크를 누른 횟수","영희님 최근 3회 결과"];
+const exEl=document.getElementById("ex");
+ex.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{q.value=t;run();};exEl.appendChild(b);});
+const q=document.getElementById("q");q.addEventListener("keydown",e=>{if(e.key==="Enter")run();});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+async function run(){
+  const r=await fetch("/api/admin/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q.value})});
+  const d=await r.json(); const out=document.getElementById("out");
+  if(d.error){document.getElementById("sql").textContent="-";out.innerHTML=`<p class="err">거부/실패: ${esc(d.error)}</p>`;return;}
+  document.getElementById("sql").textContent=d.sql; document.getElementById("via").textContent="(경로: "+d.via+")";
+  if(!d.rows.length){out.innerHTML="<p>결과 없음</p>";return;}
+  const cols=Object.keys(d.rows[0]);
+  out.innerHTML=`<table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${d.rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+</script></body></html>

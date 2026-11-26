@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dsv-app",
+      "runtimeExecutable": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\bd59bc3f164f8a9b\\9877ecc1-b3c7-4323-a1b1-7c9f3ace61fe\\scratchpad\\venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

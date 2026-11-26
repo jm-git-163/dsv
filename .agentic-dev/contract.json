@@ -1,0 +1,24 @@
+{
+ "spec": "sdd/01_planning/01_feature/dsv_feature_spec.md",
+ "commands": {
+  "build": "python -m app.pipeline",
+  "proof": "python proof/run_proof.py",
+  "deploy_dev": "bash deploy/release.sh",
+  "verify_dev": "claude /smoke $DEV_URL",
+  "e2e": "python proof/e2e/run_e2e.py",
+  "ux": "python tools/ux_audit.py"
+ },
+ "artifacts": {
+  "proof": "tmp/proof-results.json",
+  "eval": "evals/results.md",
+  "manifest": "data/gold/manifest.json",
+  "e2e": "tmp/e2e-results.json",
+  "cards_eval": "evals/cards_results.json"
+ },
+ "integrations": {
+  "llm": "Azure OpenAI (Managed Identity)",
+  "hosting": "App Service for Containers",
+  "3d": "Marble splats via Spark (non-commercial demo)"
+ },
+ "notes": "SKIP은 통과가 아니다. 클라우드 증거(배포 URL, 롤백 캡처)는 sdd/05_operate에 기록. lab.sh verify = build→proof(필수). e2e·ux는 Chrome이 있는 환경에서 추가 실행."
+}

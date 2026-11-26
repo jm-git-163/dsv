@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>어르신 5인 시험 키트 · 꿈결 안심 마을</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #1b1d3a; font-size: 11pt; line-height: 1.55; margin: 0; background: #fff; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; }
+  h1 { font-size: 20pt; margin: 0 0 4mm; }
+  h2 { font-size: 14pt; margin: 6mm 0 2mm; padding-bottom: 1mm; border-bottom: 2px solid #c9472a; }
+  h3 { font-size: 12pt; margin: 4mm 0 1mm; }
+  .sub { color: #6b6f86; font-size: 10pt; margin: -2mm 0 4mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0; }
+  th, td { border: 1px solid #b9b2aa; padding: 1.8mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #f6efe7; font-weight: 700; }
+  .box { border: 2px solid #c9472a; border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; background: #fff8f2; }
+  .muted { color: #6b6f86; }
+  .big { font-size: 20pt; line-height: 1.45; }
+  .huge { font-size: 26pt; font-weight: 800; line-height: 1.35; }
+  .task { border: 3px solid #1b1d3a; border-radius: 4mm; padding: 5mm 7mm; margin: 0 0 5mm; min-height: 72mm; break-inside: avoid; page-break-inside: avoid; }
+  .task .no { display: inline-block; background: #c9472a; color: #fff; border-radius: 2mm; padding: 1mm 4mm; font-size: 14pt; font-weight: 800; margin-bottom: 3mm; }
+  .chk { display: inline-block; width: 4.5mm; height: 4.5mm; border: 1.5px solid #1b1d3a; vertical-align: -0.8mm; margin-right: 1.5mm; }
+  .line { display: inline-block; border-bottom: 1px solid #1b1d3a; min-width: 30mm; }
+  .faces span { display: inline-block; text-align: center; width: 18%; font-size: 22pt; }
+  .faces small { display: block; font-size: 10pt; }
+  .qr { float: right; width: 38mm; text-align: center; margin: 0 0 3mm 4mm; font-size: 9pt; }
+  .qr div svg, .qr div img { width: 36mm !important; height: 36mm !important; }
+  ul, ol { margin: 1mm 0 1mm 6mm; padding: 0; }
+  li { margin: 0.6mm 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .dense { font-size: 9.6pt; line-height: 1.45; }
+  .dense h2 { font-size: 12pt; margin: 3.5mm 0 1.5mm; }
+  .dense th, .dense td { padding: 1.1mm 1.8mm; }
+  .dense h1 { font-size: 17pt; margin-bottom: 2mm; }
+  .qr b { word-break: break-all; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. 강사 안내 ===================== -->
+<section class="page dense">
+  <h1>강사님께 드리는 안내 (1장)</h1>
+  <p class="sub">어르신 5분과 1명당 약 40분 · 관찰자 1명(강사님) · 준비물: 이 키트 인쇄본, 필기구, 스톱워치 · 실제 돈·개인정보는 쓰지 않습니다 (키트 v1, 2026-11-26)</p>
+
+  <div class="qr"><div id="qr"></div>앱 주소<br><b id="url-text"></b></div>
+  <h2>왜 하나요</h2>
+  <p>이 앱이 <b>수업 사이 복습</b>에 실제로 쓸모 있는지 확인하려고 합니다. 특히 가장 궁금한 것은 하나입니다.</p>
+  <div class="box"><b>앱에서 연습한 것을, 진짜 휴대폰에서 혼자 해낼 수 있는가?</b> (과제 3)</div>
+  <p>앱을 칭찬받기 위한 시험이 아닙니다. 어르신이 막히는 곳을 찾는 것이 목적이라, <b>막히는 장면이 가장 귀한 결과</b>입니다.</p>
+
+  <h2>누구와 하나요</h2>
+  <ul>
+    <li>65~79세, 스마트폰 수업을 들었거나 듣고 계신 분 5명</li>
+    <li>카카오톡·전화·사진은 쓰시지만, 키오스크·앱은 아직 어렵다고 느끼는 분</li>
+    <li><b>본인 휴대폰</b>으로 합니다(갤럭시·아이폰 섞여도 좋음). 와이파이 연결.</li>
+  </ul>
+
+  <h2>진행 순서 (1명당 약 40분, 한 분씩)</h2>
+  <ol>
+    <li><b>안내·동의 (5분)</b> — 2쪽 '참여 안내'를 함께 읽고 동의 받기. 이름 대신 번호(P1~P5)만 적습니다.</li>
+    <li><b>과제 6개 (25분)</b> — 3~4쪽 과제 카드를 한 장씩 보여 드립니다. 강사님은 5쪽 기록표에 적습니다.</li>
+    <li><b>마무리 질문 (5분)</b> — 기록표 아래 질문 4개.</li>
+    <li><b>3일 뒤·7일 뒤</b> — 다음 수업 때 앱 홈 화면의 '출석 도장'을 보여 달라고 해서, 혼자 다시 열었는지만 확인합니다.</li>
+  </ol>
+
+  <h2>관찰할 때 지켜 주세요</h2>
+  <ul>
+    <li><b>먼저 도와드리지 않습니다.</b> 어르신이 "모르겠어요"라고 하실 때만 돕고, 기록표에 <b>도움 1회</b>로 표시합니다.</li>
+    <li>"생각나는 대로 말씀하면서 해 주세요"라고 부탁드리고, <b>어르신이 하신 말</b>을 그대로 적어 주세요(가장 중요한 자료).</li>
+    <li>과제 하나가 <b>5분</b>을 넘으면 "괜찮아요, 다음으로 가요"라고 하고 '못함'으로 적습니다.</li>
+    <li>표정이 굳거나 지쳐 보이면 바로 쉬거나 끝냅니다. 어르신 탓이 아니라 앱 탓입니다.</li>
+  </ul>
+
+  <h2>판정 기준 (미리 정해 둔 숫자 — 결과를 보고 바꾸지 않습니다)</h2>
+  <table>
+    <tr><th style="width:42%">무엇을</th><th>이 프로젝트를 계속할 조건</th></tr>
+    <tr><td>과제 3: 진짜 폰에서 글자 크게 하기</td><td><b>5명 중 3명 이상</b>이 혼자(도움 0회) 성공</td></tr>
+    <tr><td>과제 1~6 전체</td><td>혼자 완료한 과제 비율 <b>60% 이상</b>(30개 중 18개 이상)</td></tr>
+    <tr><td>연습 화면과 진짜 화면을 헷갈림</td><td><b>0명</b> ("이게 진짜 설정이에요?" 같은 말)</td></tr>
+    <tr><td>표정 점수(마무리 질문 1)</td><td>평균 <b>4점 이상</b>(5점 만점)</td></tr>
+    <tr><td>강사님 판단</td><td>"수업에 써 보겠다"가 <b>예</b></td></tr>
+    <tr><td>7일 뒤 다시 열었는지</td><td><b>5명 중 1명 이상</b>이 혼자 다시 엶(도장 확인)</td></tr>
+  </table>
+  <p class="muted">하나라도 못 미치면: 기능을 더 만들지 않고 막힌 곳만 고친 뒤 다시 시험하거나, 프로젝트를 접습니다.</p>
+</section>
+
+<!-- ===================== 2. 참여 안내·동의 ===================== -->
+<section class="page">
+  <h1 class="huge">참여 안내</h1>
+  <p class="big">어르신, 시간 내 주셔서 고맙습니다.</p>
+  <p class="big">오늘은 <b>휴대폰 연습 앱</b>을 직접 써 보시고,<br>어디가 어려운지 알려 주시는 자리입니다.</p>
+  <div class="box big">
+    ✔ 어르신을 시험하는 게 아니라 <b>앱을 시험</b>하는 거예요.<br>
+    ✔ 틀려도, 못 해도 괜찮아요. 그게 가장 도움이 돼요.<br>
+    ✔ <b>실제 돈은 쓰지 않아요.</b> 결제·송금은 모두 연습 화면이에요.<br>
+    ✔ <b>이름·전화번호·주민번호는 적지 않아요.</b> 번호(P1~P5)로만 적어요.<br>
+    ✔ 녹음이나 사진 촬영은 하지 않아요.<br>
+    ✔ 힘드시면 <b>언제든 그만하셔도 돼요.</b>
+  </div>
+  <p class="big">휴대폰 글자 크기를 바꿔 보는 과제가 하나 있어요.<br>끝나면 <b>원래대로 돌려 드릴게요.</b></p>
+  <h2>동의</h2>
+  <p class="big"><span class="chk"></span> 위 내용을 듣고 참여에 동의합니다.</p>
+  <p class="big">참여 번호: P<span class="line" style="min-width:15mm"></span> &nbsp;&nbsp; 나이대: <span class="chk"></span>65~69 <span class="chk"></span>70~74 <span class="chk"></span>75~79</p>
+  <p class="big">쓰시는 휴대폰: <span class="chk"></span>갤럭시 <span class="chk"></span>아이폰 <span class="chk"></span>기타</p>
+  <p class="big">날짜: <span class="line"></span> &nbsp; 확인(강사): <span class="line"></span></p>
+</section>
+
+<!-- ===================== 3~4. 과제 카드 ===================== -->
+<section class="page">
+  <div class="task"><span class="no">과제 1</span>
+    <p class="huge">사진기로 네모 무늬(QR)를 찍어<br>앱을 열어 보세요.</p>
+    <p class="big">열리면, 휴대폰 첫 화면에<br>앱 단추를 만들어 보세요.</p>
+  </div>
+  <div class="task"><span class="no">과제 2</span>
+    <p class="huge">앱 첫 화면의 '휴대폰 따라 하기'에서<br>'글자·화면 크게 하기'를<br>끝까지 따라 해 보세요.</p>
+  </div>
+  <div class="task"><span class="no">과제 3</span>
+    <p class="huge">이번에는 앱을 닫고,<br><u>진짜 휴대폰</u>에서<br>글자를 크게 해 보세요.</p>
+  </div>
+</section>
+<section class="page">
+  <div class="task"><span class="no">과제 4</span>
+    <p class="huge">앱에서 '카페 키오스크 심부름'을<br>하나 해 보세요.</p>
+    <p class="big">화면에 나오는 심부름 쪽지대로 주문하면 돼요.</p>
+  </div>
+  <div class="task"><span class="no">과제 5</span>
+    <p class="huge">'AI 비서'에게 <u>말로</u> 물어보세요.</p>
+    <p class="big">"카카오톡 글자 크게 하는 법 알려 줘"</p>
+  </div>
+  <div class="task"><span class="no">과제 6</span>
+    <p class="huge">앱에서 <u>오늘 날씨</u>를 찾아보세요.</p>
+    <p class="big">(30초 안에 찾으면 성공)</p>
+  </div>
+</section>
+
+<!-- ===================== 5. 관찰 기록표 (5장 인쇄) ===================== -->
+<section class="page">
+  <h1>관찰 기록표 <span class="muted" style="font-size:12pt">— 어르신 1명당 1장 (5장 인쇄)</span></h1>
+  <p>참여 번호 P<span class="line" style="min-width:12mm"></span> · 휴대폰 <span class="chk"></span>갤럭시 <span class="chk"></span>아이폰 · 시작 <span class="line" style="min-width:18mm"></span> 끝 <span class="line" style="min-width:18mm"></span></p>
+  <table>
+    <tr><th style="width:23%">과제</th><th style="width:15%">결과</th><th style="width:10%">걸린 시간</th><th style="width:9%">도움 횟수</th><th>어르신이 하신 말 · 막힌 곳</th></tr>
+    <tr><td>1 QR로 열고 첫 화면 단추</td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:19mm"></td></tr>
+    <tr><td>2 '글자 크게' 따라 하기</td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:19mm"></td></tr>
+    <tr><td><b>3 진짜 폰에서 글자 크게 ★핵심</b></td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:19mm"></td></tr>
+    <tr><td>4 카페 심부름 1개<br><span class="muted">틀린 누름 수:</span></td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:19mm"></td></tr>
+    <tr><td>5 AI 비서에 말로 묻기<br><span class="muted"><span class="chk"></span>말 인식 됨 <span class="chk"></span>안 됨</span></td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:19mm"></td></tr>
+    <tr><td>6 오늘 날씨 찾기(30초)</td><td><span class="chk"></span>혼자<br><span class="chk"></span>도움 받아<br><span class="chk"></span>못함</td><td></td><td></td><td style="height:15mm"></td></tr>
+  </table>
+  <p><b>연습 화면과 진짜 화면을 헷갈렸나요?</b> <span class="chk"></span>아니요 <span class="chk"></span>예 → 하신 말: <span class="line" style="min-width:80mm"></span></p>
+  <h3>마무리 질문</h3>
+  <p>1. 써 보니 어떠셨어요? (손가락으로 골라 주세요)</p>
+  <div class="faces"><span>😣<small>1 힘들어요</small></span><span>🙁<small>2</small></span><span>😐<small>3 보통</small></span><span>🙂<small>4</small></span><span>😄<small>5 좋아요</small></span></div>
+  <p>2. 내일 혼자 또 열어 보실 것 같으세요? <span class="chk"></span>예 <span class="chk"></span>글쎄요 <span class="chk"></span>아니요 &nbsp; 3. 가장 어려웠던 것: <span class="line" style="min-width:55mm"></span></p>
+  <p>4. 친구분께 권하시겠어요? <span class="chk"></span>예 <span class="chk"></span>아니요 → 이유: <span class="line" style="min-width:85mm"></span></p>
+</section>
+
+<!-- ===================== 6. 집계·판정 ===================== -->
+<section class="page dense">
+  <h1>집계·판정표 (강사님 또는 정리하는 분)</h1>
+  <table>
+    <tr><th>참여</th><th>과제1</th><th>과제2</th><th>과제3★</th><th>과제4</th><th>과제5</th><th>과제6</th><th>혼자 완료 수</th><th>도움 합계</th><th>헷갈림</th><th>표정</th></tr>
+    <tr><td>P1</td><td></td><td></td><td></td><td></td><td></td><td></td><td>/6</td><td></td><td></td><td></td></tr>
+    <tr><td>P2</td><td></td><td></td><td></td><td></td><td></td><td></td><td>/6</td><td></td><td></td><td></td></tr>
+    <tr><td>P3</td><td></td><td></td><td></td><td></td><td></td><td></td><td>/6</td><td></td><td></td><td></td></tr>
+    <tr><td>P4</td><td></td><td></td><td></td><td></td><td></td><td></td><td>/6</td><td></td><td></td><td></td></tr>
+    <tr><td>P5</td><td></td><td></td><td></td><td></td><td></td><td></td><td>/6</td><td></td><td></td><td></td></tr>
+    <tr><th>합계</th><td></td><td></td><td>/5</td><td></td><td></td><td></td><td>/30</td><td></td><td>명</td><td>평균</td></tr>
+  </table>
+  <p class="muted">칸에는 ○(혼자) · △(도움 받아) · ×(못함)으로 적습니다.</p>
+
+  <h2>판정 (하나라도 '아니요'면 기능 추가 중단)</h2>
+  <table>
+    <tr><th style="width:62%">기준</th><th>결과</th><th style="width:16%">통과</th></tr>
+    <tr><td>과제 3을 혼자 한 사람 3명 이상</td><td>____ / 5명</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td></tr>
+    <tr><td>혼자 완료 18개 이상(60%)</td><td>____ / 30개</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td></tr>
+    <tr><td>헷갈린 사람 0명</td><td>____ 명</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td></tr>
+    <tr><td>표정 평균 4점 이상</td><td>____ 점</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td></tr>
+    <tr><td>강사님: 수업에 써 보시겠어요?</td><td>____</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td></tr>
+  </table>
+
+  <h2>3일 뒤 · 7일 뒤 다시 열었는지 (다음 수업 때)</h2>
+  <p>앱 홈의 <b>'이번 주 출석 도장'</b>을 보여 달라고 해서, 수업 날이 아닌 날에 도장이 있으면 '혼자 엶'입니다.</p>
+  <table>
+    <tr><th>참여</th><th>3일 뒤 혼자 엶</th><th>7일 뒤 혼자 엶</th><th>무엇을 하셨나요(하신 말)</th></tr>
+    <tr><td>P1</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td></td></tr>
+    <tr><td>P2</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td></td></tr>
+    <tr><td>P3</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td></td></tr>
+    <tr><td>P4</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td></td></tr>
+    <tr><td>P5</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td><span class="chk"></span>예 <span class="chk"></span>아니요</td><td></td></tr>
+  </table>
+  <p>7일 뒤 혼자 연 사람 1명 이상: <span class="chk"></span>예 <span class="chk"></span>아니요</p>
+  <div class="box"><b>결과를 보내 주세요:</b> 이 표와 기록표 사진만 있으면 됩니다(이름 없이 번호만). '어르신이 하신 말'이 다음에 무엇을 고칠지 정하는 근거가 됩니다.</div>
+</section>
+
+<script>
+  const URL_ = "https://app-dsv20733.azurewebsites.net/new/";
+  document.getElementById("url-text").textContent = URL_.replace("https://", "");
+  try { const q = qrcode(0, "M"); q.addData(URL_); q.make(); document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 }); }
+  catch (e) { document.getElementById("qr").textContent = "(QR을 만들지 못했어요 — 주소를 직접 입력)"; }
+</script>
+</body>
+</html>

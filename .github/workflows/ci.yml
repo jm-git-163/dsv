@@ -1,0 +1,46 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { id-token: write, contents: read, pull-requests: write }
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pytest httpx
+      - name: data gate (fails on contract violation)
+        run: python tools/data_gate.py
+      - name: proof (build -> AC tests -> eval)
+        run: python proof/run_proof.py
+      - name: eval gate (red-team leaks 0, judge >= 0.90, cards hit@3 >= 0.90)
+        env: { DSV_LLM: mock, DSV_DB_PATH: "/tmp/eval-gate.db" }
+        run: python -m evals.run_eval --gate
+      - uses: actions/upload-artifact@v4
+        with: { name: proof, path: "tmp/proof-results.json\nevals/results.md\nevals/results.json" }
+  review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: headless review (non-blocking, structured findings)
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+        run: |
+          npm i -g @anthropic-ai/claude-code
+          claude -p "Review this PR diff for senior-safety, privacy and accessibility issues against CLAUDE.md" \
+            --output-format json --json-schema review/review.schema.json > review.json || true
+  deploy-dev:
+    if: github.ref == 'refs/heads/main'
+    needs: proof
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2           # OIDC federated credential: no client secret stored
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - run: RG=${{ vars.RG }} APP=${{ vars.APP }} ACR=${{ vars.ACR }} TAG=${{ github.sha }} bash deploy/release.sh

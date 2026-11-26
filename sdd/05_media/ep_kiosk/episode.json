@@ -1,0 +1,55 @@
+{
+ "label": "안심이 TV 5화",
+ "title": "키오스크, 순서만 알면 쉬워요",
+ "checked": "2026-11-25",
+ "sources": [
+  "한국소비자원 고령소비자 키오스크 이용 실태",
+  "서울디지털재단 어디나 5분 클래스"
+ ],
+ "scenes": [
+  {
+   "img": "Grandmother standing in front of a tall cafe self-order kiosk with a blank glowing screen, cozy cafe",
+   "narr": "키오스크는 가게마다 모양이 달라도, 순서는 거의 같아요.",
+   "cap": "키오스크, 순서만 알면 쉬워요",
+   "kind": "title"
+  },
+  {
+   "img": "Two big soft buttons on a kiosk, one with a table-and-chair icon shape, one with a takeaway bag shape (icons only, no text)",
+   "narr": "첫째, 매장에서 먹을지, 포장해 갈지 골라요.",
+   "cap": "① 매장 / 포장",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother's finger touching a category row at top of kiosk, menu pictures of drinks and cakes",
+   "narr": "둘째, 위쪽 분류를 먼저 누르고 메뉴를 골라요.",
+   "cap": "② 위쪽 분류 → 메뉴",
+   "kind": "step"
+  },
+  {
+   "img": "Two cups, one steaming hot and one iced, choice bubble",
+   "narr": "셋째, 따뜻하게, 차갑게 같은 옵션을 고르고 담기를 눌러요.",
+   "cap": "③ 옵션 → 담기",
+   "kind": "step"
+  },
+  {
+   "img": "Hand inserting a card into the kiosk card slot with a soft glow",
+   "narr": "넷째, 결제하기를 누르고 카드를 꽂아요. 뒷사람이 있어도 천천히 해도 괜찮아요.",
+   "cap": "④ 결제 → 카드 꽂기",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother smiling holding a warm drink, staff waving nearby, a help call bell on counter",
+   "narr": "막히면 직원 호출 버튼을 누르거나 도와 달라고 말하면 돼요.",
+   "cap": "막히면 · 직원 호출 · 도와주세요",
+   "kind": "chips"
+  },
+  {
+   "img": "Grandmother and cute round clay mascot thumbs up at sunset window",
+   "narr": "이제 연습 키오스크에서 직접 해 볼까요?",
+   "cap": "키오스크 연습하기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "kiosk"
+}

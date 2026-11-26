@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 120 120">
+  <!-- 안심이(static/art.js mascot)와 같은 도형. Rive 변환용 원본: 입 3가지(smile/wow/think)를 모두 넣고 상태 머신이 하나만 보이게 한다 -->
+  <defs>
+    <radialGradient id="body" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF7EE"/><stop offset=".55" stop-color="#FFE0C2"/><stop offset="1" stop-color="#FFB98C"/></radialGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BC4A8"/><stop offset="1" stop-color="#0E8C7F"/></linearGradient>
+  </defs>
+  <ellipse id="Shadow" cx="60" cy="112" rx="30" ry="5" fill="#000000" fill-opacity=".12"/>
+  <path id="LeafL" d="M60 22 c-6 -12 -18 -14 -22 -8 c8 0 14 4 22 8z" fill="#5CCB7E"/>
+  <path id="LeafR" d="M60 22 c6 -14 20 -15 24 -8 c-9 0 -16 4 -24 8z" fill="#3FB56A"/>
+  <path id="Body" d="M60 24 C28 24 14 48 14 70 C14 96 34 108 60 108 C86 108 106 96 106 70 C106 48 92 24 60 24Z" fill="url(#body)"/>
+  <ellipse id="Shine" cx="42" cy="44" rx="10" ry="6" fill="#FFFFFF" fill-opacity=".7" transform="rotate(-25 42 44)"/>
+  <ellipse id="EyeL" cx="44" cy="62" rx="7" ry="8.5" fill="#1F2340"/>
+  <ellipse id="EyeR" cx="76" cy="62" rx="7" ry="8.5" fill="#1F2340"/>
+  <circle id="GlintL" cx="46.5" cy="59" r="2.6" fill="#FFFFFF"/>
+  <circle id="GlintR" cx="78.5" cy="59" r="2.6" fill="#FFFFFF"/>
+  <ellipse id="BlushL" cx="33" cy="76" rx="7" ry="4.5" fill="#FF8C7A" fill-opacity=".55"/>
+  <ellipse id="BlushR" cx="87" cy="76" rx="7" ry="4.5" fill="#FF8C7A" fill-opacity=".55"/>
+  <path id="MouthSmile" d="M48 74 q12 14 24 0" stroke="#7A2E1E" stroke-width="4.5" fill="#FF8A73" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 놀람·생각 입은 Rive 상태 머신이 바꿔 보여 준다. 그림으로 열었을 때 입이 겹쳐 보이지 않게 숨겨 둔다 -->
+  <ellipse id="MouthWow" cx="60" cy="78" rx="7" ry="8" fill="#7A2E1E" opacity="0"/>
+  <path id="MouthThink" d="M52 79 q8 -4 16 0" stroke="#7A2E1E" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"/>
+  <path id="Shield" d="M84 88 l12 -4 l12 4 v8 c0 8 -6 12 -12 14 c-6 -2 -12 -6 -12 -14z" fill="url(#shield)" stroke="#FFFFFF" stroke-width="3"/>
+  <path id="Check" d="M91 96 l4 4 l7 -8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

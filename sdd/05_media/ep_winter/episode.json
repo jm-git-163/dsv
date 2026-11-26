@@ -1,0 +1,51 @@
+{
+ "label": "안심이 TV 6화",
+ "title": "겨울철 어르신 건강 3가지",
+ "checked": "2026-11-25",
+ "sources": [
+  "질병관리청 2026-2027절기 인플루엔자 국가예방접종(65세 이상, 2027.4.30까지)",
+  "질병관리청 한랭질환 감시: 저체온증이 대부분·실외 발생",
+  "질병관리청 한파 대비 건강수칙"
+ ],
+ "scenes": [
+  {
+   "img": "Snowy Korean neighborhood street at morning, grandmother at the window looking outside, warm interior",
+   "narr": "추운 겨울, 건강하게 나는 방법 세 가지를 알려 드릴게요.",
+   "cap": "겨울철 어르신 건강 3가지",
+   "kind": "title"
+  },
+  {
+   "img": "Grandmother putting on layers: thin sweater, scarf, gloves, knit hat, in front of mirror",
+   "narr": "첫째, 두꺼운 옷 한 벌보다 얇은 옷을 여러 겹 입어요. 모자, 장갑, 목도리도 챙겨요.",
+   "cap": "① 여러 겹 · 모자 · 장갑 · 목도리",
+   "kind": "chips"
+  },
+  {
+   "img": "Grandmother walking carefully on an icy sidewalk with small steps, hands out of pockets, holding a rail",
+   "narr": "둘째, 빙판길에서는 보폭을 좁게 하고, 주머니에서 손을 빼고 천천히 걸어요.",
+   "cap": "② 빙판길 · 작은 보폭 · 손은 밖으로",
+   "kind": "chips"
+  },
+  {
+   "img": "Cozy clinic with a friendly nurse and a small vaccine shot icon, grandmother smiling",
+   "narr": "셋째, 65세 이상 독감 예방접종은 내년 4월 30일까지 무료예요. 신분증을 챙겨 가까운 병원이나 보건소에 가세요.",
+   "cap": "③ 독감 무료 접종 · 2027년 4월 30일까지",
+   "kind": "step"
+  },
+  {
+   "img": "Grandmother shivering slightly with blue-ish cool light, then a warm blanket and warm drink, gentle",
+   "narr": "몸이 덜덜 떨리고 말이 어눌해지면 저체온증일 수 있어요. 따뜻한 곳으로 가고, 심하면 119에 전화하세요.",
+   "cap": "떨림 · 말 어눌함 → 따뜻하게 · ☎ 119",
+   "kind": "chips",
+   "tone": "warn"
+  },
+  {
+   "img": "Grandmother and cute round clay mascot thumbs up at a snowy window with warm light",
+   "narr": "오늘 내 동네 날씨에 맞는 건강 정보도 확인해 볼까요?",
+   "cap": "오늘의 건강 정보 보기 →",
+   "kind": "cta",
+   "sfx": "achievement"
+  }
+ ],
+ "id": "winter"
+}

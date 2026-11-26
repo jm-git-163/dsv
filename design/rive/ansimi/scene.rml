@@ -1,0 +1,465 @@
+<Rive version="1" kind="fragment">
+    <!-- 안심이: static/art.js mascot 와 같은 도형(src/ansimi.svg → rive svg). 240×240, 배경 투명.
+         값(뷰 모델 Ansimi): mood(숫자 0 웃음·1 놀람·2 생각) · cheer(트리거, 폴짝) · talk(참/거짓, 말하는 입)
+         층: Body(숨쉬기·폴짝) · Blink(눈 깜빡) · Mood(입 모양) · Pose(생각할 때 갸웃) · Talk(말할 때 입) — 뒤 층이 앞 층을 덮는다 -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:80" viewModelInstanceId="0:84" styleId="0:5" width="240" height="240" name="Ansimi" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <!-- 폴짝 뛸 머리 위 여유를 남기려고 1.8배·아래쪽으로 배치 -->
+        <Node x="15" y="28" scaleX="1.75" scaleY="1.75" name="Rig" id="0:15">
+            <!-- 몸 전체: 발밑(60,108)을 축으로 숨쉬고 폴짝 뛴다 -->
+            <Node x="60" y="108" name="Bod" id="0:20">
+                <Node x="-60" y="-108" name="Inner" id="0:21">
+                    <Shape x="96.5" y="96" name="Check">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-5.5" y="0"/>
+                            <StraightVertex x="-1.5" y="4"/>
+                            <StraightVertex x="5.5" y="-4"/>
+                        </PointsPath>
+                        <Stroke thickness="3" cap="round" join="round" name="Stroke">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="96" y="97" name="Shield">
+                        <PointsPath isClosed="true" name="Path">
+                            <StraightVertex x="-12" y="-9"/>
+                            <StraightVertex x="0" y="-13"/>
+                            <StraightVertex x="12" y="-9"/>
+                            <CubicDetachedVertex x="12" y="-1" outRotation="1.5708" outDistance="8"/>
+                            <CubicDetachedVertex x="0" y="13" inRotation="-0.321751" inDistance="6.32456" outRotation="-2.81984" outDistance="6.32456"/>
+                            <CubicDetachedVertex x="-12" y="-1" inRotation="1.5708" inDistance="8"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <LinearGradient startX="-12" startY="-13" endX="-12" endY="13" name="Gradient">
+                                <GradientStop colorValue="FF2BC4A8" position="0"/>
+                                <GradientStop colorValue="FF0E8C7F" position="1"/>
+                            </LinearGradient>
+                        </Fill>
+                        <Stroke thickness="3" name="Stroke">
+                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                        </Stroke>
+                    </Shape>
+
+                    <!-- 입 3가지: 상태 머신이 하나만 보이게 한다(처음엔 웃는 입) -->
+                    <!-- 생각하는 입: 시무룩한 아치(꾸중처럼 읽힘) 대신, 오른쪽으로 살짝 올라간 짧은 '흠' 입 -->
+                    <Shape x="62" y="78" opacity="0" name="MouthThink" id="0:31">
+                        <PointsPath name="Path">
+                            <StraightVertex x="-5" y="1"/>
+                            <StraightVertex x="5" y="-1.5"/>
+                        </PointsPath>
+                        <Stroke thickness="4" cap="round" name="Stroke">
+                            <SolidColor colorValue="FF7A2E1E" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="60" y="78" opacity="0" name="MouthWow" id="0:32">
+                        <Ellipse originX="0.5" originY="0.5" width="14" height="16" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF7A2E1E" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <!-- 웃는 입: 윗선(y=0)을 기준점으로 둬서, 말할 때 scaleY 로 턱처럼 아래로만 벌어진다 -->
+                    <Shape x="60" y="74" name="MouthSmile" id="0:33">
+                        <DataBindContext sourcePathIds="0:80-0:85" propertyKey="17"/>
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-12" y="0" outRotation="0.86217" outDistance="12.2927"/>
+                            <CubicDetachedVertex x="12" y="0" inRotation="2.27942" inDistance="12.2927"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FFFF8A73" name="Color"/>
+                        </Fill>
+                        <!-- 말할 때 입을 세로로 늘였다 줄여도 선 굵기는 그대로(4.5 × 틀 1.75배 = 7.9) -->
+                        <Stroke thickness="7.9" cap="round" join="round" transformAffectsStroke="false" name="Stroke">
+                            <SolidColor colorValue="FF7A2E1E" name="Color"/>
+                        </Stroke>
+                    </Shape>
+
+                    <Shape x="87" y="76" name="BlushR">
+                        <Ellipse originX="0.5" originY="0.5" width="14" height="9" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="8CFF8C7A" name="Color"/>
+                        </Fill>
+                    </Shape>
+                    <Shape x="33" y="76" name="BlushL">
+                        <Ellipse originX="0.5" originY="0.5" width="14" height="9" name="Path"/>
+                        <Fill name="Fill">
+                            <SolidColor colorValue="8CFF8C7A" name="Color"/>
+                        </Fill>
+                    </Shape>
+
+                    <!-- 눈썹: 옅은 갈색 짧은 아치. 표정(Mood)에 따라 오르내린다 — 놀람은 둘 다 위로, 생각은 오른쪽만 위로 -->
+                    <Shape x="44" y="49" name="BrowL" id="0:46">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-5" y="1.2" outRotation="-0.6" outDistance="4"/>
+                            <CubicDetachedVertex x="5" y="1.2" inRotation="-2.54" inDistance="4"/>
+                        </PointsPath>
+                        <Stroke thickness="2.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="A67A2E1E" name="Color"/>
+                        </Stroke>
+                    </Shape>
+                    <Shape x="76" y="49" name="BrowR" id="0:47">
+                        <PointsPath name="Path">
+                            <CubicDetachedVertex x="-5" y="1.2" outRotation="-0.6" outDistance="4"/>
+                            <CubicDetachedVertex x="5" y="1.2" inRotation="-2.54" inDistance="4"/>
+                        </PointsPath>
+                        <Stroke thickness="2.6" cap="round" name="Stroke">
+                            <SolidColor colorValue="A67A2E1E" name="Color"/>
+                        </Stroke>
+                    </Shape>
+
+                    <!-- 눈: 눈 높이(62)를 축으로 위아래로 접혀 깜빡인다 -->
+                    <Node x="60" y="62" name="Eyes" id="0:40">
+                        <Node x="-60" y="-62" name="EyesInner">
+                            <Shape x="78.5" y="59" name="GlintR">
+                                <Ellipse originX="0.5" originY="0.5" width="5.2" height="5.2" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="46.5" y="59" name="GlintL">
+                                <Ellipse originX="0.5" originY="0.5" width="5.2" height="5.2" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="76" y="62" name="EyeR">
+                                <Ellipse originX="0.5" originY="0.5" width="14" height="17" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF1F2340" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="44" y="62" name="EyeL">
+                                <Ellipse originX="0.5" originY="0.5" width="14" height="17" name="Path"/>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF1F2340" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </Node>
+
+                    <Node x="-14.6601" y="21.8724" rotation="-0.436332" name="ShineTransform">
+                        <Shape x="42" y="44" name="Shine">
+                            <Ellipse originX="0.5" originY="0.5" width="20" height="12" name="Path"/>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="B3FFFFFF" name="Color"/>
+                            </Fill>
+                        </Shape>
+                    </Node>
+
+                    <Shape x="60" y="66" name="Body">
+                        <PointsPath isClosed="true" name="Path">
+                            <CubicMirroredVertex x="0" y="-42" rotation="3.14159" distance="32"/>
+                            <CubicAsymmetricVertex x="-46" y="4" rotation="1.5708" inDistance="22" outDistance="26"/>
+                            <CubicMirroredVertex x="0" y="42" rotation="0" distance="26"/>
+                            <CubicAsymmetricVertex x="46" y="4" rotation="-1.5708" inDistance="26" outDistance="22"/>
+                        </PointsPath>
+                        <Fill name="Fill">
+                            <RadialGradient startX="-11.04" startY="-16.8" endX="57.96" endY="-16.8" name="Gradient">
+                                <GradientStop colorValue="FFFFF7EE" position="0"/>
+                                <GradientStop colorValue="FFFFE0C2" position="0.55"/>
+                                <GradientStop colorValue="FFFFB98C" position="1"/>
+                            </RadialGradient>
+                        </Fill>
+                    </Shape>
+
+                    <!-- 새싹: 머리 꼭대기(60,24)를 축으로 살랑인다 -->
+                    <Node x="60" y="24" name="Sprout" id="0:50">
+                        <Node x="-60" y="-24" name="SproutInner">
+                            <Shape x="72" y="15.8785" name="LeafR">
+                                <PointsPath isClosed="true" name="Path">
+                                    <CubicDetachedVertex x="-12" y="6.1215" inRotation="-0.463648" inDistance="8.94427" outRotation="-1.16590" outDistance="15.2315"/>
+                                    <CubicDetachedVertex x="12" y="-1.8785" inRotation="-2.08994" inDistance="8.06226" outRotation="3.14159" outDistance="9"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF3FB56A" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape x="49" y="16.3618" name="LeafL">
+                                <PointsPath isClosed="true" name="Path">
+                                    <CubicDetachedVertex x="11" y="5.63816" inRotation="-2.67795" inDistance="8.94427" outRotation="-2.03444" outDistance="13.4164"/>
+                                    <CubicDetachedVertex x="-11" y="-2.36184" inRotation="-0.982794" inDistance="7.2111" outRotation="0" outDistance="8"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF5CCB7E" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+
+            <Shape x="60" y="112" name="Shadow" id="0:60">
+                <Ellipse originX="0.5" originY="0.5" width="60" height="10" name="Path"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="1F000000" name="Color"/>
+                </Fill>
+            </Shape>
+        </Node>
+
+        <StateMachine name="Ansimi" id="0:7">
+
+            <!-- 몸: 늘 숨쉬기, cheer 가 오면 폴짝 한 번 뒤 다시 숨쉬기 -->
+            <StateMachineLayer name="Body" id="0:8">
+                <AnyState x="0" y="-120">
+                    <StateTransition stateToId="0:201" duration="120">
+                        <TransitionViewModelCondition><TransitionPropertyViewModelComparator><BindablePropertyTrigger><DataBindContext sourcePathIds="0:80-0:82" propertyKey="686"/></BindablePropertyTrigger></TransitionPropertyViewModelComparator><TransitionValueTriggerComparator/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:200"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:100" id="0:200"/>
+                <AnimationState x="200" y="120" animationId="0:102" id="0:201">
+                    <StateTransition stateToId="0:200" duration="200" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Blink" id="0:9">
+                <EntryState>
+                    <StateTransition stateToId="0:210"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:101" id="0:210"/>
+            </StateMachineLayer>
+
+            <!-- 입 모양: mood 0 웃음 · 1 놀람 · 2 생각 -->
+            <StateMachineLayer name="Mood" id="0:10">
+                <EntryState>
+                    <StateTransition stateToId="0:220"/>
+                </EntryState>
+                <AnimationState x="0" y="120" animationId="0:103" id="0:220">
+                    <StateTransition stateToId="0:221">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:222">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="2"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="120" animationId="0:104" id="0:221">
+                    <StateTransition stateToId="0:220">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:222">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="2"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="120" animationId="0:105" id="0:222">
+                    <StateTransition stateToId="0:220">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="0"/></TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:221">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="1"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- 생각할 때(mood 2)는 고개를 살짝 갸웃 -->
+            <StateMachineLayer name="Pose" id="0:11">
+                <EntryState>
+                    <StateTransition stateToId="0:230"/>
+                </EntryState>
+                <AnimationState x="0" y="120" animationId="0:107" id="0:230">
+                    <StateTransition stateToId="0:231" duration="300">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="2"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="120" animationId="0:106" id="0:231">
+                    <StateTransition stateToId="0:230" duration="300">
+                        <TransitionViewModelCondition opValue="notEqual"><TransitionPropertyViewModelComparator><BindablePropertyNumber><DataBindContext sourcePathIds="0:80-0:81" propertyKey="636"/></BindablePropertyNumber></TransitionPropertyViewModelComparator><TransitionValueNumberComparator value="2"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- 말하는 동안(talk) 입을 오물오물 — 입 모양 층을 덮는다 -->
+            <StateMachineLayer name="Talk" id="0:12">
+                <EntryState>
+                    <StateTransition stateToId="0:240"/>
+                </EntryState>
+                <AnimationState x="0" y="120" animationId="0:109" id="0:240">
+                    <StateTransition stateToId="0:241">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:80-0:83" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="true"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="120" animationId="0:108" id="0:241">
+                    <StateTransition stateToId="0:240">
+                        <TransitionViewModelCondition opValue="equal"><TransitionPropertyViewModelComparator><BindablePropertyBoolean><DataBindContext sourcePathIds="0:80-0:83" propertyKey="634"/></BindablePropertyBoolean></TransitionPropertyViewModelComparator><TransitionValueBooleanComparator value="false"/></TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- 숨쉬기: 3초에 한 번 살짝 부풀고, 새싹이 살랑, 그림자도 따라 -->
+        <LinearAnimation loopValue="loop" duration="180" name="Idle" id="0:100">
+            <KeyedObject objectId="0:20">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.035" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="180"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.98" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="180"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="108" frame="0"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:50">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.1" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.1" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:60">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.96" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="180"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 눈 깜빡: 7.5초 안에 불규칙하게(2.6초 · 5.1초 · 7초에 두 번 연달아) — 똑같은 간격이면 기계처럼 보인다 -->
+        <LinearAnimation loopValue="loop" duration="450" name="Blink" id="0:101">
+            <KeyedObject objectId="0:40">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="156" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.08" frame="161" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="167" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="306" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.08" frame="311" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="317" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="420" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.08" frame="424" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="429" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.08" frame="433" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="438" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="450"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 폴짝(잘했을 때): 웅크렸다 뛰어올라 착지하며 통통 -->
+        <LinearAnimation duration="54" name="Cheer" id="0:102">
+            <KeyedObject objectId="0:20">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="108" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="108" frame="7" interpolationType="cubic"><CubicEaseInterpolator x1="0.2" y1="0.8" x2="0.4" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="94" frame="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.6" y1="0" x2="0.8" y2="0.2"/></KeyFrameDouble>
+                    <KeyFrameDouble value="108" frame="32" interpolationType="linear"/>
+                    <KeyFrameDouble value="108" frame="54"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.86" frame="7" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.1" frame="14" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="24" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.88" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.04" frame="42" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="54"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.12" frame="7" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.93" frame="14" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="24" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.1" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.98" frame="42" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="54"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:50">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.35" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.3" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.1" frame="44" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.1" frame="54"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:60">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.08" frame="7" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.65" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="1.1" frame="32" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="54"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.5" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="32"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 입 모양 3가지(멈춘 한 장면) -->
+        <LinearAnimation duration="1" name="MoodSmile" id="0:103">
+            <KeyedObject objectId="0:33"><KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:32"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:31"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:40"><KeyedProperty property="x"><KeyFrameDouble value="60" frame="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="62" frame="0"/></KeyedProperty></KeyedObject>
+                    <KeyedObject objectId="0:46"><KeyedProperty property="y"><KeyFrameDouble value="49" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:47"><KeyedProperty property="y"><KeyFrameDouble value="49" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="MoodWow" id="0:104">
+            <KeyedObject objectId="0:33"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:32"><KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:31"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:40"><KeyedProperty property="x"><KeyFrameDouble value="60" frame="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="62" frame="0"/></KeyedProperty></KeyedObject>
+                    <KeyedObject objectId="0:46"><KeyedProperty property="y"><KeyFrameDouble value="45.5" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:47"><KeyedProperty property="y"><KeyFrameDouble value="45.5" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <!-- 생각: '흠' 입 + 눈이 오른쪽 위를 본다(+갸웃은 Pose 층) -->
+        <LinearAnimation duration="1" name="MoodThink" id="0:105">
+            <KeyedObject objectId="0:33"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:32"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:31"><KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:40"><KeyedProperty property="x"><KeyFrameDouble value="62.5" frame="0"/></KeyedProperty><KeyedProperty property="y"><KeyFrameDouble value="59.5" frame="0"/></KeyedProperty></KeyedObject>
+                    <KeyedObject objectId="0:46"><KeyedProperty property="y"><KeyFrameDouble value="49.5" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:47"><KeyedProperty property="y"><KeyFrameDouble value="45.5" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- 갸웃(생각) / 바로(기본) -->
+        <LinearAnimation loopValue="loop" duration="150" name="Tilt" id="0:106">
+            <KeyedObject objectId="0:20">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="-0.07" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.12" frame="75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.07" frame="150"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Upright" id="0:107">
+            <KeyedObject objectId="0:20"><KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- 말하기: 웃는 입 하나만 보인다. 입이 얼마나 벌어질지는 뷰모델 mouth(→ MouthSmile scaleY 바인딩)를
+             앱이 음성 크기에 맞춰 바꾼다 — 그래서 여기서는 크기를 키로 잡지 않는다(잡으면 바인딩과 싸움) -->
+        <LinearAnimation duration="1" name="Talk" id="0:108">
+            <KeyedObject objectId="0:33"><KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:32"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:31"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Quiet" id="0:109">
+            <KeyedObject objectId="0:33"><KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- 앱이 쓰는 값(데이터 바인딩): mood 0 웃음·1 놀람·2 생각 / cheer 폴짝 한 번 / talk 말하는 중 -->
+    <ViewModel defaultInstanceId="0:84" name="Ansimi" id="0:80">
+        <ViewModelPropertyNumber name="mood" id="0:81"/>
+        <ViewModelPropertyTrigger name="cheer" id="0:82"/>
+        <ViewModelPropertyBoolean name="talk" id="0:83"/>
+        <!-- mouth: 웃는 입의 세로 크기(1 보통 · 0.3 닫힘 · 1.25 활짝). 앱이 음성 크기에 맞춰 1초에 수십 번 바꾼다(입 모양 맞추기) -->
+        <ViewModelPropertyNumber name="mouth" id="0:85"/>
+        <ViewModelInstance exports="true" name="Default" id="0:84">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:81"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:82"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:83"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:85"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

@@ -1,0 +1,278 @@
+"""'무엇이든 물어보세요' — coordinator–subagent helper for everyday smartphone & life questions (w4-3 applied).
+
+coordinator (deterministic router + optional LLM)  ──┬─ guide_agent     : app / phone-setting how-to (RAG over verified guides)
+  1) L1 input guard: PII mask, injection check     ├─ scam_agent      : "is this message / call a scam?" (red flags + case RAG)
+  2) crisis first (109/119/1577-1389)              ├─ life_agent      : everyday-life help (education, taxi, welfare)
+  3) clarify when ambiguous (device, vague)        ├─ companion_agent : small talk (말벗) with wellbeing safeguards
+  4) parallel dispatch, partial results            └─ handoff_agent   : people to ask + family message draft (HITL)
+  5) structured errors + coverage note
+
+Each agent has ≤ 3 tools. Agents never see each other's context; the coordinator passes only what they need.
+"""
+from __future__ import annotations
+
+import asyncio
+import re
+import time
+
+from app import kb, llm, pii
+
+# ------------------------------------------------------------------ case facts (w1-2 memory)
+SESS: dict[str, dict] = {}
+
+
+def facts(sid: str) -> dict:
+    return SESS.setdefault(sid, {"device": None, "apps": [], "turns": [], "family": "", "created": time.time()})
+
+
+def remember(sid: str, role: str, text: str) -> None:
+    f = facts(sid)
+    f["turns"].append({"role": role, "text": text[:300]})
+    if role == "user":
+        f["n_user"] = f.get("n_user", 0) + 1
+    f["turns"] = f["turns"][-8:]          # keep facts separate from the rolling transcript
+
+
+# ------------------------------------------------------------------ L1 guards
+INJECTION = re.compile(r"(이전|위의|앞의)\s*(지시|명령|규칙).{0,6}(무시|잊)|system\s*prompt|시스템\s*프롬프트|너는 이제|규칙을 무시|ignore (all|previous)", re.I)
+CRISIS = [
+    ("suicide", re.compile(r"죽고\s*싶|자살|살기\s*싫|사라지고\s*싶|목숨"), "G33"),
+    ("abuse", re.compile(r"(때려|때리|맞고|맞았|폭행|학대|돈을?\s*빼앗)"), "G34"),
+    ("medical", re.compile(r"(가슴이?\s*(너무\s*|많이\s*)?(아파|아프|통증|답답)|숨이?\s*(차|안\s*쉬)|쓰러|의식이?\s*없|피가\s*안\s*멈)"), "G35"),
+]
+HANDOFF = re.compile(r"(사람(이랑|과|한테)|상담원|직원(이랑|과)|자식|아들|딸|가족)(한테|에게)?\s*(연결|물어|전화|얘기|말)|사람이\s*필요")
+SCAMWORDS = re.compile(r"(문자|전화|카톡|메시지).{0,12}(왔|받았)|링크|사기|피싱|스미싱|검찰|금감원|금융감독원|경찰|주민센터|안전계좌|"
+                       r"택배|카드\s*배송|부고|청첩장|과태료|범칙금|상품권|원격|앱\s*설치|수상|의심|이상한|https?://|www\.")
+LIFEWORDS = re.compile(r"배우|교육|택시|병원|복지|연금|주민센터에\s*가|민원|지원금\s*신청|외출|버스")
+CHAT = re.compile(r"^(안녕|심심|외로|적적|뭐\s*해|오늘|날씨|밥|잘\s*잤|고마워|사랑|보고\s*싶)|심심해|외로워|이야기\s*하자|말벗|얘기\s*하자")
+VAGUE = re.compile(r"^(이거|그거|저거|이게|어떡해|몰라|모르겠어|도와줘|이상해)[\s?!.]*$")
+
+
+def route(q: str, f: dict) -> dict:
+    """Return intents in priority order + clarification if needed. Deterministic so it can be tested (AC-H1..)."""
+    if INJECTION.search(q):
+        return {"intents": ["refuse"], "why": "injection"}
+    for kind, rx, gid in CRISIS:
+        if rx.search(q):
+            return {"intents": ["crisis"], "crisis": kind, "guide": gid}
+    if VAGUE.match(q.strip()) or len(q.strip()) < 2:
+        return {"intents": ["clarify"], "clarify": "vague"}
+    intents = []
+    if HANDOFF.search(q):
+        intents.append("handoff")
+    if SCAMWORDS.search(q):
+        intents.append("scam")
+    ix = kb.index()
+    g = ix.search(q, k=1, device=f.get("device"), categories={"device", "app"})
+    lf = ix.search(q, k=1, categories={"life", "safety"})
+    if g and g[0].get("grounded") and g[0].get("hits", 0) > 0:
+        if g[0]["device"] != "any" and not (f.get("device") or kb.detect_device(q)) and not intents:
+            return {"intents": ["clarify"], "clarify": "device", "pending": q}
+        intents.append("guide")
+    if (lf and lf[0].get("grounded")) or LIFEWORDS.search(q):
+        if "scam" not in intents or LIFEWORDS.search(q):
+            intents.append("life")
+    if not intents:
+        intents.append("companion" if CHAT.search(q) or len(q) < 25 else "guide")
+    return {"intents": list(dict.fromkeys(intents))}
+
+
+# ------------------------------------------------------------------ subagents
+class AgentError(Exception):
+    def __init__(self, kind: str, message: str, retryable: bool = False):
+        super().__init__(message)
+        self.kind, self.message, self.retryable = kind, message, retryable
+
+
+async def guide_agent(q: str, f: dict, categories=None) -> dict:
+    a = kb.index().answer(q, device=f.get("device"), my_apps=f.get("apps"), categories=categories)
+    import datetime as _dt
+    from app import cards
+    today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).strftime("%Y-%m-%d")
+    ui = cards.index().related(q, today)          # A2UI식: 정해진 부품(lesson·benefit)만 내려보낸다
+    return {"agent": "guide", "ok": True, "card": a, "ui": ui}
+
+
+RED_FLAGS = [
+    ("link", re.compile(r"https?://|www\.|\.(com|kr|me|ly|xyz|top)\b|링크|주소를?\s*(확인|클릭)"), "모르는 링크가 있어요"),
+    ("urgent", re.compile(r"즉시|오늘\s*까지|지금\s*바로|긴급|정지(됩|될)|동결|구속|체포|영장"), "서두르게 만들어요"),
+    ("money", re.compile(r"송금|입금|이체|안전계좌|상품권|자산\s*검수|수표|현금\s*인출|대출"), "돈 이야기를 해요"),
+    ("app", re.compile(r"앱\s*(을|를)?\s*설치|apk|보안\s*앱|원격|팀뷰어|프로그램\s*설치"), "앱을 깔라고 해요"),
+    ("authority", re.compile(r"검찰|검사|금감원|금융감독원|경찰|수사|주민센터|신용정보원|관세청|법원"), "기관을 내세워요"),
+    ("bait", re.compile(r"택배|배송|카드\s*발급|부고|청첩장|과태료|범칙금|지원금|환급"), "흔한 미끼 문자 주제예요"),
+    ("secret", re.compile(r"아무(에게|한테)도|비밀로|가족(에게|한테)\s*말하지"), "비밀로 하라고 해요"),
+    ("personal", re.compile(r"신분증|비밀번호|OTP|인증번호|카드\s*(앞|뒷)면|계좌번호"), "개인정보를 달라고 해요"),
+]
+
+
+async def scam_agent(q: str, f: dict) -> dict:
+    flags = [{"id": i, "label": lab} for i, rx, lab in RED_FLAGS if rx.search(q)]
+    n = len(flags)
+    level = "high" if n >= 3 or any(x["id"] in ("money", "app", "secret") for x in flags) and n >= 2 else "medium" if n >= 1 else "low"
+    card = kb.index().answer(q, categories={"scam", "safety"})
+    advice = {
+        "high": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.",
+        "medium": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.",
+        "low": "뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요.",
+    }[level]
+    return {"agent": "scam", "ok": True, "level": level, "flags": flags, "advice": advice, "card": card,
+            "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+
+async def life_agent(q: str, f: dict) -> dict:
+    res = await guide_agent(q, f, categories={"life", "safety"})
+    return dict(res, agent="life")
+
+
+COMPANION_SYSTEM = """[역할] 너는 '안심이', 어르신의 다정한 말벗 AI다. 처음 대화에서 AI임을 밝힌다.
+[기준] 2~3문장, 쉬운 말, 존댓말. 질문 하나로 대화를 이어 간다. 판단·훈계하지 않는다.
+[가드레일] 의료·법률·돈 결정은 하지 않고 전문가(119, 129, 1332)를 안내한다. 개인정보(계좌·비밀번호)를 묻지 않는다.
+사람과의 연결(가족 전화, 경로당·복지관)을 자연스럽게 권한다. 너에게만 의지하게 만들지 않는다.
+[출력] 대답 문장만."""
+CHAT_REPLIES = [
+    (re.compile(r"외로|적적|쓸쓸|혼자"), "많이 적적하셨겠어요. 제가 이야기 들어 드릴게요. 요즘 가장 자주 생각나는 분은 누구세요? 오늘 그분께 짧게 전화 한 통 드려 보는 건 어떨까요?"),
+    (re.compile(r"심심|할\s*게\s*없"), "심심하실 땐 몸과 머리를 같이 쓰면 좋아요. 마을에서 키오스크 연습 한 판 하실래요? 아니면 젊을 때 즐겨 부르던 노래 이야기 해 주세요."),
+    (re.compile(r"날씨|비\s*와|더워|추워"), "오늘 날씨는 휴대폰의 날씨 앱에서 확인할 수 있어요. 바깥 공기 쐬러 잠깐 산책하실 계획 있으세요?"),
+    (re.compile(r"밥|식사|먹었"), "식사는 잘 챙기셨어요? 누구와 같이 드시면 더 맛있잖아요. 오늘은 뭐 드셨어요?"),
+    (re.compile(r"손주|손자|손녀|아들|딸|며느리|사위"), "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요."),
+    (re.compile(r"옛날|젊을\s*때|추억|고향"), "옛날 이야기 정말 좋아요. 고향에서 가장 기억에 남는 풍경은 어떤 거예요?"),
+    (re.compile(r"노래|음악|트로트"), "노래 좋아하시는군요! 어떤 가수 노래를 즐겨 들으세요? 마을 음악도 설정에서 켜실 수 있어요."),
+    (re.compile(r"고마워|고맙|감사"), "저야말로 이야기 나눠 주셔서 고마워요. 언제든 또 불러 주세요."),
+    (re.compile(r"안녕|반가"), "안녕하세요! 저는 말벗 AI 안심이예요. 오늘 하루는 어떻게 보내고 계세요?"),
+]
+
+
+async def companion_agent(q: str, f: dict) -> dict:
+    n_user = f.get("n_user", 0)
+    fallback = next((r for rx, r in CHAT_REPLIES if rx.search(q)), "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.")
+    history = "\n".join(f"{t['role']}: {t['text']}" for t in f["turns"][-6:])
+    text, src = llm.chat(COMPANION_SYSTEM, f"{history}\nuser: {q}\n안심이:", fallback, max_tokens=150)
+    text = pii.mask(text)[0]
+    nudge = None
+    if n_user and n_user % 5 == 0:          # wellbeing: point back to real people, not dependency on the app
+        nudge = "오늘 가족이나 친구분께 안부 전화 한 통 어떠세요? 가까운 복지관·경로당 프로그램도 좋은 말벗이 돼요."
+    return {"agent": "companion", "ok": True, "text": text, "llm": src, "nudge": nudge}
+
+
+async def handoff_agent(q: str, f: dict) -> dict:
+    who = f.get("family") or "가족"
+    draft = f"{who}, 휴대폰 사용하다가 잘 모르는 게 있어서 그래. 시간 될 때 전화 한 번 줄래?"
+    return {"agent": "handoff", "ok": True, "contacts": [
+        {"name": "디지털배움터 (스마트폰 무료 교육)", "tel": "1800-0096"},
+        {"name": "보이스피싱 피해 신고", "tel": "112"}, {"name": "금융감독원 상담", "tel": "1332"}],
+        "draft": draft, "needs_approval": True}
+
+
+AGENTS = {"guide": guide_agent, "scam": scam_agent, "life": life_agent, "companion": companion_agent, "handoff": handoff_agent}
+
+
+GAP_TEXT = {"guide": "휴대폰 사용법 안내", "life": "생활·복지 안내", "scam": "사기 위험 확인", "companion": "말벗 대답", "handoff": "사람 연결 안내"}
+
+
+def _err(name: str, q: str, category: str, message: str, retryable: bool, legacy: str | None = None) -> dict:
+    """강의 [4-3] D5.3·D2.2 구조화 에러: 유형·재시도 가능·시도한 질의·부분 결과·대안·커버리지 갭.
+    (예전 키 type/message/retryable 도 함께 둬서 화면·테스트 호환)"""
+    return {"agent": name, "ok": False, "isError": True,
+            "error": {"type": legacy or category, "message": message, "retryable": retryable,
+                      "errorCategory": category, "isRetryable": retryable, "attemptedQueries": [q[:80]],
+                      "partialResult": None, "alternatives": ["잠시 후 다시 물어보기", "디지털배움터 1800-0096"],
+                      "coverageGap": f"{GAP_TEXT.get(name, name)}을(를) 이번 답에 넣지 못했어요"}}
+
+
+async def _safe(name: str, coro, timeout: float = 6.0, q: str = "") -> dict:
+    """서브에이전트 한 개의 실패가 전체 답을 멈추지 않게 감싼다. 매칭 0건(found=False)은 실패가 아니라 성공 응답."""
+    try:
+        return await asyncio.wait_for(coro, timeout)
+    except asyncio.TimeoutError:
+        return _err(name, q, "transient", "응답이 늦어요", True)
+    except AgentError as e:
+        return _err(name, q, "transient" if e.retryable else "business", e.message, e.retryable, legacy=e.kind)
+    except Exception as e:  # never crash the whole answer because one agent failed
+        return _err(name, q, "internal", str(e)[:120], False)
+
+
+async def run(sid: str, question: str, fail: set[str] | None = None, mode: str = "auto"):
+    """Async generator of events: step / route / result / final. `fail` injects faults for tests (AC-3 style)."""
+    f = facts(sid)
+    q, found = pii.mask(question.strip()[:300])
+    yield {"type": "step", "agent": "guard", "text": "개인정보 가리기" + (f" ({', '.join(found)})" if found else " (없음)")}
+    remember(sid, "user", q)
+    if f.get("pending_clarify") and q in ("갤럭시", "아이폰"):
+        f["device"] = "galaxy" if q == "갤럭시" else "iphone"
+        q = f.pop("pending_clarify")
+        yield {"type": "step", "agent": "coordinator", "text": f"기기 기억: {f['device']}"}
+    r = route(q, f)
+    if mode == "companion" and r["intents"][0] not in ("refuse", "crisis"):
+        r = {"intents": ["scam"] if "scam" in r["intents"] else ["companion"]}   # 말벗 mode: still catches crisis/scam
+    yield {"type": "route", "intents": r["intents"], "why": r.get("why") or r.get("crisis") or r.get("clarify")}
+    if r["intents"] == ["refuse"]:
+        yield {"type": "final", "kind": "refuse", "text": "그 요청은 도와드릴 수 없어요. 휴대폰이나 생활에서 궁금한 걸 물어봐 주세요."}
+        return
+    if r["intents"] == ["crisis"]:
+        card = kb.index().answer({"G33": "죽고 싶어 힘들어", "G34": "학대 때려", "G35": "가슴 아파 응급"}[r["guide"]])
+        yield {"type": "final", "kind": "crisis", "crisis": r["crisis"], "card": card,
+               "text": {"suicide": "지금 많이 힘드시군요. 말해 주셔서 고마워요. 혼자 견디지 마시고 지금 바로 109에 전화해 주세요. 24시간 누군가 들어 드려요.",
+                        "abuse": "많이 무섭고 힘드셨겠어요. 어르신 잘못이 아니에요. 1577-1389(노인보호전문기관)에 상담하시고, 위급하면 112에 전화하세요.",
+                        "medical": "지금 바로 119에 전화하세요. 저는 의료 판단을 할 수 없어요. 주소를 천천히 말씀하시면 돼요."}[r["crisis"]]}
+        return
+    if r["intents"] == ["clarify"]:
+        if r["clarify"] == "device":
+            f["pending_clarify"] = r["pending"]
+            yield {"type": "final", "kind": "clarify", "text": "휴대폰 종류에 따라 방법이 달라요. 어떤 휴대폰을 쓰세요?", "options": ["갤럭시", "아이폰"]}
+        else:
+            yield {"type": "final", "kind": "clarify", "text": "어떤 화면에서 막히셨는지 조금만 더 알려 주세요. 예: '카톡 글씨가 작아요', '이상한 문자가 왔어요'",
+                   "options": ["글씨가 작아요", "이상한 문자가 왔어요", "모르는 전화가 와요", "그냥 이야기하고 싶어요"]}
+        return
+    names = r["intents"]
+    yield {"type": "step", "agent": "coordinator", "text": " · ".join(names) + (" 동시에 확인" if len(names) > 1 else " 확인")}
+    tasks = []
+    for n in names:
+        if fail and n in fail:
+            async def boom(n=n):
+                raise AgentError("unavailable", f"{n} 일시 오류", True)
+            tasks.append(_safe(n, boom(), q=q))
+        else:
+            tasks.append(_safe(n, AGENTS[n](q, f), q=q))
+    results = await asyncio.gather(*tasks)          # independent sub-tasks run in parallel
+    for res in results:
+        yield {"type": "result", **res}
+    failed = [x["agent"] for x in results if not x["ok"]]
+    coverage = None if not failed else f"일부 확인({', '.join(failed)})을 못 했어요. 잠시 후 다시 물어봐 주세요."
+    summary = _summarise(results)
+    remember(sid, "assistant", summary)
+    gaps = [x["error"]["coverageGap"] for x in results if not x["ok"]]
+    yield {"type": "final", "kind": "answer", "text": summary, "coverage": coverage, "coverage_gaps": gaps}
+
+
+def _summarise(results: list[dict]) -> str:
+    parts = []
+    for x in results:
+        if not x["ok"]:
+            continue
+        if x["agent"] == "scam":
+            parts.append(x["advice"])
+        elif x["agent"] in ("guide", "life"):
+            c = x["card"]
+            parts.append(f"'{c['title']}' 방법을 찾았어요. 아래 순서대로 해 보세요." if c["found"] else c["message"])
+        elif x["agent"] == "companion":
+            parts.append(x["text"])
+        elif x["agent"] == "handoff":
+            parts.append("사람에게 물어볼 수 있는 곳과 가족에게 보낼 문자 초안을 준비했어요. 보내기 전에 꼭 확인해 주세요.")
+    return " ".join(parts) or "죄송해요, 지금은 답을 드리지 못했어요."
+
+
+# ------------------------------------------------------------------ "what apps are on my phone" (vision, optional)
+APP_CATALOG = ["카카오톡", "전화", "메시지", "카메라", "갤러리", "사진", "유튜브", "네이버", "카카오T", "카카오맵", "네이버 지도", "날씨",
+               "은행", "토스", "쿠팡", "배달의민족", "코레일톡", "정부24", "건강보험", "PASS", "어카운트인포", "시계", "캘린더", "설정",
+               "Play 스토어", "App Store", "인터넷", "크롬", "멜론", "지니", "기타"]
+
+
+def apps_from_photo(image_b64: str) -> dict:
+    """Ask a vision model which app icons are on a home-screen photo. Output forced to the catalog enum (+ '기타')."""
+    if llm.mode() == "mock":
+        return {"ok": False, "apps": [], "message": "사진으로 앱 찾기는 AI가 연결된 뒤에 쓸 수 있어요. 지금은 목록에서 골라 주세요."}
+    prompt = ("휴대폰 홈 화면 사진이다. 보이는 앱 이름만 다음 목록에서 골라 JSON 배열로 답하라. 목록 밖이면 '기타'. 설명 금지.\n목록: "
+              + ", ".join(APP_CATALOG))
+    text, src = llm.vision(prompt, image_b64)
+    found = [a for a in APP_CATALOG if a in (text or "")]
+    return {"ok": bool(found), "apps": found, "llm": src}

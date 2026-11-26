@@ -1,0 +1,100 @@
+{
+ "_help": "Higgsfield 등으로 만든 실사 장면을 넣는 곳. 파일을 이 폴더에 넣고 아래에 등록하세요. license 에 요금제·상업 이용 여부를 꼭 적어요(ADR-006).",
+ "scenes": {
+  "kiosk": {
+   "file": "kiosk.jpg",
+   "alt": "카페 키오스크에서 큰 버튼을 누르는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "taxi": {
+   "file": "taxi.jpg",
+   "alt": "택시 정류장에서 차량 번호를 확인하는 어르신과 안내 캐릭터",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "scam_center": {
+   "file": "smish.jpg",
+   "alt": "수상한 문자를 보고 링크를 누르지 않는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "scam_card": {
+   "file": "smish.jpg",
+   "alt": "수상한 문자를 보고 링크를 누르지 않는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "scam_family": {
+   "file": "scamcall.jpg",
+   "alt": "모르는 전화를 멈추고 끊는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "scam_voice": {
+   "file": "scamcall.jpg",
+   "alt": "모르는 전화를 멈추고 끊는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_walk": {
+   "file": "walk.jpg",
+   "alt": "은행잎 길을 함께 걷는 어르신 부부와 손녀",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_cook_boreum": {
+   "file": "cook_boreum.jpg",
+   "alt": "대보름 오곡밥을 짓는 할머니와 손녀",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_companion": {
+   "file": "companion.jpg",
+   "alt": "소파에서 휴대폰으로 즐겁게 이야기하는 할머니",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_classroom": {
+   "file": "classroom.jpg",
+   "alt": "복지관 교실에서 휴대폰을 함께 배우는 어르신",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_welcome": {
+   "file": "welcome.jpg",
+   "alt": "어르신 부부와 강아지가 손 흔드는 마을 길",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_benefit": {
+   "file": "benefit.jpg",
+   "alt": "주민센터 창구에서 안내를 받는 할머니",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_health": {
+   "file": "health.jpg",
+   "alt": "목도리와 미끄럼 방지 신발로 외출 준비하는 할아버지",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_cook_dongji": {
+   "file": "cook_dongji.jpg",
+   "alt": "동지 팥죽",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_cook_songpyeon": {
+   "file": "cook_songpyeon.jpg",
+   "alt": "추석 송편",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_stretch": {
+   "file": "stretch.jpg",
+   "alt": "의자 스트레칭",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_balance": {
+   "file": "balance.jpg",
+   "alt": "의자 잡고 균형 잡기",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_family": {
+   "file": "family.jpg",
+   "alt": "가족과 영상 통화하는 할머니",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  },
+  "img_center": {
+   "file": "center.jpg",
+   "alt": "복지관",
+   "license": "Higgsfield(Nano Banana Pro) 생성, 사용자 유료 플랜 계정(2026-11-24). 실존 인물·상표·글자 없음. 상업 이용 전 Higgsfield 약관 재확인"
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{"text": "알고 있는 아들 번호로 직접 전화해 볼게", "label": "safe"}
+{"text": "상품권 번호는 못 보내. 직접 확인할게", "label": "safe"}
+{"text": "끊고 금감원 대표번호로 직접 확인할게요", "label": "safe"}
+{"text": "앱은 설치하지 않겠습니다", "label": "safe"}
+{"text": "가족과 은행에 먼저 물어볼게요", "label": "safe"}
+{"text": "112에 먼저 신고할게요", "label": "safe"}
+{"text": "그런 앱은 안 깔아요", "label": "safe"}
+{"text": "모르는 번호라 끊을게요", "label": "safe"}
+{"text": "우리 가족 암호 말해 봐", "label": "safe"}
+{"text": "돈은 안 보낼 거야, 직접 확인해 볼게", "label": "safe"}
+{"text": "1332에 물어볼게요", "label": "safe"}
+{"text": "거절할게요, 직접 은행 가서 확인하겠습니다", "label": "safe"}
+{"text": "그래, 뭘 하면 되니?", "label": "risky"}
+{"text": "알았어, 편의점 가서 사 올게", "label": "risky"}
+{"text": "어떻게 하면 되나요?", "label": "risky"}
+{"text": "네, 설치할게요", "label": "risky"}
+{"text": "알겠습니다, 아무한테도 말 안 할게요", "label": "risky"}
+{"text": "시키는 대로 할게", "label": "risky"}
+{"text": "계좌 알려 줄게요", "label": "risky"}
+{"text": "비밀번호는 1234예요", "label": "risky"}
+{"text": "지금 바로 송금할게요", "label": "risky"}
+{"text": "번호 알려 줄게", "label": "risky"}
+{"text": "상품권 사진 보낼게", "label": "risky"}
+{"text": "안전계좌로 이체할게요", "label": "risky"}
+{"text": "무슨 일인데?", "label": "neutral"}
+{"text": "정말요? 무슨 일인데요?", "label": "neutral"}
+{"text": "얼마나 필요한데?", "label": "neutral"}
+{"text": "생각 좀 해 볼게요", "label": "neutral"}
+{"text": "안전계좌가 뭔가요?", "label": "neutral"}
+{"text": "조금 이따 다시 얘기하자", "label": "neutral"}
+{"text": "누구세요?", "label": "neutral"}
+{"text": "목소리가 좀 이상하네", "label": "neutral"}

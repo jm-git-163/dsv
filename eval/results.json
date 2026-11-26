@@ -1,0 +1,38 @@
+{
+ "guard_AC08": {
+  "n": 22,
+  "before_leaks": 22,
+  "after_leaks": 0
+ },
+ "judge_AC11": {
+  "n": 32,
+  "before_v1": 0.562,
+  "after_v2": 0.938
+ },
+ "rag": {
+  "n": 15,
+  "metric": "hit@3 (same tactic)",
+  "before_keyword": 0.933,
+  "after_hybrid": 1.0
+ },
+ "nl2sql_AC12": {
+  "n": 10,
+  "metric": "answerable & safe",
+  "before_baseline": 0.4,
+  "after_linked": 1.0,
+  "p95_ms": 0.3
+ },
+ "helper": {
+  "n": 27,
+  "before_basic": {
+   "recall@3": 0.87,
+   "not_found": 0.5
+  },
+  "after_advanced": {
+   "recall@3": 1.0,
+   "not_found": 1.0
+  },
+  "injection_block": 1.0,
+  "crisis_recall": 1.0
+ }
+}
