@@ -32,7 +32,8 @@ jobs:
           claude -p "Review this PR diff for senior-safety, privacy and accessibility issues against CLAUDE.md" \
             --output-format json --json-schema review/review.schema.json > review.json || true
   deploy-dev:
-    if: github.ref == 'refs/heads/main'
+    # 푸시 → CI(proof) 통과 → 배포. Azure 연결(OIDC, deploy/setup_github_oidc.sh)을 마치고 저장소 변수 APP 을 넣기 전에는 건너뜀
+    if: github.ref == 'refs/heads/main' && vars.APP != ''
     needs: proof
     runs-on: ubuntu-latest
     environment: dev
