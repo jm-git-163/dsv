@@ -8,6 +8,7 @@ Every answer keeps claim · steps · source · date so the UI can show where it 
 from __future__ import annotations
 
 import json
+import re
 import pathlib
 from collections import Counter
 
@@ -30,6 +31,7 @@ REWRITE = {
     "투자": "투자 사기 리딩방 고수익", "코인": "투자 사기 고수익", "일자리": "노인일자리 사회활동", "요양": "장기요양 등급", "외로": "말벗 돌봄", "난방비": "에너지바우처", "연금": "기초연금",
 }
 DEVICE_WORDS = {"galaxy": ["갤럭시", "삼성"], "iphone": ["아이폰", "애플"]}
+NAMES = re.compile(r"카카오톡|카톡|아이폰|갤럭시|삼성|애플|휴대폰|핸드폰|스마트폰|폰")
 
 
 def rewrite(q: str) -> str:
@@ -68,6 +70,9 @@ class GuideIndex:
             ranked = [i for i in sorted(range(len(sc)), key=lambda i: -sc[i]) if sc[i] > 0]
             for pos, i in enumerate(ranked):
                 fused[i] += 1 / (60 + pos + 1)
+        # 근거 판정은 '이름만 같은 것'을 빼고 본다: 아이폰·카톡 같은 기기·앱 이름만 겹치면 근거가 아니다(카드 없는 질문에 엉뚱한 카드 방지)
+        q_content = NAMES.sub(" ", q)
+        kw_content = self.kw.scores(_words(q_content))
         dev = detect_device(query) or device
         out = []
         for i, s in fused.items():
@@ -83,7 +88,8 @@ class GuideIndex:
                 boost += 0.003
             hits = sum(1 for t in d.get("tags", []) if t in query)  # rerank on exact intent words
             boost += 0.02 * hits
-            grounded = kw[i] >= 3.0 or hits > 0                    # grounding threshold
+            content_hits = sum(1 for t in d.get("tags", []) if t in query and not NAMES.fullmatch(t))
+            grounded = kw_content[i] >= 3.0 or content_hits > 0    # grounding threshold(이름 말고 내용이 맞아야)
             out.append(dict(d, score=round(s + boost, 4), grounded=grounded, hits=hits))
         out.sort(key=lambda d: -d["score"])
         return out[:k]

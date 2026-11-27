@@ -6,7 +6,7 @@
 ## Status
 | 무엇 | 결과 | 증거 |
 |---|---|---|
-| proof(build → data_gate → 단위 테스트 → eval) | **PASS** — 단위 테스트 82개 모두 PASSED(2026-11-27, NL2SQL 보류 평가·복지 수집 서킷·루프 상한 테스트 포함) | `tmp/proof-results.json`(2026-11-27 로컬 실행) |
+| proof(build → data_gate → 단위 테스트 → eval) | **PASS** — 단위 테스트 88개 모두 PASSED(2026-11-27, NL2SQL 보류 평가·복지 수집 서킷·루프 상한·20턴·섞인 질문·카드 없는 사용법 질문 테스트 포함) | `tmp/proof-results.json`(2026-11-27 로컬 실행) |
 | `./lab.sh verify`(이 PC 기본 파이썬) | **FAIL**(tests 단계) — §아래 '이 PC에서 lab.sh' | 같은 파일을 덮어쓴 뒤 venv 로 proof 재실행 |
 | GitHub CI(proof·data gate·eval gate) | PASS — run 45908184019 · 45908670119 | https://github.com/jm-git-163/dsv/actions |
 | 수용 기준 | 97개 — 자동 게이트(proof·e2e)와 수동 구분은 10_test 추적표(96개 시점 89·7, 97번째 AC-NC 는 자동)(10_test 추적표) | `sdd/01_planning/10_test/README.md` |

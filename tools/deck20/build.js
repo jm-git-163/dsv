@@ -12,7 +12,7 @@ const pi = require(NM + "react-icons/pi");
 const OUT = process.argv[2] || "deck.pptx";
 const SHOTS = path.join(__dirname, "shots");
 // 저장소에서 센 값(2026-11-27). 바뀌면 여기만 고친다.
-const N = { ac: 97, unit: 83, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
+const N = { ac: 97, unit: 88, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
 const URL = "app-dsv20733.azurewebsites.net/new";
 
 const HEX = { dk1: "1B1D3A", dk2: "4A4E6B", lt2: "F4F1EC", a1: "E0533D", a2: "F2B33D", a3: "1F8A70", a4: "7A5AF8", a5: "C62828" };
@@ -191,7 +191,7 @@ async function icon(Comp, color, size = 256) {
   };
   adr("ADR-001", "생활 연습은 고정 흐름, 사기 전화만 에이전트", "자율성 수준을 기능마다 따로 정했다(1주 1차시 p.10 챗봇/워크플로/에이전트)",
     "키오스크·송금·택시·병원 = 단계 목록 고정 워크플로 / 사기 통화 = 감독·사기범·판정",
-    "• 정답 순서가 하나인 일에 LLM을 넣으면 같은 입력에 다른 화면 → 반복 학습이 깨진다\n• 고정 흐름은 LLM 비용·지연 0 → 다음 대사 p95 3초(AC-03)를 늘 지킨다\n• 사기 통화는 대답에 따라 난이도·수법이 바뀌어야 실제 같다(AC-04·07)",
+    "• 정답 순서가 하나인 일에 LLM을 넣으면 같은 입력에 다른 화면 → 반복 학습이 깨진다\n• 고정 흐름은 LLM 비용·지연 0 → 다음 대사 p95 3초(AC-03)를 늘 지킨다\n• 사기 통화는 대답에 따라 난이도·수법이 바뀌어야 실제 같다(AC‑04·07)",
     [["모두 에이전트", "연습이 매번 달라져 반복이 안 됨, 턴마다 지연·비용", "키오스크가 매장마다 너무 달라 목록으로 못 쓸 때"],
      ["사기도 완전 대본", "난이도 조정·덜 한 장면 추천·힌트 모드 불가", "추천이 완료율을 못 높일 때"]],
     "사기 통화의 자유도는 대본 단계 안 — AI는 말투만 바꾼다. 턴 상한 12가 루프 안전장치",
@@ -219,7 +219,7 @@ async function icon(Comp, color, size = 256) {
   // 10 데이터
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "아키텍처·결정 5분" });
   head(s, "아키텍처·결정", "5분", "데이터 계층 — 검색 · 질의 · 수집", "근거 있는 답만, SQL은 읽기만, 수집은 공식 API만");
-  [["하이브리드 RAG", HEX.a3, "단어 BM25 + 글자 2-gram BM25 + 벡터(지금은 글자 TF-IDF — 임베딩 키가 있으면 Azure)\n→ RRF(k=60)로 순위 합치기\n→ 근거 점수가 낮으면 '모른다'(AC-H5)", "카드 hit@3 100% (n=24, CI 86~100%) — 같은 문항으로 질의 사전을 보강해 낙관적\n'모름' 100% (n=4)"],
+  [["하이브리드 RAG", HEX.a3, "단어 BM25 + 글자 2-gram BM25 + 벡터(지금은 글자 TF-IDF — 임베딩 키가 있으면 Azure)\n→ RRF(k=60)로 순위 합치기\n→ 근거 점수가 낮으면 '모른다'(AC‑H5)", "카드 hit@3 100% (n=24, CI 86~100%) — 같은 문항으로 질의 사전을 보강해 낙관적\n'모름' 100% (n=4)"],
    ["NL2SQL 질의 카탈로그", HEX.a4, "교수님 화이트보드 설계: 질의 문서 10개(제목·의도·설명·키워드·파라미터·SQL)\n→ 비슷한 3개를 동적 few-shot\n→ SELECT만·허용 표·LIMIT·읽기전용·2초", "보류 질문(튜닝 때 안 봄) top-1 8/10 · top-3 10/10\nEX 9/10 (CI 60~98%)"],
    ["복지 자동 수집", HEX.a5, "공공데이터포털 복지 목록 API(65세)\n브론즈(원본) → 실버(필수 칸·중복·복지로 링크만) → 골드(원자적 쓰기)\n백오프 3회 → 서킷(3회·60초) → 이전 골드 유지", "인증키(DATA_GO_KR_API_KEY)를 받으면 하루 1회\n지금은 키 대기 — 화면에서 숨김"]].forEach(([t, col, body, num], i) => {
     const x = 0.7 + i * 4.07;
@@ -248,7 +248,7 @@ async function icon(Comp, color, size = 256) {
     T(s, t, { x, y: 5.8, w: 2.95, h: 0.4, fontSize: 14.5, bold: true, align: "center" });
     T(s, d, { x, y: 6.2, w: 2.95, h: 0.6, fontSize: 12.5, color: HEX.dk2, align: "center" });
   });
-  s.addNotes("[8:00–14:00] 시연 6분 = 말 약 4분 + 클릭·로딩 약 2분. ① 45초 ② 2분(‘AI가 어떻게 움직이는지 보기’를 펼쳐 단계 보여 주기) ③ 1분30 ④ 45초. 시작 전 /healthz 의 llm_mode 확인 — mock 이면 '오늘은 AI 키 없이 대본 경로'라고 먼저 말한다. 화면이 안 뜨면 바로 영상(portfolio/demo/DSV_데모.mp4)으로. 키오스크·도와줘요는 영상에 있음.");
+  s.addNotes("[8:00–14:00] 시연 6분 = 말 3분 남짓 + 클릭·로딩 약 2~3분. ① 45초 ② 2분(‘AI가 어떻게 움직이는지 보기’를 펼쳐 단계 보여 주기) ③ 1분30 ④ 45초. 시작 전 /healthz 의 llm_mode 확인 — mock 이면 '오늘은 AI 키 없이 대본 경로'라고 먼저 말한다. 화면이 안 뜨면 바로 영상(portfolio/demo/DSV_데모.mp4)으로. 키오스크·도와줘요는 영상에 있음.");
 
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "라이브 시연 6분" });
   head(s, "라이브 시연", "6분", "실패·통제 장면 — 무엇이 코드로 막히나", "시연 ④에서 보여 줄 것과 그 뒤의 장치");
@@ -362,7 +362,7 @@ async function icon(Comp, color, size = 256) {
   T(s, `https://${URL}`, { x: 0.8, y: 3.4, w: 11.7, h: 0.5, fontSize: 22, bold: true, color: HEX.a2, align: "center" });
   T(s, `저장소 github.com/jm-git-163/dsv (비공개) · AC ${N.ac} · 테스트 ${N.unit}(CI) · E2E ${N.e2e}(개별 실행, CI 밖) · ADR ${N.adr} · 에이전트 카드 ${N.agents}`, { x: 0.8, y: 4.2, w: 11.7, h: 0.4, fontSize: 14, color: "C9CCE0", align: "center" });
   T(s, "질문 받겠습니다", { x: 0.8, y: 5.3, w: 11.7, h: 0.6, fontSize: 22, color: "FFFFFF", align: "center" });
-  s.addNotes("질의응답 15분. 예상 질문 5개 + 32개 답은 portfolio/발표_QA카드.md, 슬라이드별 꼬리 질문은 portfolio/발표자_이해키트.md.");
+  s.addNotes("질의응답 15분. 예상 질문 Q1~Q40 답은 portfolio/발표_QA카드.md, 슬라이드별 꼬리 질문은 portfolio/발표자_이해키트.md.");
 
   // ================= 부록 =================
   pres.addSection({ title: "부록" });

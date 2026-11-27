@@ -1,4 +1,5 @@
 """Acceptance tests for the '무엇이든 물어보세요' helper (AC-H1..H10 in sdd/requirements.md)."""
+import pytest
 import asyncio, json, time
 from fastapi.testclient import TestClient
 from app import helper, kb, pii, nl2sql
@@ -194,3 +195,16 @@ def test_mixed_question_gets_two_different_cards():
         return [e async for e in helper.run("mix", "택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요")]
     res = {e["agent"]: (e.get("card") or {}).get("id") for e in asyncio.run(go()) if e["type"] == "result"}
     assert set(res) == {"scam", "guide"} and res["scam"] != res["guide"] and res["guide"] == "G03"
+
+
+@pytest.mark.parametrize("q,dev", [("모르는 전화에 스팸 표시 켜는 법", "iphone"), ("아이폰 모르는 전화 스팸 표시 켜는 법", "iphone"),
+                                   ("아이폰에서 카톡 사진 보내는 법", "iphone"), ("갤럭시 와이파이 비밀번호 바꾸는 법", "galaxy")])
+def test_howto_without_card_says_dont_know(q, dev):
+    """AC-H5: 카드가 없는 사용법 질문은 말벗 잡담·엉뚱한 카드(기기·앱 이름만 겹침) 대신 '모른다' + 1800-0096 (R3 검수 N9)."""
+    import asyncio
+    from app import helper
+    helper.SESS.pop("h5", None); helper.facts("h5")["device"] = dev
+    async def go():
+        return [e async for e in helper.run("h5", q)]
+    res = [e for e in asyncio.run(go()) if e["type"] == "result"]
+    assert [r["agent"] for r in res] == ["guide"] and res[0]["card"]["found"] is False and "1800-0096" in res[0]["card"]["message"]

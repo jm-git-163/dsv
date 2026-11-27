@@ -45,6 +45,7 @@ SCAMWORDS = re.compile(r"(문자|전화|카톡|메시지).{0,12}(왔|받았)|링
                        r"택배|카드\s*배송|부고|청첩장|과태료|범칙금|상품권|원격|앱\s*설치|수상|의심|이상한|https?://|www\.")
 LIFEWORDS = re.compile(r"배우|교육|택시|병원|복지|연금|주민센터에\s*가|민원|지원금\s*신청|외출|버스")
 CHAT = re.compile(r"^(안녕|심심|외로|적적|뭐\s*해|오늘|날씨|밥|잘\s*잤|고마워|사랑|보고\s*싶)|심심해|외로워|이야기\s*하자|말벗|얘기\s*하자")
+HOWTO = re.compile(r"(하는|켜는|끄는|바꾸는|보내는|여는|찾는|지우는|거는|받는|쓰는|연결하는)\s*(법|방법)|방법|어떻게\s*(해|하|켜|바꾸|보내)|설정")
 VAGUE = re.compile(r"^(이거|그거|저거|이게|어떡해|몰라|모르겠어|도와줘|이상해)[\s?!.]*$")
 
 
@@ -72,6 +73,8 @@ def route(q: str, f: dict) -> dict:
     if (lf and lf[0].get("grounded")) or LIFEWORDS.search(q):
         if "scam" not in intents or LIFEWORDS.search(q):
             intents.append("life")
+    if HOWTO.search(q) and "guide" not in intents and not LIFEWORDS.search(q):
+        intents.append("guide")        # 사용법을 물었는데 맞는 카드가 없으면 말벗으로 돌리지 않고 안내 서브가 '모른다'(AC-H5)
     if not intents:
         intents.append("companion" if CHAT.search(q) or len(q) < 25 else "guide")
     return {"intents": list(dict.fromkeys(intents))}
