@@ -2,11 +2,12 @@
 import json, os, pathlib, re, subprocess, sys, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 os.chdir(ROOT)
-env = dict(os.environ, PYTHONPATH=str(ROOT), DSV_DB_PATH=str(pathlib.Path(tempfile.mkdtemp()) / "proof.db"))
+env = dict(os.environ, PYTHONPATH=str(ROOT), DSV_DB_PATH=str(pathlib.Path(tempfile.mkdtemp()) / "proof.db"), PYTHONIOENCODING="utf-8")
 steps = {}
 def run(name, cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
-    steps[name] = {"ok": r.returncode == 0, "tail": (r.stdout + r.stderr)[-600:]}
+    # 윈도우 기본 인코딩(cp949)으로 읽으면 한글 출력에서 실패해 stdout 이 None 이 된다 → UTF-8 로 읽는다
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env)
+    steps[name] = {"ok": r.returncode == 0, "tail": ((r.stdout or "") + (r.stderr or ""))[-600:]}
     return r
 run("build", [sys.executable, "-m", "app.pipeline"])
 run("data_gate", [sys.executable, "tools/data_gate.py"])

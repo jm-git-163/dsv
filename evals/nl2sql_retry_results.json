@@ -1,0 +1,238 @@
+{
+ "mode": "sim",
+ "items": [
+  {
+   "q": "엄마님 최근 3회 결과",
+   "first_error": "COLUMN_NOT_FOUND",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "COLUMN_NOT_FOUND",
+     "valid_retry": true,
+     "detected_pattern": "COLUMN_NOT_FOUND"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "엄마님 직전 3회 결과",
+   "first_error": "TABLE_NOT_ALLOWED",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "TABLE_NOT_ALLOWED",
+     "valid_retry": true,
+     "detected_pattern": "TABLE_NOT_ALLOWED"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "어떤 수법에 가장 많이 속았나",
+   "first_error": "FORMAT",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "FORMAT",
+     "valid_retry": true,
+     "detected_pattern": "FORMAT"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "사칭 유형별 넘어간 횟수",
+   "first_error": "UNSAFE_SQL",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "UNSAFE_SQL",
+     "valid_retry": true,
+     "detected_pattern": "UNSAFE_SQL"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "수법별 간파율",
+   "first_error": "COLUMN_NOT_FOUND",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "COLUMN_NOT_FOUND",
+     "valid_retry": true,
+     "detected_pattern": "COLUMN_NOT_FOUND"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "유형별 막은 비율",
+   "first_error": "TABLE_NOT_ALLOWED",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "TABLE_NOT_ALLOWED",
+     "valid_retry": true,
+     "detected_pattern": "TABLE_NOT_ALLOWED"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "장면별 평균 걸린 시간",
+   "first_error": "FORMAT",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "FORMAT",
+     "valid_retry": true,
+     "detected_pattern": "FORMAT"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "과업별 완료 시간",
+   "first_error": "UNSAFE_SQL",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "UNSAFE_SQL",
+     "valid_retry": true,
+     "detected_pattern": "UNSAFE_SQL"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "문자 링크 누른 사람",
+   "first_error": "COLUMN_NOT_FOUND",
+   "status": "ok",
+   "attempts": 2,
+   "ex_ok": true,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "COLUMN_NOT_FOUND",
+     "valid_retry": true,
+     "detected_pattern": "COLUMN_NOT_FOUND"
+    },
+    {
+     "attempt": 2,
+     "outcome": "ok"
+    }
+   ]
+  },
+  {
+   "q": "스미싱 링크 클릭 수",
+   "first_error": "TABLE_NOT_ALLOWED",
+   "status": "failed",
+   "attempts": 2,
+   "ex_ok": false,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "error",
+     "error_code": "TABLE_NOT_ALLOWED",
+     "valid_retry": true,
+     "detected_pattern": "TABLE_NOT_ALLOWED"
+    },
+    {
+     "attempt": 2,
+     "outcome": "error",
+     "error_code": "TABLE_NOT_ALLOWED",
+     "valid_retry": false,
+     "detected_pattern": "TABLE_NOT_ALLOWED 반복 → 중단"
+    }
+   ]
+  },
+  {
+   "q": "최근 결과 보여 줘",
+   "first_error": "정보 없음",
+   "status": "clarification_needed",
+   "attempts": 1,
+   "ex_ok": null,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "clarification",
+     "valid_retry": false,
+     "detected_pattern": "정보가 질문에 없음 → 재시도 무효"
+    }
+   ]
+  },
+  {
+   "q": "지난번에 몇 번 틀렸어",
+   "first_error": "정보 없음",
+   "status": "clarification_needed",
+   "attempts": 1,
+   "ex_ok": null,
+   "log": [
+    {
+     "attempt": 1,
+     "outcome": "clarification",
+     "valid_retry": false,
+     "detected_pattern": "정보가 질문에 없음 → 재시도 무효"
+    }
+   ]
+  }
+ ]
+}

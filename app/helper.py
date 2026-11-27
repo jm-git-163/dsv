@@ -155,6 +155,12 @@ async def guide_agent(q: str, f: dict, categories=None) -> dict:
     from app import cards
     today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).strftime("%Y-%m-%d")
     ui = cards.index().related(q, today)          # A2UI식: 정해진 부품(lesson·benefit)만 내려보낸다
+    if a.get("found"):                            # 상충 정보(#80): 고른 카드 ↔ 최신 자동 수집 목록의 같은 제도
+        from app import conflict
+        cs = conflict.against_gold(a["title"], " ".join([a.get("claim", "")] + list(a.get("steps", []))), a.get("source", ""), a.get("date", ""))
+        if cs:
+            a = dict(a, conflicts=cs)
+            conflict.record(cs, "answer")
     return {"agent": "guide", "ok": True, "card": a, "ui": ui}
 
 
@@ -333,6 +339,8 @@ def _summarise(results: list[dict]) -> str:
         elif x["agent"] in ("guide", "life"):
             c = x["card"]
             parts.append(f"'{c['title']}' 방법을 찾았어요. 아래 순서대로 해 보세요." if c["found"] else c["message"])
+            from app import conflict
+            parts.extend(conflict.sentence(cf) for cf in c.get("conflicts", []))   # 하나를 고르지 않고 양쪽 값 + 출처·날짜
         elif x["agent"] == "companion":
             parts.append(x["text"])
         elif x["agent"] == "handoff":

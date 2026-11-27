@@ -5,7 +5,8 @@ import { ArrowSquareOut, ArrowsClockwise } from "@phosphor-icons/react";
 import { Card, SectionTitle } from "@/components/ui/card";
 
 type Item = { id: string; name: string; summary: string; link: string; ministry: string; contact: string; cycle: string; kind: string; online: boolean };
-type Resp = { source: string | null; fetched_at: string | null; count: number; items: Item[] };
+type Conflict = { name: string; label: string; message: string };
+type Resp = { source: string | null; fetched_at: string | null; count: number; items: Item[]; conflicts?: Conflict[] };
 
 export function WelfareLatest() {
   const [d, setD] = useState<Resp | null>(null), [more, setMore] = useState(false);
@@ -15,6 +16,12 @@ export function WelfareLatest() {
   return (
     <div data-testid="welfare-latest">
       <SectionTitle title="🆕 복지로 최신 목록" hint="65세 이상 · 매일 자동 확인" />
+      {/* 상충 정보(#80): 정리해 둔 안내와 숫자가 다르면 하나를 고르지 않고 양쪽 값·출처·날짜를 그대로 보여 준다 */}
+      {!!d.conflicts?.length && (
+        <Card className="mb-3 bg-honey-soft p-4" data-testid="welfare-conflicts">
+          <b className="block text-[1rem] font-extrabold">⚠ 자료마다 숫자가 달라요</b>
+          {d.conflicts.map((c, i) => <p key={i} className="mt-1 text-[0.92rem] font-semibold leading-relaxed">{c.message}</p>)}
+        </Card>)}
       <Card className="divide-y divide-line/70 overflow-hidden">
         {list.map(it => (
           <a key={it.id} href={it.link} target="_blank" rel="noopener noreferrer" className="block px-4 py-3 active:bg-black/[0.03]" data-welfare={it.id}>

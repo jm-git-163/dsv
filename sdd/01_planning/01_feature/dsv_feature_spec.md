@@ -1,6 +1,6 @@
 # 요구사항 (EARS) — 꿈결 안심 마을
 
-> 수용 기준 97개(2026-11-27 집계). 두 번째 표의 패턴 표기 84개: Ubiquitous 26 · Event 37 · State 10 · Unwanted 9 · **Optional(Where) 2**(AC-DV·AC-DC) — EARS 5패턴 모두 사용. 첫 표 AC-01~13은 패턴 열 없이 문장으로 적었다. AC ↔ 테스트 추적표는 `sdd/01_planning/10_test/README.md`.
+> 수용 기준 99개(2026-11-27 집계, AC-SC·AC-CF 추가). 두 번째 표의 패턴 표기 84개: Ubiquitous 26 · Event 37 · State 10 · Unwanted 9 · **Optional(Where) 2**(AC-DV·AC-DC) — EARS 5패턴 모두 사용. 첫 표 AC-01~13은 패턴 열 없이 문장으로 적었다. AC ↔ 테스트 추적표는 `sdd/01_planning/10_test/README.md`.
 > v30(2026-11-26) 드리프트 반영: AC-M1(만보기)·AC-EX(문자 퀴즈 5문제)·AC-GM(고리 문제는 생활 문제만)을 고치고, AC-DV·DC·DS·PD·LC를 더했다.
 
 | ID | 요구사항 (EARS) | 검증 |
@@ -108,3 +108,5 @@
 | AC-DS | Event | 사용자가 홈을 열면, 시스템은 날씨 아래에 '오늘의 한마디'(글 60개 — 속담·논어/중용 원문 풀이·앱이 직접 쓴 한마디만, '○○ 명언'·건강·돈 사실 주장 금지, web/src/data/sayings.ts) 하나를 같은 날에는 같은 글로 보여야 한다. [카톡으로 보내기]를 누르면 링크·주소 없이 그림(PNG) 파일 1개만 공유 창에 넘기고, 공유를 못 하는 기기는 그림으로 저장하며, 별은 하루 처음 보낼 때만 1개 준다. 360px 화면에서 가로로 넘치지 않는다. | proof/e2e/s61_daily_saying.py |
 | AC-PD | State | 걸음 세기에 한 번 동의한 뒤 앱이 열려 있는 동안, 시스템은 아무것도 누르지 않아도 휴대폰 가속도 센서(devicemotion)로 걸음을 세어 기기('steps' 키, 최근 14일)에 저장해야 하고, 폰을 만지는 흔들림을 걸음으로 세지 않도록 0.3~2초 간격 봉우리가 4번 이어진 뒤부터 센다(web/src/lib/pedometer.ts). 동의는 한 번만 묻고, 홈에는 오늘 걸음을 보여 준다. 웹앱은 삼성 헬스·아이폰 건강 앱의 걸음이나 앱이 닫힌 동안의 걸음을 읽지 않는다. | proof/e2e/s53_react_life.py(동의 1번 → 걸음 12번 흔들기에 10~12걸음, 다시 열면 저절로 세기, 홈 걸음 카드) |
 | AC-LC | Ubiquitous | 앱은 생활 연습을 중심에 두고 사기 연습은 한 곳(연습 탭 '사기 예방', 맨 아래)에만 둬야 한다(v30, 같은 사기 이야기 반복·잘못 익힌 습관 우려) — 홈에는 사기 전화·문자 연습 바로가기가 없어야 하고, 꿈결 스텝 고리 문제에는 사기 문자·전화 문제가 나오지 않아야 하며, 연습 탭은 '실전처럼 연습'(키오스크·송금·택시)을 먼저 보여야 한다. | proof/e2e/s44_react_smish.py(홈에 사기 연습 링크 0) · s59_dreamstep.py(놀이 중 사기 문제 0) · s42_react_shell.py(연습 탭에 '실전처럼 연습') — 연습 탭 안 순서는 E2E가 아직 보지 않음(web/src/data/menu.ts 확인) |
+| AC-SC | Unwanted | **If** AI가 만든 SQL이 검증(validate·EXPLAIN)에 실패하면, 시스템은 원래 질문·실패한 SQL·구체적 오류(error_code·message)를 붙여 다시 만들게 해야 하며(최대 3회), 같은 오류가 두 번 나오면 멈추고, 질문에 필요한 정보가 없으면(clarification_needed) 재시도하지 않고 되물어야 한다. 끝내 실패하면 카탈로그 쿼리로 대체한다(대조표 #72·#106, 2주 2차시 p.11·3주 2차시 p.12). | tests/test_nl2sql_retry.py · evals/nl2sql_retry_results.md(모의 생성기) |
+| AC-CF | Unwanted | **If** 같은 제도에 대해 정리해 둔 안내와 자동 수집한 복지 목록의 금액·나이 기준·문의 번호가 서로 겹치지 않으면, 시스템은 하나를 고르거나 평균 내지 않고 양쪽 값을 출처·날짜와 함께 보여 줘야 하고(AI 비서 답, 혜택 화면 '복지로 최신 목록'), conflict 로그(<data>/logs/conflicts.jsonl)를 남겨야 한다(대조표 #80, 2주 3차시 p.12 D5.6). | tests/test_conflict.py · E2E s62 |

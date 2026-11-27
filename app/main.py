@@ -114,10 +114,12 @@ def public_info():
 @app.get("/api/welfare/latest")
 def welfare_latest(limit: int = 30):
     """자동 수집한 복지 서비스(골드). 없으면 빈 목록 — 화면은 이 칸을 숨긴다. 수집 상태(키 이름·값은 보이지 않음)도 함께."""
+    from app import conflict
     g = collect_welfare.read_gold() or {}
     st = {k: collect_welfare.STATUS.get(k) for k in ("last_run", "ok", "error", "count")}
     return {"source": g.get("source"), "fetched_at": g.get("fetched_at"), "count": g.get("count", 0),
-            "items": (g.get("items") or [])[: max(1, min(limit, 100))], "status": st, "enabled": bool(collect_welfare.key())}
+            "items": (g.get("items") or [])[: max(1, min(limit, 100))], "status": st, "enabled": bool(collect_welfare.key()),
+            "conflicts": [dict(c, message=conflict.sentence(c)) for c in g.get("conflicts", [])]}   # 정리해 둔 카드와 숫자가 다른 제도(양쪽 값·출처·날짜)
 
 
 @app.get("/api/health/today")

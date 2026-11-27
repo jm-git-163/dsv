@@ -170,6 +170,107 @@ def fewshot_text(question: str) -> tuple[str, list[str]]:
     return "\n".join(f"질문 유형: {i['title']} ({i['intent']}) → {ex(i)}" for i, _ in hits), [i["id"] for i, _ in hits]
 
 
+# ------------------------------------------------------------------ 자기교정 루프(2주 2차시 p.11 D4.4 · 3주 2차시 p.11·12)
+# 생성 스키마 {sql, tables, assumptions, clarification_needed} → 검증(validate + EXPLAIN) → 실패면
+# '원래 질문 + 실패한 SQL + 구체적 오류'를 붙여 다시(최대 3회). 정보가 질문에 없으면(clarification) 재시도하지 않는다(무효 재시도).
+# 같은 오류가 두 번 나오면 바로 멈춘다. 그래도 안 되면 카탈로그 1위 쿼리로 대체(사람 검토 대신 결정적 대체).
+MAX_TRIES = 3
+RETRY_LOG: list[dict] = []            # 최근 시도 기록(메모리, 200개) — evals/run_eval.py 가 효과표로 집계
+GEN_SCHEMA = ('JSON 한 개만 출력: {"sql": "SELECT 한 문장 또는 null", "tables": ["쓴 표"], "assumptions": ["가정"], '
+              '"clarification_needed": "질문에 꼭 필요한 정보가 없으면 되물을 문장, 아니면 null"}')
+
+
+class NeedClarification(Exception):
+    pass
+
+
+def _parse_gen(text: str) -> dict:
+    import json as _j
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if m:
+        try:
+            d = _j.loads(m.group(0))
+            if isinstance(d, dict):
+                return {"sql": d.get("sql"), "tables": d.get("tables") or [], "assumptions": d.get("assumptions") or [],
+                        "clarification_needed": d.get("clarification_needed")}
+        except ValueError:
+            pass
+    t = (text or "").strip().strip("`").removeprefix("sql").strip()
+    if re.match(r"(?is)^\s*select\b", t):            # 형식을 안 지키고 SQL 만 준 경우도 받아서 검증
+        return {"sql": t, "tables": [], "assumptions": ["형식 미준수(SQL만 출력)"], "clarification_needed": None}
+    return {"sql": None, "tables": [], "assumptions": [], "clarification_needed": None, "format_error": True}
+
+
+def check_sql(sql: str | None) -> dict | None:
+    """검증 실패면 구조화 오류(error_code·errorCategory·isRetryable·message·context), 통과면 None.
+    실행 전에 EXPLAIN QUERY PLAN 으로 없는 표·열을 잡는다(읽기전용 연결)."""
+    if not sql:
+        return {"error_code": "FORMAT", "errorCategory": "validation", "isRetryable": True,
+                "message": "JSON 형식이 아니거나 sql 이 비었음", "context": {}}
+    try:
+        safe = validate(sql)
+    except UnsafeSQL as e:
+        m = str(e)
+        code = "TABLE_NOT_ALLOWED" if m.startswith("table not allowed") else "UNSAFE_SQL"
+        hint = f" 쓸 수 있는 표: {', '.join(sorted(TABLES))}" if code == "TABLE_NOT_ALLOWED" else " SELECT 한 문장만, 수정·삭제 금지"
+        return {"error_code": code, "errorCategory": "validation", "isRetryable": True, "message": m + " —" + hint, "context": {}}
+    try:
+        con = db.ro()
+    except sqlite3.Error as e:
+        return {"error_code": "ACCESS", "errorCategory": "access_failure", "isRetryable": False, "message": type(e).__name__, "context": {}}
+    try:
+        con.execute("EXPLAIN QUERY PLAN " + safe)
+    except sqlite3.Error as e:
+        msg = str(e)
+        code = "COLUMN_NOT_FOUND" if "no such column" in msg else "TABLE_NOT_FOUND" if "no such table" in msg else "SQL_ERROR"
+        ctx = {"column": msg.split(":")[-1].strip()} if code == "COLUMN_NOT_FOUND" else {}
+        return {"error_code": code, "errorCategory": "validation", "isRetryable": True, "message": msg, "context": ctx}
+    finally:
+        con.close()
+    return None
+
+
+def generate(question: str, chat=None, shots: str | None = None) -> dict:
+    """LLM 생성 + 자기교정. 반환: {status: ok|clarification_needed|failed, sql, tables, assumptions, attempts, log}."""
+    chat = chat or llm.chat
+    shots = fewshot_text(question)[0] if shots is None else shots
+    system = f"SQLite 스키마: {SCHEMA_DOC}\n비슷한 질문 예시:\n{shots}\n{GEN_SCHEMA}"
+    prev, log = None, []
+    for attempt in range(1, MAX_TRIES + 1):
+        user = question if prev is None else (
+            f"원래 질문: {question}\n실패한 SQL: {prev['sql']}\n오류: {prev['error']['error_code']} — {prev['error']['message']}\n"
+            "이 오류를 고쳐 같은 JSON 형식으로 다시 출력.")
+        text, src = chat(system, user, "")
+        if not text:                                   # LLM 을 못 씀(키 없음·장애) → 루프 밖에서 카탈로그로
+            log.append({"attempt": attempt, "outcome": "llm_unavailable"})
+            break
+        out = _parse_gen(text)
+        if out.get("clarification_needed") and not out.get("sql"):
+            log.append({"attempt": attempt, "outcome": "clarification", "valid_retry": False,
+                        "detected_pattern": "정보가 질문에 없음 → 재시도 무효"})
+            res = dict(out, status="clarification_needed", attempts=attempt, log=log)
+            _remember(question, res); return res
+        err = check_sql(out.get("sql"))
+        if err is None:
+            log.append({"attempt": attempt, "outcome": "ok"})
+            res = dict(out, status="ok", attempts=attempt, log=log)
+            _remember(question, res); return res
+        same = prev is not None and prev["error"]["error_code"] == err["error_code"] and prev["error"]["message"] == err["message"]
+        log.append({"attempt": attempt, "outcome": "error", "error_code": err["error_code"], "valid_retry": err["isRetryable"] and not same,
+                    "detected_pattern": err["error_code"] + (" 반복 → 중단" if same else "")})
+        if same or not err["isRetryable"]:
+            break
+        prev = {"sql": out.get("sql"), "error": err}
+    res = {"status": "failed", "sql": None, "tables": [], "assumptions": [], "clarification_needed": None, "attempts": len(log), "log": log}
+    _remember(question, res)
+    return res
+
+
+def _remember(question: str, res: dict) -> None:
+    RETRY_LOG.append({"question": question[:80], "status": res["status"], "attempts": res["attempts"], "log": res["log"]})
+    del RETRY_LOG[:-200]
+
+
 def to_sql(question: str, mode: str = "linked") -> tuple[str, str]:
     linked = mode == "linked"
     sql = template_sql(question, linked)
@@ -178,11 +279,12 @@ def to_sql(question: str, mode: str = "linked") -> tuple[str, str]:
     if not linked:
         raise UnsafeSQL("질문을 SQL로 바꿀 수 없음")
     if llm.mode() != "mock":
-        shots, _ids = fewshot_text(question)          # 카탈로그에서 찾은 비슷한 예시 3개(동적 few-shot)
-        text, src = llm.chat(f"SQLite 스키마: {SCHEMA_DOC}\n비슷한 질문 예시:\n{shots}\nSELECT 한 문장만 출력.", question, "")
-        if text:
-            return text.strip().strip("`").removeprefix("sql").strip(), "llm"
-    for item, _sc in retrieve(question, 1):           # LLM 이 없으면 1등 카탈로그 쿼리에 파라미터만 채운다
+        g = generate(question)                          # 카탈로그 few-shot 3개 + 자기교정(최대 3회)
+        if g["status"] == "ok":
+            return g["sql"], "llm" if g["attempts"] == 1 else f"llm+retry{g['attempts'] - 1}"
+        if g["status"] == "clarification_needed":
+            raise NeedClarification(g["clarification_needed"])
+    for item, _sc in retrieve(question, 1):           # LLM 이 없거나 다 실패하면 1등 카탈로그 쿼리에 파라미터만 채운다
         sql = _fill(item, question)
         if sql:
             return sql, f"catalog:{item['id']}"
@@ -193,7 +295,11 @@ def ask(question: str, mode: str = "linked") -> dict:
     if _has(question, "recent", True) and not _alias(question):   # AC-4 (w3-2): ambiguous -> ask, don't guess
         return {"question": question, "status": "clarification_needed", "sql": None, "via": "rule", "rows": [],
                 "clarification": "누구의 기록인지 'OO님'처럼 이름(별명)을 넣어 주세요."}
-    sql, how = to_sql(question, mode)
+    try:
+        sql, how = to_sql(question, mode)
+    except NeedClarification as c:                     # 정보가 질문에 없음 → 재시도 대신 되묻기
+        return {"question": question, "status": "clarification_needed", "sql": None, "via": "llm", "rows": [],
+                "clarification": str(c)}
     safe = validate(sql)
     try:
         con = db.ro()                       # 읽기전용 연결

@@ -31,6 +31,13 @@ async def main():
     ox = await pg.evaluate("document.documentElement.scrollWidth - innerWidth")
     if ox > 1: fails.append(("가로 넘침", ox))
     await pg.locator("[data-testid=welfare-latest]").screenshot(path=str(OUT / "welfare_latest.png"))
+    if await pg.locator("[data-testid=welfare-conflicts]").count(): fails.append(("상충 없는데 안내 상자", ""))
+    # 상충 정보(#80): 서버가 보낸 양쪽 값·출처·날짜 문장을 그대로 보여 준다(하나만 고르지 않음)
+    msg = "'기초연금' 금액이 자료마다 달라요: 349,700원(보건복지부, 2026-11-24) / 340,000원(공공데이터포털, 2026-12-01). 정확한 값은 보건복지상담 129에 확인하세요."
+    body["v"] = dict(FULL, conflicts=[{"name": "기초연금", "label": "금액이", "message": msg}])
+    await pg.reload(); await pg.wait_for_timeout(1200)
+    ctext = await pg.inner_text("[data-testid=welfare-conflicts]") if await pg.locator("[data-testid=welfare-conflicts]").count() else ""
+    if "349,700원" not in ctext or "340,000원" not in ctext or "2026-12-01" not in ctext: fails.append(("상충 안내 상자", ctext[:80]))
     if errs: fails.append(("pageerror", errs[:2]))
     await b.close()
     print("S62", "PASS" if not fails else "FAIL", fails); sys.exit(1 if fails else 0)

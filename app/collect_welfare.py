@@ -119,6 +119,9 @@ def write_gold(items: list[dict], dropped: list[dict], total: int, raw: bytes) -
          "raw_sha256": hashlib.sha256(raw).hexdigest()[:16], "total_reported": total, "count": len(items), "dropped": dropped,
          "items": [{"id": i["servId"], "name": i["servNm"], "summary": i["servDgst"], "link": i["servDtlLink"], "ministry": i["jurMnofNm"],
                     "contact": i["rprsCtadr"], "cycle": i["sprtCycNm"], "kind": i["srvPvsnNm"], "online": i["onapPsbltYn"] == "Y"} for i in items]}
+    from app import conflict                     # 상충 정보(#80): 정리해 둔 혜택 카드와 같은 제도의 숫자가 다르면 골드에 적고 로그
+    g["conflicts"] = conflict.compare(conflict.curated_docs() + conflict.gold_docs(g))
+    conflict.record(g["conflicts"], "collect")
     p = gold_path(); p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".tmp"); tmp.write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(p)   # 반쯤 쓴 파일을 화면이 읽지 않게
     return g
