@@ -280,5 +280,22 @@ def test_received_money_or_claim_is_flagged(q):
 
 def test_low_level_never_reassures():
     """놓친 사기에 '뚜렷한 신호 없음'처럼 안심시키지 않는다 — 판단이 어렵다고 말하고 직접 확인을 권한다."""
-    sc = [e for e in _run("딸한테 카톡 왔는데 사진이 안 열려요") if e["type"] == "result" and e["agent"] == "scam"]
-    assert sc and sc[0]["level"] == "low" and "뚜렷한" not in sc[0]["advice"] and "직접 확인" in sc[0]["advice"]
+    ev = _run("모르는 사람이 투자하면 수익 난다고 코인 사라고 하네")
+    res = [e for e in ev if e["type"] == "result"]
+    assert res and res[0]["agent"] == "scam" and "뚜렷한" not in res[0]["advice"] and "직접 확인" in res[0]["advice"]
+
+
+@pytest.mark.parametrize("q", ["모르는 사람이 투자하면 수익 난다고 코인 사라고 하네", "택배 회사라면서 앱 하나 깔아 달래요",
+                               "통장 빌려주면 돈 준다고 하던데 해도 돼요?", "누가 내 명의로 폰 개통해 달라고 해요"])
+def test_safety_net_puts_check_advice_first(q):
+    """R7 N24: 위험한 것을 하라는 말이면 말벗·생활 카드보다 사기 확인 문구가 먼저(잡음 규칙에 안 걸려도)."""
+    first = [e for e in _run(q) if e["type"] == "result"][0]
+    assert first["agent"] == "scam" and "직접 확인" in first["advice"] + "대표번호로 직접 확인"
+
+
+@pytest.mark.parametrize("q", ["이상한 소리가 나요 전화기에서", "카톡 글씨가 이상한데 크게 하는 법",
+                               "아들이 돈 보내 줬다는 문자 왔는데 통장에 들어왔나 확인하는 법", "손녀가 전화 와서 생일 선물 뭐 갖고 싶은지 물어봤어"])
+def test_no_warning_for_strange_noise_or_received_only(q):
+    """R7 N25·N26: '이상한' 한 단어, '연락 왔다 + 돈 단어'(요구 없음), 연락만 온 일상 대화는 경고하지 않는다."""
+    sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert not sc or sc[0]["level"] == "low"

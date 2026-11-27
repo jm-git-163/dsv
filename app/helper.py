@@ -53,13 +53,24 @@ RECEIVED = re.compile(r"(문자|카톡|톡|전화|메시지|연락|메일)\s*(�
                       r"|(라는|다는|라고|라며|하는)\s*(문자|카톡|톡|전화|메시지|연락)")
 _ASK = r"(달라|달래|라고|래요|래|라며|라면서|하래|라는|라네|다는|냐고|냐며|줄\s*수\s*있|해\s*줘|줘\s*라|라더)"
 _MONEY = r"(돈|현금|상품권|기프트\s*카드|계좌|송금|입금|이체|대출|수표)"
-MONEY_REQ = re.compile(_MONEY + r".{0,12}?(보내|부쳐|부치|빌려|입금|이체|송금|맡기|옮기|바꾸|사|뽑아|찾아)\S*?\s*.{0,8}?" + _ASK
+MONEY_REQ = re.compile(_MONEY + r".{0,12}?(보내|부쳐|부치|빌려|입금|이체|송금|맡기|옮기|바꾸|사|뽑아|찾아)(?!\s*(줬|주었|준\s|드렸))\S*?\s*.{0,8}?" + _ASK
                        + r"|(?<!용)돈이\s*(급히\s*|급하게\s*|좀\s*|당장\s*)?필요하(대|다는|다고|다며|다면서|다네)")
 CLAIM = re.compile(r"(" + _FAM[1:-1] + r"|은행|카드사|검찰|검사|경찰|금감원|금융감독원|수사관)(이)?(라고|라며|라면서|라는|인데)"
                    r"|(엄마|아빠|할머니|할아버지)\s*나(야|에요|예요)?(\s|$)")
 BROKEN = re.compile(r"액정|폰.{0,3}(고장|깨)|번호.{0,3}(바뀌|바꿨)|새\s*번호|임시\s*폰")
 LINK = re.compile(r"https?://|www\.|링크|주소를?\s*(누르|클릭)")
-SUSPECT = re.compile(r"사기|피싱|스미싱|수상|의심|이상한")
+SUSPECT = re.compile(r"사기|피싱|스미싱|(수상|의심|이상)\S*\s*(문자|전화(?!번호)|카톡|연락|링크|메시지)")   # '치매 의심'·'이상한 소리'는 빼기   # '이상한 소리' 같은 말은 빼기(R7 N25)
+# 안전망(R7 N24): 잡음 규칙과 별개로, 누가 위험한 것(돈·앱·개인정보·명의·투자)을 하라고 했다는 말이면 경고까진 아니어도
+# '판단 어려움 · 직접 확인' 문구가 맨 앞에 나오게 한다(놓친 사기에 말벗 대답만 하지 않게)
+THIRD_ASK = re.compile(r"래요|래\b|하래|달래|달라고|하라고|라고\s*하|다고\s*하|하던데|라는데|다는데|라네|하네|했대|래서|라며|라면서|냐고")
+RISK = re.compile(r"돈|현금|입금|송금|이체|계좌|통장|명의|개통|앱|설치|원격|개인정보|신분증|비밀번호|인증번호|카드\s*번호|"
+                  r"투자|코인|주식|리딩|수익|대출|상품권|환급|보험금|범죄|수사|합의금|병원비|미납|반송|1번|발급|보장|상환|지원금")
+CONTACTED = re.compile(r"(라는|라면서|라며|이라는데|라는데)\s*(사람|문자|전화|카톡|연락|분)|라면서|이라는데")
+
+
+def safety_net(q: str) -> bool:
+    """누가 연락해 왔거나(받은 연락·~라는 사람) 무엇을 하라고 했는데, 돈·명의·앱·개인정보·투자 같은 위험한 주제가 함께 있으면 True."""
+    return bool((THIRD_ASK.search(q) or RECEIVED.search(q) or CONTACTED.search(q)) and RISK.search(q))
 APP_PERSONAL = re.compile(r"앱\s*(을|를)?\s*(설치|깔)|원격|팀뷰어|신분증|비밀번호|OTP|인증번호|카드\s*(번호|앞|뒷)")
 _CONTACT_NOUN = re.compile(r"문자|카톡|톡|전화|메시지|연락")
 
@@ -73,7 +84,7 @@ def scam_context(q: str) -> dict:
     ask = bool(re.search(_ASK, CLAIM.sub(" ", q)))     # '딸이라고' 자체의 '라고'는 요구가 아니다
     app = bool(APP_PERSONAL.search(q))
     strong = (claim and (received or request or broken or ask)) or (request and (received or fam or broken)) \
-        or (received and bool(re.search(_MONEY, q))) or (app and (received or claim or (ask and (fam or broken))))
+        or (app and (received or claim or (ask and (fam or broken))))      # '받은 연락 + 돈 단어'만으로는 high 아님(R7 N25)
     medium = bool(LINK.search(q)) or (received and (claim or broken)) or (bool(SUSPECT.search(q)) and bool(_CONTACT_NOUN.search(q)))
     return {"received": received, "claim": claim, "request": request, "level": "high" if strong else "medium" if medium else "low",
             "suspect": bool(SUSPECT.search(q))}
@@ -106,8 +117,8 @@ def route(q: str, f: dict) -> dict:
     if HANDOFF.search(q):
         intents.append("handoff")
     sc = scam_context(q)
-    if sc["level"] != "low" or sc["received"] or sc["suspect"]:
-        intents.append("scam")      # 단어 하나(택배·주민센터…)만으로는 사기 확인으로 보내지 않는다(R6 N21)
+    if sc["level"] != "low" or sc["suspect"] or safety_net(q):
+        intents.append("scam")      # 단어 하나(택배·주민센터…)나 '연락 왔다'만으로는 사기 확인으로 보내지 않는다(R6 N21·R7 N26)
     ix = kb.index()
     g = ix.search(q, k=1, device=f.get("device"), categories={"device", "app"})
     lf = ix.search(q, k=1, categories={"life", "safety"})
@@ -122,7 +133,10 @@ def route(q: str, f: dict) -> dict:
         intents.append("guide")        # 사용법을 물었는데 어느 서브도 맡을 게 없을 때만 — 말벗 대신 안내 서브가 '모른다'(AC-H5). 다른 서브가 답하면 붙이지 않는다(R4 N14)
     if not intents:
         intents.append("companion" if CHAT.search(q) or len(q) < 25 else "guide")
-    return {"intents": list(dict.fromkeys(intents))}
+    out = list(dict.fromkeys(intents))
+    if "scam" in out:
+        out = ["scam"] + [i for i in out if i != "scam"]   # 사기 확인 문구가 대답 맨 앞에(안전망 포함)
+    return {"intents": out}
 
 
 # ------------------------------------------------------------------ subagents

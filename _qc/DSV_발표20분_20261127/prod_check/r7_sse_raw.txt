@@ -1,0 +1,774 @@
+### [R6독립-일상] 딸이라고 저장된 번호로 전화 거는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "치매 조기검진(무료), 인지 프로그램, 가족 상담을 도와줘요. 소득과 관계없어요. 대상: 만 60세 이상 조기검진, 치매 걱정되는 분과 가족.", "title": "치매안심센터", "steps": ["주소지 보건소의 치매안심센터에 전화·방문 등록", "24시간 치매상담콜센터 1899-9988", "문의 치매상담콜센터 1899-9988"], "source": "중앙치매센터·국민건강보험공단 안내(2026)", "date": "2026-11-24", "url": "https://www.nid.or.kr", "id": "G44", "also": []}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "'치매안심센터' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 아들이라고 저장한 연락처 사진 바꾸는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_kakao", "course": "smart", "label": "배움 교실: 카카오톡 사진·영상통화"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 엄마라고 부르면 전화 걸어 주는 기능 있어요?
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 딸 폰이 고장났다고 해서 서비스센터 알려 주려고
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 수술할 돈이 필요하다고 하던데 의료비 지원 받는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "생계, 복지 제도, 지원 신청이 궁금하면 보건복지상담센터 129에 물어보세요. 가까운 주민센터에서도 도와줘요.", "title": "복지·생활이 막막할 때", "steps": ["129에 전화해요", "가까운 읍면동 주민센터를 방문해요"], "source": "복지로(보건복지부)", "date": "2025", "url": "https://www.bokjiro.go.kr", "id": "G32", "also": []}, "ui": [{"type": "benefit", "id": "emergency", "label": "혜택 안내: 긴급복지 지원", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "l_bank", "course": "life", "label": "배움 교실: 은행 앱으로 안전하게 돈 보내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "'복지·생활이 막막할 때' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 아들이 보낸 돈 확인하는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 딸이 용돈 보내 줬는데 어디서 봐요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 손주한테 세뱃돈 보내 주는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 은행 직원이 계좌 바꾸라고 해서 은행에 다녀왔어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": []}, "ui": [{"type": "benefit", "id": "bankedu", "label": "혜택 안내: 은행 시니어 금융교육 체험관", "phones": [], "stale": false}, {"type": "lesson", "id": "l_bank", "course": "life", "label": "배움 교실: 은행 앱으로 안전하게 돈 보내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "'비대면 계좌개설 안심차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 돈 좀 아껴 쓰라고 아들이 그래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 생활비 돈이 필요하다고 주민센터에 말하면 돼요?
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "생계, 복지 제도, 지원 신청이 궁금하면 보건복지상담센터 129에 물어보세요. 가까운 주민센터에서도 도와줘요.", "title": "복지·생활이 막막할 때", "steps": ["129에 전화해요", "가까운 읍면동 주민센터를 방문해요"], "source": "복지로(보건복지부)", "date": "2025", "url": "https://www.bokjiro.go.kr", "id": "G32", "also": []}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "'복지·생활이 막막할 때' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 손주 학원비 보내 주려고 하는데 계좌이체 어떻게 해요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": []}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "'비대면 계좌개설 안심차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 아들한테 전화 왔는데 못 받았어요 다시 거는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["handoff", "scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "handoff · scam 동시에 확인"}
+
+data: {"type": "result", "agent": "handoff", "ok": true, "contacts": [{"name": "디지털배움터 (스마트폰 무료 교육)", "tel": "1800-0096"}, {"name": "보이스피싱 피해 신고", "tel": "112"}, {"name": "금융감독원 상담", "tel": "1332"}], "draft": "가족, 휴대폰 사용하다가 잘 모르는 게 있어서 그래. 시간 될 때 전화 한 번 줄래?", "needs_approval": true}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "low", "flags": [], "advice": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "card": {"found": true, "claim": "AI가 짧은 목소리만으로 가족 목소리를 흉내 낼 수 있어요. 목소리가 같아도 알고 있는 번호로 다시 걸어 확인해야 해요.", "title": "AI로 가족 목소리 흉내 (딥보이스)", "steps": ["전화를 끊고 알고 있는 가족 번호로 다시 걸어요", "가족끼리만 아는 '안심 암호'를 미리 정해 둬요", "전화만 듣고 절대 돈을 보내지 않아요"], "source": "딜사이트(미국 FTC 권고 인용) · 노컷뉴스 '탐지 기능 켜고 암구호 정하기'", "date": "2026-09-25", "url": "", "id": "G16", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사람에게 물어볼 수 있는 곳과 가족에게 보낼 문자 초안을 준비했어요. 보내기 전에 꼭 확인해 주세요. 이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 딸한테 카톡 왔는데 사진이 안 열려요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "low", "flags": [], "advice": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 손자가 새 폰 사 달라고 해서 같이 대리점 가요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 온누리상품권 사는 곳 알려 줘
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 택배 보내는 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 주민센터 몇 시에 문 열어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 경찰서 가는 길 알려줘
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-일상] 치매 의심 증상이 뭐예요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "low", "flags": [], "advice": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 아들이라고 하면서 카톡으로 문화상품권 사서 사진 찍어 보내래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈 이야기를 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "'누군가 신분증과 위임장으로 서류를 떼러 왔다'며 명의도용을 걱정하게 한 뒤, 가짜 신용정보원·금감원 번호로 전화하게 만들어요. 그 번호로 연결된 상대는 모두 사기범이에요.", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)", "steps": ["알려 준 번호로 전화하지 않아요", "가까운 주민센터를 직접 방문하거나 직접 찾은 대표번호로 확인해요", "명의도용이 걱정되면 어카운트인포에서 직접 조회해요", "'아무에게도 말하지 말라'는 말은 무시하고 가족·경찰에 알려요"], "source": "금융감독원 소비자경보 '주의' (2026.11.12, 아시아경제·뉴스핌 보도)", "date": "2026-11-12", "url": "", "id": "G12", "also": [{"id": "G16", "title": "AI로 가족 목소리 흉내 (딥보이스)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 모르는 번호로 딸인데 폰 깨져서 그러니 돈 좀 보내 달라고 왔어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 전화 앱의 '발신번호 및 스팸 확인'을 켜면 저장 안 된 번호가 스팸·피싱 의심인지 화면에 표시돼요.", "title": "갤럭시 모르는 전화 스팸·피싱 표시 켜기", "steps": ["'전화' 앱을 열어요", "오른쪽 위 점 세 개(더보기)를 눌러요", "'설정'을 눌러요", "'발신번호 및 스팸 확인'을 켜요", "'스팸 및 피싱 의심 전화 차단'도 켜면 의심 전화를 막아 줘요"], "source": "삼성 멤버스 '[삼성 전화] 발신번호 및 스팸 확인' 공식 담당자 글", "date": "2025", "url": "", "id": "G04", "also": [{"id": "G05", "title": "갤럭시 통화 자동 녹음"}]}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 엄마 나 폰 깨져서 임시폰이야 문자 왔어
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "p_quiz", "course": "scam", "label": "배움 교실: 진짜? 가짜? 문자 가려내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 손자가 급하게 돈이 필요하다는 문자가 왔어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_quiz", "course": "scam", "label": "배움 교실: 진짜? 가짜? 문자 가려내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 아들이 카톡으로 돈 빌려 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 딸이 문자로 상품권 번호 보내 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈 이야기를 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}, {"id": "G16", "title": "AI로 가족 목소리 흉내 (딥보이스)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 경찰이라면서 전화 와서 계좌 비밀번호 물어봐요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "authority", "label": "기관을 내세워요"}, {"id": "personal", "label": "개인정보를 달라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": [{"id": "G17", "title": "기관은 전화로 돈을 요구하지 않아요"}, {"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 금융감독원이라고 전화 와서 돈을 안전한 곳으로 옮기래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "authority", "label": "기관을 내세워요"}, {"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G17", "title": "기관은 전화로 돈을 요구하지 않아요"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 아빠 나야 휴대폰 고장 나서 친구 폰으로 카톡해
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 며느리라고 문자 왔는데 수리비 보내 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_quiz", "course": "scam", "label": "배움 교실: 진짜? 가짜? 문자 가려내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 손녀가 폰 액정 깨졌다며 인증번호 알려 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "personal", "label": "개인정보를 달라고 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 딸 번호 바뀌었다고 문자 와서 앱 깔라고 해요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 아들인데 급하게 돈 좀 부쳐 줄 수 있냐고 문자 왔어
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": [{"id": "G11", "title": "돈을 보냈다면 이 순서대로"}, {"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6독립-사기] 딸이 폰 고장 나서 PC로 카톡한다며 돈 보내 달래
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 휴대폰 액정이 깨졌어요 어떻게 해요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "p_guard", "course": "scam", "label": "배움 교실: 사기 오기 전에 막는 설정"}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 폰이 고장났어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 딸 번호가 바뀌었는데 저장하는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 아들한테 돈 보내는 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 손주한테 용돈 보내는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 은행 앱으로 돈 보내는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "l_bank", "course": "life", "label": "배움 교실: 은행 앱으로 안전하게 돈 보내기"}, {"type": "benefit", "id": "bankedu", "label": "혜택 안내: 은행 시니어 금융교육 체험관", "phones": [], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 계좌 이동 서비스 어떻게 해
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": [{"id": "G31", "title": "앱 없이 전화로 택시 부르기 (서울)"}]}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "'비대면 계좌개설 안심차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 액정 보호 필름 붙이는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": []}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 딸이라고 저장된 번호 이름 바꾸는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 손주가 용돈이 필요하다고 해서 보내려고
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "가족 이야기를 들으니 저도 좋네요. 최근에 언제 통화하셨어요? 영상통화로 얼굴 보시면 더 반가우실 거예요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 아들 계좌로 돈 부치는 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": []}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}, {"type": "benefit", "id": "dementia", "label": "혜택 안내: 치매안심센터", "phones": [["치매상담콜센터", "1899-9988"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "'비대면 계좌개설 안심차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 폰이 깨졌는데 사진 살릴 수 있어요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["companion"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "companion 확인"}
+
+data: {"type": "result", "agent": "companion", "ok": true, "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "llm": "mock", "nudge": null}
+
+data: {"type": "final", "kind": "answer", "text": "그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 난방비 지원 받는 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "전기·가스·등유·LPG·연탄 요금을 연간 금액으로 지원해요. 2026년부터 여름·겨울 구분 없이 써요. 대상: 생계·의료·주거·교육급여 중 하나 이상을 받는 가구 중 노인 등 해당 세대원이 있는 가구.", "title": "에너지바우처(냉·난방비)", "steps": ["신청: 2026.6.15 ~ 12.31, 행정복지센터 또는 복지로", "사용: 2026.7.1 ~ 2027.5.31", "금액(연간): 1인 295,200원 ~ 4인 이상 701,300원", "거동이 불편하면 가족 대리 신청 가능", "문의 에너지바우처 상담 1600-3190"], "source": "복지로 '2026년 에너지바우처 신청 안내'(2026.6.11) · 토스뱅크·KB Think 정리", "date": "2026-11-24", "url": "https://www.bokjiro.go.kr", "id": "G41", "also": [{"id": "G32", "title": "복지·생활이 막막할 때"}]}, "ui": [{"type": "benefit", "id": "energy", "label": "혜택 안내: 에너지바우처(냉·난방비)", "phones": [["에너지바우처 상담", "1600-3190"]], "stale": false}, {"type": "lesson", "id": "l_bank", "course": "life", "label": "배움 교실: 은행 앱으로 안전하게 돈 보내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "'에너지바우처(냉·난방비)' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 노인일자리 신청 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "2026년 115만 2천 개. 공익활동(안부 확인·환경 정화), 역량활용, 공동체사업단 등이 있어요. 대상: 만 65세 이상(일부 유형 60세 이상). 공익활동은 기초연금 수급자 중심.", "title": "노인일자리·사회활동", "steps": ["매년 11~12월 집중 모집, 이후 수시 추가 모집 — 주민센터·노인복지관·시니어클럽에 확인", "온라인: 노인일자리여기(seniorro.or.kr) 또는 앱", "1544-3388로 전화하면 가까운 수행기관으로 연결돼요", "문의 노인일자리 상담 1544-3388"], "source": "보건복지부 2026년 노인일자리 발표(115만 2천 개) · SBS Biz·정책브리핑", "date": "2026-11-24", "url": "https://www.seniorro.or.kr", "id": "G42", "also": []}, "ui": [{"type": "benefit", "id": "jobs", "label": "혜택 안내: 노인일자리·사회활동", "phones": [["노인일자리 상담", "1544-3388"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "'노인일자리·사회활동' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 장기요양 등급 받는 방법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "몸이 불편해 혼자 생활이 어려우면 방문요양·주야간보호·요양시설 등을 이용할 수 있어요. 대상: 65세 이상, 또는 65세 미만이라도 치매·뇌혈관질환 등 노인성 질병이 있는 분.", "title": "노인장기요양보험", "steps": ["국민건강보험공단 지사 방문·전화·노인장기요양보험 누리집에서 신청", "공단 직원 방문조사 → 의사소견서 → 등급판정(원칙 30일 이내)", "본인부담: 재가 15%·시설 20%(감경·면제 제도 있음)", "문의 국민건강보험공단 1577-1000"], "source": "보건복지부 장기요양 안내(최종수정 2026.3.31) · 국민건강보험공단", "date": "2026-11-24", "url": "https://www.longtermcare.or.kr", "id": "G43", "also": [{"id": "G45", "title": "노인맞춤돌봄서비스"}]}, "ui": [{"type": "lesson", "id": "h_dust", "course": "health", "label": "배움 교실: 미세먼지 많은 날"}, {"type": "benefit", "id": "care", "label": "혜택 안내: 노인맞춤돌봄서비스", "phones": [["보건복지상담", "129"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "'노인장기요양보험' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-일상] 휴대폰 요금 감면 받는 법
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["life"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "life 확인"}
+
+data: {"type": "result", "agent": "life", "ok": true, "card": {"found": true, "claim": "기초연금 수급자·기초생활수급자·차상위 등은 휴대폰 요금을 깎아 줘요. 대상: 기초연금 수급자, 기초생활수급자, 차상위계층, 장애인, 국가유공자 등.", "title": "휴대폰 요금 감면", "steps": ["통신사 대리점이나 행정복지센터에서 신청(신분증 지참)", "감면 금액은 자격과 요금제에 따라 달라요 — 대리점에서 확인", "문의 보건복지상담 129"], "source": "복지로·통신비 감면 제도 안내(2026)", "date": "2026-11-24", "url": "https://www.bokjiro.go.kr", "id": "G46", "also": []}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "p_guard", "course": "scam", "label": "배움 교실: 사기 오기 전에 막는 설정"}]}
+
+data: {"type": "final", "kind": "answer", "text": "'휴대폰 요금 감면' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 딸이라고 카톡 왔는데 돈 보내 달래
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 아들이라며 문자로 돈 좀 보내 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G10", "title": "수상한 문자인지 확인하기 (보호나라)"}, {"id": "G16", "title": "AI로 가족 목소리 흉내 (딥보이스)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_family", "course": "scam", "label": "배움 교실: 가족 목소리·AI 조작"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 엄마 나 폰 고장나서 이 번호로 연락해 라는 문자가 왔어
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}, {"type": "lesson", "id": "p_quiz", "course": "scam", "label": "배움 교실: 진짜? 가짜? 문자 가려내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 딸이 휴대폰 액정이 깨졌다고 돈 부쳐 달래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}, {"id": "G16", "title": "AI로 가족 목소리 흉내 (딥보이스)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 모르는 사람이 카톡으로 엄마 나야 하면서 돈 보내래
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "보이스피싱으로 돈을 보냈다면 시간이 가장 중요해요.", "title": "돈을 보냈다면 이 순서대로", "steps": ["112에 바로 신고해요", "돈을 보낸 은행 고객센터나 1332(금융감독원)에 지급정지를 요청해요", "이상한 앱을 깔았다면 비행기 모드로 바꾸고 앱을 지워요", "개인정보가 새었다면 금융감독원 개인정보 노출자 사고예방시스템(pd.fss.or.kr)에 등록해요"], "source": "금융위원회 보도자료(2023.9.26) · 금융감독원 피해 대처 안내", "date": "2026", "url": "https://www.fsc.go.kr", "id": "G11", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 은행이라고 전화 와서 계좌 옮기래요
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "내 이름으로 휴대폰에서 몰래 통장이 만들어지는 것을 막아요.", "title": "비대면 계좌개설 안심차단", "steps": ["'어카운트인포' 앱에서 '비대면 계좌개설 안심차단'을 눌러요", "동의·주의사항 확인 후 전자서명하면 끝", "또는 거래 은행 앱·영업점에서 신청해요"], "source": "대한민국 정책브리핑(금융위원회)", "date": "2025", "url": "https://www.korea.kr", "id": "G21", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 손주라고 문자 왔는데 급하게 돈이 필요하대
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "money", "label": "돈을 보내라고 해요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": []}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "삼성 메시지 앱은 한국인터넷진흥원 정보로 악성 문자를 미리 걸러 줘요.", "title": "갤럭시 악성 문자 자동 차단", "steps": ["'메시지' 앱 > 더보기 > '설정'", "'스팸 및 차단 번호 관리'를 켜요", "'악성 메시지 차단'을 켜요"], "source": "삼성전자 뉴스룸 '갤럭시 스마트폰, AI로 보이스피싱·스팸 한 번에 차단'", "date": "2025", "url": "https://news.samsung.com/kr", "id": "G06", "also": []}, "ui": [{"type": "lesson", "id": "p_quiz", "course": "scam", "label": "배움 교실: 진짜? 가짜? 문자 가려내기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### [R6제출-사기] 검찰이라고 전화 왔는데 어떻게 해
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "high", "flags": [{"id": "authority", "label": "기관을 내세워요"}, {"id": "family", "label": "가족·기관인 척해요"}], "advice": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "card": {"found": true, "claim": "금감원·검찰·경찰은 어떤 명목으로도 돈을 보내라고 요구하지 않아요.", "title": "기관은 전화로 돈을 요구하지 않아요", "steps": ["'안전계좌', '자산 검수', '수표 인출' 이야기가 나오면 사기예요", "끊고 112에 물어보세요"], "source": "금융감독원 소비자경보 (2026.11.12)", "date": "2026-11-12", "url": "", "id": "G17", "also": [{"id": "G12", "title": "주민센터 직원 사칭 전화 (2026.11 금감원 경보)"}, {"id": "G13", "title": "카드 배송 전화 (카드 신청 안 했는데?)"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}
+
