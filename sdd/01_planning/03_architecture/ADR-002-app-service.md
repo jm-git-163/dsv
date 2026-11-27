@@ -39,4 +39,7 @@ ACR + App Service for Containers(Linux S1 1대)에 배포 슬롯(DEV → PROD sw
 ## 결과
 - 좋아지는 것: 2026-11-26 실제로 v1 배포(`azure_deploy.sh`) → v2를 DEV 슬롯 `/healthz` 확인 뒤 PROD와 swap(`release.sh`)까지 했다(`05_operate/02_delivery_status/README.md`).
 - 감수하는 것: 세션이 메모리, DB가 SQLite라 여러 대로 늘리면 ARR 선호도에 기댄다. S1은 켜 두는 동안 요금이 나간다(발표 뒤 리소스 정리 필요, 대조표 #16).
+- 일부러 하지 않은 것(비례성):
+  - 카나리·트래픽 % 분할(대조표 #123·#182): 슬롯 라우팅(%)을 쓰면 같은 사람이 요청마다 두 버전을 오가는데, 대화 기억이 서버 메모리·기록이 슬롯별 SQLite 라 대화가 끊기고 기록이 갈라진다. 그래서 DEV 슬롯 `/healthz` 확인 → 전체 swap → 실패 시 즉시 swap back(`release.sh`)으로 대신한다. 상태를 Redis/Azure SQL 로 옮긴 뒤에 다시 검토.
+  - HPA·KEDA(대조표 #122): 둘 다 쿠버네티스(AKS·Container Apps) 기능이라 App Service 에는 해당 없음. App Service 에서 같은 일은 자동 확장 규칙(CPU·요청 수)인데, 위 상태 문제 때문에 지금은 1대 고정 + 경보로 둔다. 큐 길이로 늘리는 KEDA 방식은 백그라운드 작업이 복지 수집 하루 1번뿐이라 이득이 없다.
 - 후속 작업: 수평 확장이 필요해지면 Azure SQL/Redis로 상태를 옮긴 뒤 자동 확장 규칙·Container Apps를 다시 비교한다. 앱 계측(App Insights SDK)은 다음 단계.

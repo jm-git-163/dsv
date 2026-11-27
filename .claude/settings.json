@@ -5,7 +5,13 @@
    "Read(./**/*.pem)",
    "Bash(rm -rf *)",
    "Bash(az group delete*)",
-   "Bash(git push --force*)"
+   "Bash(git push --force*)",
+   "mcp__dsv-docs__write_file",
+   "mcp__dsv-docs__edit_file",
+   "mcp__dsv-docs__create_directory",
+   "mcp__dsv-docs__move_file",
+   "mcp__dsv-docs__copy_file",
+   "mcp__dsv-docs__append_file"
   ],
   "allow": [
    "Bash(python -m pytest*)",
