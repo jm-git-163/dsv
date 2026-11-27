@@ -30,8 +30,11 @@ export type HelperResult =
   | { agent: "companion"; ok: true; text: string; nudge?: string }
   | { agent: "handoff"; ok: true; contacts: { name: string; tel: string }[]; draft: string }
   | { agent: string; ok: false; error: { message: string } };
-export type HelperEvent =
+// 이벤트 계약: sdd/01_planning/05_api/events.schema.json — 모든 이벤트에 run_id·seq·ts
+type Meta = { run_id?: string; seq?: number; ts?: number };
+export type HelperEvent = Meta & (
   | { type: "step"; agent: string; text: string }
   | { type: "route"; intents: string[] }
   | ({ type: "result" } & HelperResult)
-  | { type: "final"; kind: "answer" | "crisis" | "clarify" | "refuse"; text: string; crisis?: "suicide" | "abuse" | "medical"; options?: string[]; coverage?: string | null };
+  | { type: "error"; isError: true; errorCategory: string; isRetryable: boolean; message: string }
+  | { type: "final"; kind: "answer" | "crisis" | "clarify" | "refuse" | "error"; text: string; crisis?: "suicide" | "abuse" | "medical"; options?: string[]; coverage?: string | null });

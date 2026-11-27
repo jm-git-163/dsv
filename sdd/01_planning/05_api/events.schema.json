@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dsv/helper-events",
+  "title": "AI 비서 SSE 이벤트 (POST /api/helper/ask)",
+  "description": "4주 3차시 스트리밍 UI 이벤트 계약. 모든 이벤트에 run_id·seq·ts. 순서: step(guard) → [step(coordinator)] → route → (분기: final 즉시 | step → result×N → final). 처리 중 예외는 error 뒤 final(kind=error). final 은 정확히 하나, 늘 마지막.",
+  "type": "object",
+  "required": ["type", "run_id", "seq", "ts"],
+  "properties": {
+    "type": {"enum": ["step", "route", "result", "error", "final"]},
+    "run_id": {"type": "string", "minLength": 8, "description": "한 질문(한 번의 스트림) 식별자"},
+    "seq": {"type": "integer", "minimum": 1, "description": "1부터 1씩 증가"},
+    "ts": {"type": "number", "description": "서버 시각(유닉스 초)"}
+  },
+  "allOf": [
+    {"if": {"properties": {"type": {"const": "step"}}}, "then": {"required": ["agent", "text"]}},
+    {"if": {"properties": {"type": {"const": "route"}}}, "then": {"required": ["intents"], "properties": {"intents": {"type": "array", "items": {"enum": ["refuse", "crisis", "clarify", "handoff", "scam", "guide", "life", "companion"]}}}}},
+    {"if": {"properties": {"type": {"const": "result"}}}, "then": {"required": ["agent", "ok"], "properties": {
+      "agent": {"enum": ["guide", "scam", "life", "companion", "handoff"]},
+      "isError": {"type": "boolean"},
+      "error": {"type": "object", "required": ["errorCategory", "isRetryable"]}}}},
+    {"if": {"properties": {"type": {"const": "error"}}}, "then": {"required": ["isError", "errorCategory", "isRetryable", "message"]}},
+    {"if": {"properties": {"type": {"const": "final"}}}, "then": {"required": ["kind"], "properties": {"kind": {"enum": ["answer", "refuse", "crisis", "clarify", "error"]}}}}
+  ]
+}

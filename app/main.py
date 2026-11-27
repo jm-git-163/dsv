@@ -57,6 +57,22 @@ logging.getLogger("uvicorn.access").addFilter(NoQueryInAccessLog())
 director, scammer, judge = Director(), Scammer(), Judge("v2")
 db.rw().close()  # create tables on boot so the first read-only NL2SQL call works
 collect_welfare.start_scheduler()  # 복지 서비스 자동 수집: 키(DATA_GO_KR_KEY)가 있을 때만, 켜질 때 + 하루마다(강의 2주차 DataOps)
+
+# 준비 상태(4주 1차시 startup·readiness·liveness 분리, 대조표 #117): /healthz = 살아 있음, /readyz = 검색 색인까지 올라와 질문을 받을 수 있음
+READY = {"ok": False, "error": None}
+
+
+def _warm() -> None:
+    try:
+        from app import cards, kb, nl2sql
+        kb.index(); cards.index(); nl2sql.catalog()
+        READY["ok"] = True
+    except Exception as e:                       # 색인 실패는 readyz 로 드러낸다(살아는 있음)
+        READY["error"] = type(e).__name__
+
+
+import threading as _threading  # noqa: E402
+_threading.Thread(target=_warm, name="warm-indexes", daemon=True).start()
 SESSIONS: dict[str, dict] = {}
 
 
@@ -155,6 +171,14 @@ def public_config():
     """브라우저에 공개해도 되는 설정만. 카카오 JavaScript 키는 '등록한 도메인'에서만 동작하도록 카카오가 막아 주는 공개용 키."""
     import os
     return {"kakao_js_key": os.getenv("KAKAO_JS_KEY", "")}
+
+
+@app.get("/readyz")
+def readyz():
+    """색인을 다 올리기 전엔 503 — 상태 검사·스모크가 '살아 있지만 아직 못 받는' 상태를 구분한다."""
+    if READY["ok"]:
+        return {"status": "ready"}
+    return JSONResponse({"status": "starting", "error": READY["error"]}, status_code=503)
 
 
 @app.get("/healthz")
@@ -335,8 +359,19 @@ async def helper_ask(req: HelperAskReq):
     sid, q, mode = req.sid, req.q, req.mode
 
     async def gen():
-        async for ev in helper.run(sid[:40], q, mode="companion" if mode == "companion" else "auto"):
-            yield _sse(ev)
+        # 이벤트 계약(sdd/01_planning/05_api/events.schema.json): 모든 이벤트에 run_id·seq·ts, 마지막은 늘 final 하나.
+        # 처리 중 예외가 나면 error 이벤트(구조화) 뒤 final 로 닫는다 — 화면이 기다리기만 하지 않게.
+        run_id, seq = uuid.uuid4().hex[:12], 0
+        def stamp(ev):
+            nonlocal seq
+            seq += 1
+            return dict(ev, run_id=run_id, seq=seq, ts=round(time.time(), 3))
+        try:
+            async for ev in helper.run(sid[:40], q, mode="companion" if mode == "companion" else "auto"):
+                yield _sse(stamp(ev))
+        except Exception as e:
+            yield _sse(stamp({"type": "error", "isError": True, "errorCategory": "internal", "isRetryable": True, "message": type(e).__name__}))
+            yield _sse(stamp({"type": "final", "kind": "error", "text": "잠시 문제가 생겼어요. 다시 물어봐 주세요."}))
 
     return StreamingResponse(gen(), media_type="text/event-stream")
 

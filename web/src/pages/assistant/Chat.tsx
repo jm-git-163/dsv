@@ -19,6 +19,19 @@ const CHIPS = {
   auto: ["카톡 글씨가 작아요", "이상한 문자가 왔어요", "모르는 전화가 자꾸 와요", "통화 녹음하고 싶어요", "돈을 보냈어요 어떡해요", "스마트폰 배우고 싶어요", "내 이름으로 대출 막고 싶어요", "아들한테 물어보고 싶어요"],
   companion: ["심심해", "오늘 좀 외로워", "옛날 이야기 하고 싶어", "노래 이야기 하자", "손주 자랑할게", "고마워"],
 };
+// 서버 단계 이벤트를 어르신이 읽을 말로(실시간 표시용)
+const JOB: Record<string, string> = { guide: "사용법 안내", scam: "사기 확인", life: "생활·복지 안내", companion: "말벗", handoff: "사람 연결" };
+function stepLabel(agent: string, text: string) {
+  if (agent === "guard") return "개인정보를 가리는 중…";
+  if (agent === "coordinator" && text.includes("동시에")) return "여러 가지를 동시에 찾는 중…";
+  if (agent === "coordinator") return "찾는 중…";
+  return "생각하는 중…";
+}
+function routeLabel(intents: string[]) {
+  const jobs = intents.map(i => JOB[i]).filter(Boolean);
+  return jobs.length ? `${jobs.join(" · ")} 찾는 중…` : "생각하는 중…";
+}
+
 const CRISIS = { suicide: ["109", "자살예방 상담전화 109"], abuse: ["1577-1389", "노인보호전문기관 1577-1389"], medical: ["119", "119 응급 신고"] } as const;
 const PHONE_OK = /^[0-9-]{3,13}$/;
 const Tel = ({ n, label, tone = "danger" }: { n: string; label: string; tone?: "danger" | "teal" }) => !PHONE_OK.test(n) ? null : (
@@ -85,17 +98,21 @@ export default function Chat({ mode }: { mode: "auto" | "companion" }) {
   const idRef = useRef(0), end = useRef<HTMLDivElement>(null);
   const add = (who: Msg["who"], node: React.ReactNode) => { const id = ++idRef.current; setMsgs(m => [...m, { id, who, node }]); return id; };
   const drop = (id: number) => setMsgs(m => m.filter(x => x.id !== id));
+  const update = (id: number, node: React.ReactNode) => setMsgs(m => m.map(x => (x.id === id ? { ...x, node } : x)));
   useEffect(() => { end.current?.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [msgs.length]);
 
   const send = (raw: string) => {
     const q = raw.trim().slice(0, 300); if (!q || busy) return;
     setText(""); setBusy(true); add("me", q);
-    const wait = add("ai", <span className="animate-pulse text-sub">생각하는 중…</span>);
+    // 기다리는 동안 지금 하는 단계를 실시간으로(4주 3차시 스트리밍 UI, 대조표 #89) — 화면 읽기 프로그램도 읽게 aria-live
+    const live = (t: string) => <span data-testid="live-step" aria-live="polite" className="animate-pulse text-sub">{t}</span>;
+    const wait = add("ai", live("생각하는 중…"));
     const steps: string[] = []; let finished = false;
     const lost = () => { setBusy(false); if (finished) return; finished = true; drop(wait); add("ai", "연결이 잠시 끊겼어요. 다시 물어봐 주세요."); };
     const onEvent = (ev: HelperEvent) => {
-      if (ev.type === "step") steps.push(`▶ ${ev.agent}: ${ev.text}`);
-      if (ev.type === "route") steps.push(`🧭 할 일 나누기: ${ev.intents.join(", ")}`);
+      if (ev.type === "step") { steps.push(`▶ ${ev.agent}: ${ev.text}`); update(wait, live(stepLabel(ev.agent, ev.text))); }
+      if (ev.type === "route") { steps.push(`🧭 할 일 나누기: ${ev.intents.join(", ")}`); update(wait, live(routeLabel(ev.intents))); }
+      if (ev.type === "error") steps.push(`⚠ 오류: ${ev.message}`);
       if (ev.type === "result") {
         const r = ev as HelperResult;
         if (r.ok && r.agent === "companion") { add("ai", r.text); if (r.nudge) add("card", <p className="flex items-start gap-2 font-semibold"><Heart size={22} weight="fill" className="shrink-0 text-coral" />{r.nudge}</p>); say(r.text); }
