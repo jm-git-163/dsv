@@ -1,6 +1,6 @@
 # 데모 시나리오 (대조표 #177 · 심화 포트폴리오 가이드 §04)
 
-- 영상: `portfolio/demo/DSV_데모.mp4` (4분 14초, 1920×1080) — 운영 주소(PROD)에서 `tools/record_demo.py` 로 자동 녹화. 다시 만들 때는 같은 명령(대상 주소를 인자로: DEV 슬롯이면 `python tools/record_demo.py https://app-dsv20733-dev.azurewebsites.net`).
+- 영상: `portfolio/demo/DSV_데모.mp4` (4분 15초, 1920×1080) — 운영 주소(PROD)에서 `tools/record_demo.py` 로 자동 녹화. 다시 만들 때는 같은 명령(대상 주소를 인자로: DEV 슬롯이면 `python tools/record_demo.py https://app-dsv20733-dev.azurewebsites.net`).
 - 녹화 원칙: 진짜 돈·개인정보·키 없음, 화면 위쪽 자막으로 장면 설명. 외부 공개(계정 없이 보는 링크)는 사람 승인 뒤.
 - 시각은 영상 안 대략 위치(자막 기준, ±5초).
 

@@ -6,8 +6,8 @@
 | SEC-ID | 요구 | 지금 상태 | 강제 수단 | 증거 |
 |---|---|---|---|---|
 | SEC-01 | 비밀값은 코드·저장소·브라우저에 두지 않는다 | 키는 App Service 앱 설정(PROD·DEV 슬롯)과 로컬 `.env` 에만. 브라우저에 가는 키는 도메인 제한 공개 키(카카오 JS) 1개뿐 | `.claude/settings.json` `Read(./.env*)` deny · 커밋 전 시크릿 스캔 훅 · `.gitignore` | `.claude/hooks/pre_commit_secret_scan.py`, `/api/config` 는 `kakao_js_key` 만 |
-| SEC-02 | Key Vault 로 비밀값 보관 | **아직(앱 설정 사용)**. 비밀값이 ElevenLabs 키 1개뿐이고 1인 운영이라 앱 설정으로 두었다. 키가 늘거나 교대 주기가 생기면 Key Vault 참조(`@Microsoft.KeyVault(...)`)로 옮긴다 | — | `deploy/prepare_dev_slot.sh`(슬롯 간 설정 복사) |
-| SEC-03 | 서비스 간 인증은 관리 ID(키 없음) | App Service 시스템 할당 관리 ID → ACR `AcrPull`(이미지 당김), Azure OpenAI 는 `Cognitive Services OpenAI User`(키리스) | 배포 스크립트가 역할 부여 | `deploy/azure_deploy.sh:31-41`, `deploy/prepare_dev_slot.sh:11`(acrUseManagedIdentityCreds) |
+| SEC-02 | Key Vault 로 비밀값 보관 | **아직(앱 설정 사용)**. 지금 PROD 에 넣은 비밀값이 ElevenLabs 키 1개뿐이고(AI·공공데이터 키는 아직 안 넣음) 1인 운영이라 앱 설정으로 두었다. 키가 늘거나 교대 주기가 생기면 Key Vault 참조(`@Microsoft.KeyVault(...)`)로 옮긴다 | — | `deploy/prepare_dev_slot.sh`(슬롯 간 설정 복사) |
+| SEC-03 | 서비스 간 인증은 관리 ID(키 없음) | App Service 시스템 할당 관리 ID → ACR `AcrPull`(이미지 당김), Azure OpenAI 는 연결할 때만(`AOAI_NAME` 을 주고 배포할 때) `Cognitive Services OpenAI User`(키리스) — **지금 PROD 는 미연결(llm_mode mock)** | 배포 스크립트가 역할 부여 | `deploy/azure_deploy.sh:31-41`, `deploy/prepare_dev_slot.sh:11`(acrUseManagedIdentityCreds) |
 | SEC-04 | CI/CD 는 비밀번호 없이 | GitHub Actions → Azure 는 OIDC 연동 자격(Entra 앱 `gh-dsv-deploy`), 저장된 클라이언트 비밀 없음 | 연동 자격 subject 를 이 저장소·환경으로 한정 | `.github/workflows/ci.yml`, 런북 Deployment 절 |
 | SEC-05 | 최소 권한 | CD 의 Entra 앱은 `rg-dsv20733` 한 곳에만 Contributor. 앱 관리 ID 는 AcrPull 만. 에이전트(Claude Code)는 클라우드 리소스 생성·삭제를 하지 않는다(CLAUDE.md, `az group delete` deny) | 역할 범위 · permissions deny · 파괴 명령 훅 | `.claude/settings.json`, `.claude/hooks/guard_destructive.py` |
 | SEC-06 | 개인정보 최소 수집 | 별명(≤20자)만 받는다. 질문은 PII 를 가린 뒤 처리, 사진은 메모리에서만, 걸음·지킴이 기록은 기기 안(localStorage) | 코드 | `app/pii.py`, API 명세 원칙 줄, AC-H8 |

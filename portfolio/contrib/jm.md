@@ -47,7 +47,7 @@
 (커밋 목록은 `git log` 에서 다시 만든 것 — 그 뒤 커밋은 GitHub 에서 확인)
 
 ## 3. 증빙
-- proof: `tmp/proof-results.json` — 2026-11-27 로컬 `PROOF PASS`(build·data_gate·tests·eval), 단위 테스트 72개 PASSED. 이 PC에서 `./lab.sh verify` 를 그대로 돌리면 tests 단계가 FAIL(기본 파이썬에 pytest 없음, 한글 출력 cp949 문제) — 자세히는 [`sdd/04_verify/dsv_verify.md`](../../sdd/04_verify/dsv_verify.md).
+- proof: `tmp/proof-results.json` — 2026-11-27 로컬 `PROOF PASS`(build·data_gate·tests·eval), 단위 테스트 198개 PASSED. 이 PC에서 `./lab.sh verify` 를 그대로 돌리면 tests 단계가 FAIL(기본 파이썬에 pytest 없음, 한글 출력 cp949 문제) — 자세히는 [`sdd/04_verify/dsv_verify.md`](../../sdd/04_verify/dsv_verify.md).
 - 수용 기준: 96개, AC ↔ 테스트 추적표 [`sdd/01_planning/10_test/README.md`](../../sdd/01_planning/10_test/README.md)(자동 89 · 수동 7).
 - CI: https://github.com/jm-git-163/dsv/actions — run 45908184019·45908670119 proof 잡 성공. CD 첫 실행 run 45909294244 은 Azure 로그인 실패(OIDC subject 가 ID 포함 새 형식) → 새 형식 연동 자격을 더해 재실행 성공, 그 뒤 푸시마다 성공.
 - 배포: https://app-dsv20733.azurewebsites.net/new/ (2026-11-26, v1 → v2 슬롯 swap) — [`sdd/05_operate/02_delivery_status/README.md`](../../sdd/05_operate/02_delivery_status/README.md).

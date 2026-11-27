@@ -12,7 +12,7 @@
 변경마다 (기존 PASS 유지 / 새 AC PASS / 깨진 것 / 고친 것)을 `sdd/04_verify/dsv_verify.md`에 적는다. SKIP은 통과가 아니다.
 
 ## AC ↔ 증빙 추적표 (feature spec 에서 자동 생성)
-AC 100개(2026-11-27 집계, v30 드리프트 반영 + 새 AC: AC-DV·DC·DS·PD·LC·NC·RT·CI·DQ) — 자동 게이트(proof·e2e) 93 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 72 passed(2026-11-27 proof, 커밋 41e2e1d 기준 — 그 전 커밋 기준은 69), 화면 점검 E2E `proof/e2e/s*.py` 48개(s10~s62).
+AC 100개(2026-11-27 집계, v30 드리프트 반영 + 새 AC: AC-DV·DC·DS·PD·LC·NC·RT·CI·DQ) — 자동 게이트(proof·e2e) 93 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 198 passed(2026-11-27 proof, 커밋 7f9f25e 이후), 화면 점검 E2E `proof/e2e/s*.py` 48개(s10~s62).
 
 | AC | 증빙(테스트·E2E·평가) | 자동 게이트 |
 |---|---|---|

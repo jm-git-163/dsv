@@ -55,6 +55,6 @@
 - 위험: 3D 성능(그림 마을로 대체), 배포본이 AI 키 없이 mock 으로 동작 중(2026-11-27 `/api/llm/status` 확인), 평가셋이 작음.
 
 ## Latest Verification
-- proof: `tmp/proof-results.json` — 2026-11-27 로컬 PROOF PASS(build·data_gate·tests·eval, 단위 테스트 72 PASSED). 이 PC의 `./lab.sh verify` 는 기본 파이썬에 pytest 가 없어 tests FAIL — `sdd/04_verify/dsv_verify.md` Status.
+- proof: `tmp/proof-results.json` — 2026-11-27 로컬 PROOF PASS(build·data_gate·tests·eval, 단위 테스트 198 PASSED). 이 PC의 `./lab.sh verify` 는 기본 파이썬에 pytest 가 없어 tests FAIL — `sdd/04_verify/dsv_verify.md` Status.
 - CD 첫 실행 run 45909294244(커밋 631b9e8): 처음엔 azure/login 실패 — 원인: GitHub OIDC 토큰의 subject 가 ID 포함 새 형식(repo:jm-git-163@190200893/dsv@1473752068:environment:dev)이라 등록한 연동 자격(repo:jm-git-163/dsv:environment:dev)과 불일치. 새 형식 연동 자격(github-dev-ids)을 추가하고 실패 잡만 재실행 → **성공**(2026-11-27 08:2x KST): DEV 슬롯 준비 → ACR 빌드 → DEV /healthz 스모크 → PROD swap. 확인: PROD /healthz = {status: ok, telemetry: on}, PROD 번들 = 로컬 최신(index-C1-GUomW.js), DEV 슬롯 = 이전 번들(swap 됨).
 - 배포: PROD·DEV `/healthz` 200(`{"status":"ok","llm_mode":"mock","scenarios":10}`), 2026-11-27 확인.

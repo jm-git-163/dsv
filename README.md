@@ -37,7 +37,7 @@ flowchart TB
 
 ## 데모
 - PROD: https://app-dsv20733.azurewebsites.net/new/ · DEV 슬롯: https://app-dsv20733-dev.azurewebsites.net (2026-11-27 둘 다 `/healthz` 200 확인)
-- 데모 영상(4분 14초): [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4) — 운영 주소에서 자동 녹화(`tools/record_demo.py`), 시나리오 3개 + 실패·통제 1개. 장면·AC 연결은 [sdd/05_operate/demo_scenarios.md](sdd/05_operate/demo_scenarios.md). 외부 공개 링크는 사람 승인 뒤
+- 데모 영상(4분 15초): [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4) — 운영 주소에서 자동 녹화(`tools/record_demo.py`), 시나리오 3개 + 실패·통제 1개. 장면·AC 연결은 [sdd/05_operate/demo_scenarios.md](sdd/05_operate/demo_scenarios.md). 외부 공개 링크는 사람 승인 뒤
 - 주의: 지금 배포본은 AI 키 없이 동작한다(`/api/llm/status` mode=mock → 사기범 대사·말벗은 준비한 문장).
 
 ## 지표 (Before → After, 원자료 [evals/results.md](evals/results.md))
@@ -63,7 +63,7 @@ flowchart TB
 | 4 | 평가 리포트 | [evals/results.md](evals/results.md) · `python -m evals.run_eval --gate` |
 | 5 | 운영 증빙 | [런북](sdd/05_operate/01_runbooks/app.md) · [배포 상태](sdd/05_operate/02_delivery_status/README.md) · [portfolio/captures/](portfolio/captures/)(캡처 아직 없음) |
 | 6 | 거버넌스 | [AI 영향평가서](sdd/04_verify/01_feature/ai_impact_assessment.md) · [model card](sdd/04_verify/01_feature/model_card.md) · [통제 매핑](sdd/01_planning/09_security/control_mapping.md) · [6 게이트](sdd/04_verify/01_feature/governance_gates.md) · [강제 장치 지도](sdd/01_planning/09_security/gates.md) |
-| 7 | 데모 영상 | [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4)(4분 14초) · [demo_scenarios.md](sdd/05_operate/demo_scenarios.md) |
+| 7 | 데모 영상 | [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4)(4분 15초) · [demo_scenarios.md](sdd/05_operate/demo_scenarios.md) |
 | 8 | 개인 기여 기술서 | [portfolio/contrib/](portfolio/contrib/) |
 
 ## 화면(기능) 한눈에
@@ -126,7 +126,7 @@ uvicorn app.main:app --reload --port 8000
 ## 2. 테스트·평가
 ```bash
 pip install pytest httpx
-python -m pytest -q          # 단위·수용 테스트 72개 (2026-11-27 72 passed)
+python -m pytest -q          # 단위·수용 테스트 198개 (2026-11-27 198 passed)
 python -m evals.run_eval      # Before/After 표 → evals/results.md
 ```
 
