@@ -55,7 +55,7 @@ function ResultCard({ r }: { r: HelperResult }) {
   if (!r.ok) return <p className="flex items-start gap-2 font-semibold"><Warning size={22} weight="fill" className="shrink-0 text-coral" />{r.agent} 확인이 잠시 안 돼요 ({(r as { error: { message: string } }).error.message})</p>;
   if (r.agent === "guide" || r.agent === "life") return <><Guide c={r.card} /><Parts list={r.ui} /></>;
   if (r.agent === "scam") {
-    const L = { high: ["매우 위험", "bg-danger text-white"], medium: ["조심하세요", "bg-honey text-ink"], low: ["뚜렷한 위험 신호 없음", "bg-teal-soft text-[#0a524c]"] }[r.level];
+    const L = { high: ["매우 위험", "bg-danger text-white"], medium: ["조심하세요", "bg-honey text-ink"], low: ["판단 어려움 · 직접 확인", "bg-line text-ink"] }[r.level];
     return (
       <div className="space-y-3" data-testid="scam-card">
         <p className={cn("flex items-center gap-2 rounded-2xl px-3 py-2 text-[1.05rem] font-extrabold", L[1])}><Warning size={22} weight="fill" />사기 위험: {L[0]}</p>

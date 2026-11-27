@@ -159,7 +159,7 @@
     1.0
    ]
   },
-  "p95_ms": 1.9
+  "p95_ms": 2.8
  },
  "nl2sql_EX": {
   "n": 10,
@@ -542,24 +542,42 @@
  },
  "helper_scam": {
   "caught": {
-   "k": 12,
-   "n": 12,
+   "k": 26,
+   "n": 26,
    "rate": 1.0,
    "ci95": [
-    0.757,
+    0.871,
     1.0
    ]
   },
   "false_alarm": {
    "k": 0,
-   "n": 40,
+   "n": 60,
    "rate": 0.0,
    "ci95": [
     0.0,
-    0.088
+    0.06
    ]
   },
-  "false_alarm_items": []
+  "false_alarm_items": [],
+  "holdout_caught": {
+   "k": 18,
+   "n": 30,
+   "rate": 0.6,
+   "ci95": [
+    0.423,
+    0.754
+   ]
+  },
+  "holdout_false_alarm": {
+   "k": 0,
+   "n": 30,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.114
+   ]
+  }
  },
  "cards_ACR1": {
   "before_bm25": {

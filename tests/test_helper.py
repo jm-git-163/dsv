@@ -261,3 +261,24 @@ def test_everyday_money_phone_questions_are_not_scam(q):
 def test_impersonation_with_contact_is_flagged(q):
     sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
     assert sc and sc[0]["level"] in ("medium", "high") and any(f["id"] == "family" for f in sc[0]["flags"])
+
+
+@pytest.mark.parametrize("q", ["딸이라고 저장된 번호로 전화 거는 법", "엄마라고 부르면 전화 걸어 주는 기능 있어요?", "택배 보내는 방법",
+                               "주민센터 몇 시에 문 열어요", "경찰서 가는 길 알려줘", "온누리상품권 사는 곳 알려 줘", "생활비 돈이 필요하다고 주민센터에 말하면 돼요?"])
+def test_single_word_or_claim_suffix_is_not_a_warning(q):
+    """R6 N21: 단어 하나(택배·주민센터·경찰서·상품권)나 '딸이라고 저장된' 같은 말에는 경고하지 않는다."""
+    sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert not sc or sc[0]["level"] == "low"
+
+
+@pytest.mark.parametrize("q", ["손자가 급하게 돈이 필요하다는 문자가 왔어요", "아들인데 급하게 돈 좀 부쳐 줄 수 있냐고 문자 왔어",
+                               "아빠 나야 휴대폰 고장 나서 친구 폰으로 카톡해", "손녀가 폰 액정 깨졌다며 인증번호 알려 달래요"])
+def test_received_money_or_claim_is_flagged(q):
+    sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert sc and sc[0]["level"] in ("medium", "high")
+
+
+def test_low_level_never_reassures():
+    """놓친 사기에 '뚜렷한 신호 없음'처럼 안심시키지 않는다 — 판단이 어렵다고 말하고 직접 확인을 권한다."""
+    sc = [e for e in _run("딸한테 카톡 왔는데 사진이 안 열려요") if e["type"] == "result" and e["agent"] == "scam"]
+    assert sc and sc[0]["level"] == "low" and "뚜렷한" not in sc[0]["advice"] and "직접 확인" in sc[0]["advice"]

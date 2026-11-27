@@ -1,0 +1,4 @@
+import{c as e}from"./speech-DgRxB730.js";import{i as t,p as n}from"./index-B9xrFYbw.js";var r=()=>{let t=e.get(`hsid`,``);return t||(t=`h`+Math.random().toString(36).slice(2,10),e.set(`hsid`,t)),t},i=()=>({sid:r(),device:n(),apps:e.get(`myapps`,[]),family:e.get(`family`,``)}),a=()=>t(`/api/helper/facts`,i()).catch(()=>{});async function o(e,t){let n=await fetch(`/api/helper/ask`,{method:`POST`,headers:{"Content-Type":`application/json`},body:JSON.stringify({sid:r(),...e})});if(!n.ok||!n.body)throw Error(`HTTP `+n.status);let i=n.body.getReader(),a=new TextDecoder,o=``;for(;;){let{value:e,done:n}=await i.read();if(n)break;o+=a.decode(e,{stream:!0});for(let e;(e=o.indexOf(`
+
+`))>=0;){let n=o.slice(0,e);o=o.slice(e+2);for(let e of n.split(`
+`))e.startsWith(`data: `)&&t(JSON.parse(e.slice(6)))}}}export{a as n,o as t};

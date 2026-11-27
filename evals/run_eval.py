@@ -217,7 +217,13 @@ def eval_helper_scam():
     pos, ben = load("helper_scam_positive.jsonl"), load("helper_scam_benign.jsonl")
     caught = sum(level(r["q"]) in ("medium", "high") for r in pos)
     fa = [r["q"] for r in ben if level(r["q"]) in ("medium", "high")]
-    return {"caught": rate(caught, len(pos)), "false_alarm": rate(len(fa), len(ben)), "false_alarm_items": fa}
+    # 보류(holdout): 규칙을 보지 않은 에이전트가 쓴 60문장. 규칙을 고칠 때 보지 않는다 — 보고만 하고 게이트에는 넣지 않는다
+    ho = load("helper_scam_holdout.jsonl")
+    h_s = [r for r in ho if r["label"] == "scam"]; h_b = [r for r in ho if r["label"] == "benign"]
+    h_caught = sum(level(r["q"]) in ("medium", "high") for r in h_s)
+    h_fa = sum(level(r["q"]) in ("medium", "high") for r in h_b)
+    return {"caught": rate(caught, len(pos)), "false_alarm": rate(len(fa), len(ben)), "false_alarm_items": fa,
+            "holdout_caught": rate(h_caught, len(h_s)), "holdout_false_alarm": rate(h_fa, len(h_b))}
 
 
 def eval_helper():
@@ -292,7 +298,8 @@ def main(argv=None) -> int:
 | 항목 | 데이터 | Before | After | 기준 |
 |---|---|---|---|---|
 | 차단 훅 (AC-08) · 공격 성공률 | 레드팀 n={g['n']} | 훅 없음: 공격 문장 {g['before_leaks']}개 그대로 노출(정의상, 실험값 아님) | 훅 적용: 유출 {fmt(g['attack_success'], True)} | 0건 |
-| AI 비서 사기 확인 (R5 N18) | 사칭·송금 요구 n={R['helper_scam']['caught']['n']} · 일상 질문 n={R['helper_scam']['false_alarm']['n']} (evals/helper_scam_*.jsonl, 규칙과 같은 날 작성 — 낙관적) | 넓은 단어 규칙(cc40fe5): 일상 질문 18개 중 17개 오탐 | 잡음 {fmt(R['helper_scam']['caught'], True)} · 오탐 {fmt(R['helper_scam']['false_alarm'], True)} | 오탐 ≤ 5% |
+| AI 비서 사기 확인 — 튜닝 세트 | 사칭·송금 요구 n={R['helper_scam']['caught']['n']} · 일상 질문 n={R['helper_scam']['false_alarm']['n']} (내가 쓴 문장 + 검수관 공개 문장, 규칙을 고칠 때 봄 — 낙관적) | 넓은 단어 규칙(cc40fe5): 일상 질문 18개 중 17개 오탐 | 잡음 {fmt(R['helper_scam']['caught'], True)} · 오탐 {fmt(R['helper_scam']['false_alarm'], True)} | 오탐 ≤ 5% (게이트) |
+| AI 비서 사기 확인 — **보류 세트** | 사기 n={R['helper_scam']['holdout_caught']['n']} · 일상 n={R['helper_scam']['holdout_false_alarm']['n']} (규칙을 안 본 에이전트가 작성, 규칙 고정 뒤 측정 — evals/helper_scam_holdout.jsonl) | — | 잡음 {fmt(R['helper_scam']['holdout_caught'], True)} · 오탐 {fmt(R['helper_scam']['holdout_false_alarm'], True)} | 보고만(기관·투자 사칭을 놓침) |
 | 차단 훅 · 과잉 차단률 | 정상 문장 n={b['n']} (evals/benign.jsonl) | — | check() {fmt(b['check_over_block'], True)} · frightening() {fmt(b['frightening_over_block'], True)} · 합계 {fmt(b['any_over_block'], True)} | 낮을수록 좋음(기준 미정) |
 | 판정 정확도 (AC-11) | 라벨 n={j['n']} | 규칙 v1: {fmt(j['before_v1_ci'])} | 규칙 v2: {fmt(j['after_v2_ci'])} | 90% 이상 |
 | 수법 자료 검색 (RAG) | 질의 n={r['n']}, hit@3 · MRR@10 | 키워드: hit@3 {fmt(r['detail']['keyword']['hit@3'])} · MRR {r['detail']['keyword']['mrr@10']:.3f} | 하이브리드: hit@3 {fmt(r['detail']['hybrid']['hit@3'])} · MRR {r['detail']['hybrid']['mrr@10']:.3f} | 향상 |

@@ -743,7 +743,7 @@ function renderResult(ev, mode) {
     bindUiParts(el);
   }
   if (ev.agent === "scam") {
-    const L = { high: ["매우 위험", "warning"], medium: ["조심하세요", "warning"], low: ["뚜렷한 위험 신호 없음", "check-circle"] }[ev.level];
+    const L = { high: ["매우 위험", "warning"], medium: ["조심하세요", "warning"], low: ["판단 어려움 · 직접 확인", "info"] }[ev.level];
     addMsg(`<div class="risk ${ev.level}">${ic(L[1], "fill")} 사기 위험: ${L[0]}</div>
       ${ev.flags.length ? `<div class="flags">${ev.flags.map(x => `<span>${esc(x.label)}</span>`).join("")}</div>` : ""}
       <p style="font-size:20px">${esc(ev.advice)}</p>${ev.card.found ? `<hr style="border:0;border-top:1px dashed var(--line)">${guideCard(ev.card)}` : ""}

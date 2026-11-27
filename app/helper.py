@@ -46,32 +46,48 @@ SCAMWORDS = re.compile(r"(문자|전화|카톡|메시지).{0,12}(왔|받았)|링
 LIFEWORDS = re.compile(r"배우|교육|택시|병원|복지|연금|주민센터에\s*가|민원|지원금\s*신청|외출|버스")
 CHAT = re.compile(r"^(안녕|심심|외로|적적|뭐\s*해|오늘|날씨|밥|잘\s*잤|고마워|사랑|보고\s*싶)|심심해|외로워|이야기\s*하자|말벗|얘기\s*하자")
 
-# ---- 가족·기관 사칭 메신저 피싱(R4 N15) — 단어 하나가 아니라 '요구받았다'·'사칭했다' 맥락이 있을 때만(R5 N18 오탐 수정)
-_FAM = r"(딸|아들|엄마|아빠|손주|손자|손녀|며느리|사위)"
-_ASK = r"(달|라고|래|라며|라면서|하래|라는|해\s*줘|줘\s*라)"
-_CONTACT = r"(왔|와서|와요|연락|전화|문자|카톡|메시지)"
-MONEY_REQ = re.compile(r"(돈|상품권|기프트\s*카드).{0,10}(보내|부쳐|부치|빌려|입금|이체|송금|맡기|옮기|사)\s*(\S*\s*)?" + _ASK
-                       + r"|(?<!용)돈이\s*(급히\s*|급하게\s*|좀\s*)?필요하(대|다고|다며|다면서)"
-                       + r"|계좌.{0,8}(옮기|이동|바꾸).{0,3}" + _ASK)
-CLAIM = re.compile(r"(" + _FAM[1:-1] + r"|은행|카드사|검찰|경찰)(이)?라(고|며|면서)\s*.{0,15}" + _CONTACT
-                   + r"|(문자|카톡|전화|메시지|연락).{0,12}" + _FAM + r"(이)?라(고|며|면서)")
-IMPOSTER = re.compile(r"(엄마|아빠)\s*나(야|에요|예요)?\s")
-BROKEN = re.compile(r"액정|폰.{0,3}(고장|깨)|번호.{0,3}(바뀌|바꿨)|새\s*번호")
-FAM_NEAR = re.compile(_FAM + r".{0,6}(액정|폰|휴대폰|번호)")
-REPORTED = re.compile(r"다며|다고|래|라고|라는|연락|왔")
+# ---- 사기 확인 원칙(R6 N21): 경고는 '연락을 받았다·사칭했다·돈을 요구했다'는 증거가 있을 때만.
+#      택배·주민센터·상품권 같은 단어 하나로는 경고하지 않는다(일상 질문 오탐). 근거: evals/helper_scam_*.jsonl
+_FAM = r"(딸|아들|엄마|아빠|손주|손자|손녀|며느리|사위|조카)"
+RECEIVED = re.compile(r"(문자|카톡|톡|전화|메시지|연락|메일)\s*(이|가|으로|로|를)?\s*.{0,8}?(왔|와서|와요|오는데|오더니|받았|받은|받고|옴)"
+                      r"|(라는|다는|라고|라며|하는)\s*(문자|카톡|톡|전화|메시지|연락)")
+_ASK = r"(달라|달래|라고|래요|래|라며|라면서|하래|라는|라네|다는|냐고|냐며|줄\s*수\s*있|해\s*줘|줘\s*라|라더)"
+_MONEY = r"(돈|현금|상품권|기프트\s*카드|계좌|송금|입금|이체|대출|수표)"
+MONEY_REQ = re.compile(_MONEY + r".{0,12}?(보내|부쳐|부치|빌려|입금|이체|송금|맡기|옮기|바꾸|사|뽑아|찾아)\S*?\s*.{0,8}?" + _ASK
+                       + r"|(?<!용)돈이\s*(급히\s*|급하게\s*|좀\s*|당장\s*)?필요하(대|다는|다고|다며|다면서|다네)")
+CLAIM = re.compile(r"(" + _FAM[1:-1] + r"|은행|카드사|검찰|검사|경찰|금감원|금융감독원|수사관)(이)?(라고|라며|라면서|라는|인데)"
+                   r"|(엄마|아빠|할머니|할아버지)\s*나(야|에요|예요)?(\s|$)")
+BROKEN = re.compile(r"액정|폰.{0,3}(고장|깨)|번호.{0,3}(바뀌|바꿨)|새\s*번호|임시\s*폰")
+LINK = re.compile(r"https?://|www\.|링크|주소를?\s*(누르|클릭)")
+SUSPECT = re.compile(r"사기|피싱|스미싱|수상|의심|이상한")
+APP_PERSONAL = re.compile(r"앱\s*(을|를)?\s*(설치|깔)|원격|팀뷰어|신분증|비밀번호|OTP|인증번호|카드\s*(번호|앞|뒷)")
+_CONTACT_NOUN = re.compile(r"문자|카톡|톡|전화|메시지|연락")
+
+
+def scam_context(q: str) -> dict:
+    received = bool(RECEIVED.search(q))
+    claim = bool(CLAIM.search(q))
+    request = bool(MONEY_REQ.search(q))
+    fam = bool(re.search(_FAM, q))
+    broken = bool(BROKEN.search(q))
+    ask = bool(re.search(_ASK, CLAIM.sub(" ", q)))     # '딸이라고' 자체의 '라고'는 요구가 아니다
+    app = bool(APP_PERSONAL.search(q))
+    strong = (claim and (received or request or broken or ask)) or (request and (received or fam or broken)) \
+        or (received and bool(re.search(_MONEY, q))) or (app and (received or claim or (ask and (fam or broken))))
+    medium = bool(LINK.search(q)) or (received and (claim or broken)) or (bool(SUSPECT.search(q)) and bool(_CONTACT_NOUN.search(q)))
+    return {"received": received, "claim": claim, "request": request, "level": "high" if strong else "medium" if medium else "low",
+            "suspect": bool(SUSPECT.search(q))}
 
 
 def impersonation(q: str) -> bool:
-    """가족·기관인 척하는 연락을 받았다는 말인가(받은 연락·요구 맥락이 함께 있어야 True)."""
-    if CLAIM.search(q):
-        return True
-    if IMPOSTER.search(q) and re.search(_CONTACT, q):
-        return True
-    return bool(BROKEN.search(q) and FAM_NEAR.search(q) and REPORTED.search(q))
+    c = scam_context(q)
+    return c["claim"] and (c["received"] or c["request"])
 
 
 def money_request(q: str) -> bool:
-    return bool(MONEY_REQ.search(q))
+    c = scam_context(q)
+    return c["request"] and c["level"] == "high"
+
 
 HOWTO = re.compile(r"\S+는\s*(법|방법)|방법|어떻게\s*(해|하|켜|바꾸|보내)|설정")
 VAGUE = re.compile(r"^(이거|그거|저거|이게|어떡해|몰라|모르겠어|도와줘|이상해)[\s?!.]*$")
@@ -89,8 +105,9 @@ def route(q: str, f: dict) -> dict:
     intents = []
     if HANDOFF.search(q):
         intents.append("handoff")
-    if SCAMWORDS.search(q) or impersonation(q) or money_request(q):
-        intents.append("scam")
+    sc = scam_context(q)
+    if sc["level"] != "low" or sc["received"] or sc["suspect"]:
+        intents.append("scam")      # 단어 하나(택배·주민센터…)만으로는 사기 확인으로 보내지 않는다(R6 N21)
     ix = kb.index()
     g = ix.search(q, k=1, device=f.get("device"), categories={"device", "app"})
     lf = ix.search(q, k=1, categories={"life", "safety"})
@@ -145,13 +162,14 @@ async def scam_agent(q: str, f: dict) -> dict:
         flags.append({"id": "money", "label": "돈을 보내라고 해요"})
     if impersonation(q):
         flags.append({"id": "family", "label": "가족·기관인 척해요"})
-    n = len(flags)
-    level = "high" if n >= 3 or any(x["id"] in ("money", "app", "secret", "family") for x in flags) and n >= 2 else "medium" if n >= 1 else "low"
+    level = scam_context(q)["level"]          # 경고 수준은 맥락(받은 연락·사칭·요구)으로, flags 는 이유 표시용
+    if LINK.search(q) and len(flags) >= 3:    # 받은 문자를 그대로 붙여 넣은 경우: 링크 + 재촉·미끼·돈 신호가 겹치면 높음(AC-H6)
+        level = "high"
     card = kb.index().answer(q, categories={"scam", "safety"})
     advice = {
         "high": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.",
         "medium": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.",
-        "low": "뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요.",
+        "low": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.",
     }[level]
     return {"agent": "scam", "ok": True, "level": level, "flags": flags, "advice": advice, "card": card,
             "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
