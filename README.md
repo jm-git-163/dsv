@@ -37,7 +37,7 @@ flowchart TB
 
 ## 데모
 - PROD: https://app-dsv20733.azurewebsites.net/new/ · DEV 슬롯: https://app-dsv20733-dev.azurewebsites.net (2026-11-27 둘 다 `/healthz` 200 확인)
-- 데모 영상(5분): **아직 녹화 전** — 계획은 [portfolio/demo.md](portfolio/demo.md)
+- 데모 영상(4분 14초): [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4) — 운영 주소에서 자동 녹화(`tools/record_demo.py`), 시나리오 3개 + 실패·통제 1개. 장면·AC 연결은 [sdd/05_operate/demo_scenarios.md](sdd/05_operate/demo_scenarios.md). 외부 공개 링크는 사람 승인 뒤
 - 주의: 지금 배포본은 AI 키 없이 동작한다(`/api/llm/status` mode=mock → 사기범 대사·말벗은 준비한 문장).
 
 ## 지표 (Before → After, 원자료 [evals/results.md](evals/results.md))
@@ -49,21 +49,21 @@ flowchart TB
 - 모두 직접 만든 소규모 세트(28~32건)라 개발 단계 지표다. 신뢰구간은 원자료에.
 
 ## 운영 증빙 (사실만, 자세히는 [02_delivery_status](sdd/05_operate/02_delivery_status/README.md))
-- 2026-11-26 Azure App Service(Linux S1, koreacentral) 배포 — `rg-dsv20733` / `app-dsv20733` / `dsv20733acr`. v1 첫 배포(`deploy/azure_deploy.sh`) → v2 를 DEV 슬롯 `/healthz` 확인 뒤 PROD 와 swap(`deploy/release.sh`). 관리 ID(AcrPull), 모든 리소스에 team·week·owner 태그(값은 포털 확인 필요). 정확한 배포 시각은 확인 필요.
-- App Insights 는 리소스만 있다 — 11-26 배포본에는 앱 안 계측이 없다(계측 코드는 커밋 41e2e1d, 배포 반영 확인 필요).
+- 2026-11-26 Azure App Service(Linux S1, koreacentral) 배포 — `rg-dsv20733` / `app-dsv20733` / `dsv20733acr`. v1 첫 배포(`deploy/azure_deploy.sh`) → v2 를 DEV 슬롯 `/healthz` 확인 뒤 PROD 와 swap(`deploy/release.sh`). 관리 ID(AcrPull), 모든 리소스에 team·week·owner 태그(값은 포털 확인 필요). 2026-11-27 부터는 main 푸시마다 CD 가 자동 배포(시각·커밋은 GitHub Actions 기록).
+- App Insights 앱 안 계측(OpenTelemetry) 켜짐 — PROD `/healthz` 의 `telemetry: on`(2026-11-27 확인). 경보 규칙·대시보드 캡처는 아직(사람이 포털에서).
 - 되돌리기(swap back)는 아직 실행하지 않았다. 스케일 아웃도 하지 않았다(S1 1대).
-- 2026-11-27 GitHub 비공개 저장소에 푸시, CI(proof · data gate · eval gate) 통과. CD(deploy-dev)는 OIDC 연결 전엔 건너뛰었고, 같은 날 OIDC(`deploy/setup_github_oidc.sh`) 연결 뒤 커밋 631b9e8 부터 자동 배포 흐름 — 첫 실행 결과는 확인 필요.
+- 2026-11-27 GitHub 비공개 저장소에 푸시, CI(proof · data gate · eval gate) 통과. CD(deploy-dev)는 OIDC 연결 전엔 건너뛰었고, 같은 날 OIDC(`deploy/setup_github_oidc.sh`) 연결 뒤 커밋 631b9e8 부터 자동 배포 흐름 — 첫 실행은 OIDC subject 형식 차이로 실패했다가 새 형식 연동 자격을 더해 성공, 그 뒤 푸시마다 성공(마지막 확인 커밋 f8a59a4).
 
 ## 포트폴리오 패키지 8종
 | # | 구성 | 위치 |
 |---|---|---|
 | 1 | README | 이 문서 |
-| 2 | SDD 정본 | [sdd/](sdd/) — 00_sources · [01_planning](sdd/01_planning/)(EARS AC 96개 [spec](sdd/01_planning/01_feature/dsv_feature_spec.md)·ADR 7개·데이터 계보·NFR·보안) · [02_plan](sdd/02_plan/01_feature/dsv_todos.md) · [03_build](sdd/03_build/INDEX.md) · [04_verify](sdd/04_verify/dsv_verify.md) · [05_operate](sdd/05_operate/) · 99_toolchain |
+| 2 | SDD 정본 | [sdd/](sdd/) — 00_sources · [01_planning](sdd/01_planning/)(EARS AC 99개 [spec](sdd/01_planning/01_feature/dsv_feature_spec.md)·ADR 7개·데이터 계보·NFR·보안) · [02_plan](sdd/02_plan/01_feature/dsv_todos.md) · [03_build](sdd/03_build/INDEX.md) · [04_verify](sdd/04_verify/dsv_verify.md) · [05_operate](sdd/05_operate/) · 99_toolchain |
 | 3 | 소스·인프라·하네스 | [app/](app/) · [web/](web/) · [infra/main.bicep](infra/main.bicep) · [deploy/](deploy/) · [.claude/](.claude/) · [.mcp.json](.mcp.json) · [.agentic-dev/contract.json](.agentic-dev/contract.json) · [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 | 4 | 평가 리포트 | [evals/results.md](evals/results.md) · `python -m evals.run_eval --gate` |
 | 5 | 운영 증빙 | [런북](sdd/05_operate/01_runbooks/app.md) · [배포 상태](sdd/05_operate/02_delivery_status/README.md) · [portfolio/captures/](portfolio/captures/)(캡처 아직 없음) |
 | 6 | 거버넌스 | [AI 영향평가서](sdd/04_verify/01_feature/ai_impact_assessment.md) · [model card](sdd/04_verify/01_feature/model_card.md) · [통제 매핑](sdd/01_planning/09_security/control_mapping.md) · [6 게이트](sdd/04_verify/01_feature/governance_gates.md) · [강제 장치 지도](sdd/01_planning/09_security/gates.md) |
-| 7 | 데모 영상 | [portfolio/demo.md](portfolio/demo.md)(녹화 전) |
+| 7 | 데모 영상 | [portfolio/demo/DSV_데모.mp4](portfolio/demo/DSV_데모.mp4)(4분 14초) · [demo_scenarios.md](sdd/05_operate/demo_scenarios.md) |
 | 8 | 개인 기여 기술서 | [portfolio/contrib/](portfolio/contrib/) |
 
 ## 화면(기능) 한눈에

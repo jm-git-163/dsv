@@ -12,7 +12,7 @@
 ## Deployment
 - 최초: `bash deploy/azure_deploy.sh`(Cloud Shell, 사람이 실행) — 2026-11-26 v1.
 - 갱신(수동): `RG=rg-dsv20733 APP=app-dsv20733 ACR=dsv20733acr bash deploy/prepare_dev_slot.sh` → `RG=… APP=… ACR=… TAG=v2 bash deploy/release.sh` — 2026-11-26 v2.
-- 갱신(자동, 커밋 631b9e8 부터): main 푸시 → CI proof → OIDC 로그인(Entra 앱 `gh-dsv-deploy`, `rg-dsv20733` 한정 Contributor) → `prepare_dev_slot.sh` → `release.sh`(태그 = 커밋 SHA). 첫 실행 run 45909294244 은 `azure/login` 단계 실패로 표시 — 원인·재실행 결과 확인 필요.
+- 갱신(자동, 커밋 631b9e8 부터): main 푸시 → CI proof → OIDC 로그인(Entra 앱 `gh-dsv-deploy`, `rg-dsv20733` 한정 Contributor) → `prepare_dev_slot.sh` → `release.sh`(태그 = 커밋 SHA). 첫 실행 run 45909294244 은 `azure/login` 실패(OIDC subject 가 ID 포함 새 형식) → 새 형식 연동 자격 `github-dev-ids` 추가 후 재실행 성공. 그 뒤 푸시마다 성공. 정책: `sdd/99_toolchain/02_policies/main-push-before-dev-deploy.md`.
 
 ## Rollback
 - 트리거(수치): ① PROD `/healthz` 실패 — `release.sh` 가 swap 직후 자동으로 swap back ② 5xx 오류율 > 1% 가 5분 지속(4주 2차시 p.15·16 기준, App Service 기본 지표로 사람이 판단) ③ 위기 카드(109·119·1577-1389) 미표시 신고.

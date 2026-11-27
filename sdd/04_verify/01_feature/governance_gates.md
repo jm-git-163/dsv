@@ -2,7 +2,7 @@
 
 > 규칙(과정 원문): 각 게이트는 체크(`[x]`) + **실제로 존재하는 증거 경로**(백틱). 경로가 없거나 실행 증거가 없으면 통과가 아니다. 점검일 2026-11-27.
 
-- [x] Spec — `sdd/01_planning/01_feature/dsv_feature_spec.md`(EARS AC 97개, 5패턴 모두 — Optional 2개 포함) · `sdd/01_planning/10_test/README.md`(AC ↔ 테스트 추적표) · `tmp/proof-results.json`
+- [x] Spec — `sdd/01_planning/01_feature/dsv_feature_spec.md`(EARS AC 99개, 5패턴 모두 — Optional 2개 포함) · `sdd/01_planning/10_test/README.md`(AC ↔ 테스트 추적표) · `tmp/proof-results.json`
 - [ ] AI-Review — 부분: `sdd/02_plan/01_feature/dsv_todos.md`(작업 분할) · `.github/workflows/ci.yml`(review 잡: `claude -p --output-format json --json-schema`) · `review/review.schema.json`. **빠진 것**: PR 리뷰 실행 기록 0건(PR 없이 main 푸시만 함), review 잡이 `|| true`라 실패해도 막지 않음.
 - [x] Security — `sdd/01_planning/09_security/gates.md`(강제 장치 지도) · `sdd/01_planning/09_security/control_mapping.md`(통제 매핑) · `app/guard.py` · `app/pii.py` · `.claude/hooks/guard_destructive.py` · `.claude/hooks/pre_commit_secret_scan.py`
 - [x] Compliance — `sdd/04_verify/01_feature/ai_impact_assessment.md`(8항목, 고영향 아님 판단·재검토 조건) · `sdd/04_verify/01_feature/model_card.md` · `sdd/01_planning/04_data/origin_lineage.md`

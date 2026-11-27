@@ -23,7 +23,7 @@
 | 관리 ID | 웹앱·dev 슬롯에 시스템 할당 ID + ACR **AcrPull** 역할(`acrUseManagedIdentityCreds`) | `deploy/azure_deploy.sh`, `deploy/prepare_dev_slot.sh` |
 | 태그 | 모든 리소스(dev 슬롯 포함)에 `team`·`week`·`owner` | `deploy/azure_deploy.sh`(기본값 team=dsv·week=w7·owner=dsv-student) — **실제 값은 포털 확인 필요** |
 | 상태 검사 | `healthCheckPath=/healthz`(generic-configurations, 새 az 에 `--health-check-path` 없음) | `deploy/azure_deploy.sh` |
-| Application Insights | **리소스와 연결 문자열 앱 설정만** 있음. 11-26 배포본(v2)에는 앱 안 계측이 없다 | `deploy/azure_deploy.sh` |
+| Application Insights | 리소스 + 연결 문자열 앱 설정 + **앱 안 계측 켜짐**(2026-11-27 CD 배포 뒤 PROD `/healthz` telemetry:on) | `deploy/azure_deploy.sh` · `app/main.py` `_telemetry` |
 
 | 순서 | 무엇 | 이미지 태그 | 결과 | 시각 |
 |---|---|---|---|---|
@@ -44,8 +44,8 @@
 | CD 자동 흐름 | 커밋 631b9e8 부터: 푸시 → proof → dev 슬롯 준비(`prepare_dev_slot.sh`) → 이미지 빌드(태그 = 커밋 SHA)·dev 스모크 → PROD swap(실패하면 되돌림, `release.sh`) | `.github/workflows/ci.yml` |
 | CD 첫 실행 | CD 첫 실행 run 45909294244(커밋 631b9e8): 처음엔 azure/login 실패 — 원인: GitHub OIDC 토큰의 subject 가 ID 포함 새 형식(repo:jm-git-163@190200893/dsv@1473752068:environment:dev)이라 등록한 연동 자격(repo:jm-git-163/dsv:environment:dev)과 불일치. 새 형식 연동 자격(github-dev-ids)을 추가하고 실패 잡만 재실행 → **성공**(2026-11-27 08:2x KST): DEV 슬롯 준비 → ACR 빌드 → DEV /healthz 스모크 → PROD swap. 확인: PROD /healthz = {status: ok, telemetry: on}, PROD 번들 = 로컬 최신(index-C1-GUomW.js), DEV 슬롯 = 이전 번들(swap 됨). |
 
-## 4. 코드에는 있지만 배포본에는 아직 없는 것
-- 앱 안 계측(OpenTelemetry → App Insights, 연결 문자열이 있을 때만 켜짐)과 `/healthz` 의 telemetry 상태: 커밋 41e2e1d 에서 코드에 추가. 지금 PROD `/healthz` 응답에는 telemetry 칸이 없다(= 11-26 v2 이미지). CD 가 성공해야 반영된다.
+## 4. 코드에는 있지만 배포본에서 아직 켜지지 않은 것
+- (해결됨 2026-11-27) 앱 안 계측과 `/healthz` telemetry — CD 성공 뒤 PROD 에 반영(telemetry: on).
 - 복지 서비스 자동 수집(`app/collect_welfare.py`, AC-DC): 코드·테스트는 있음. 배포본 앱 설정에 인증키(`DATA_GO_KR_API_KEY`, 예전 이름 `DATA_GO_KR_KEY`)가 들어갔는지 확인 필요.
 
 ## 5. 모니터링·감사로그
