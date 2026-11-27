@@ -84,8 +84,11 @@ class AgentError(Exception):
         self.kind, self.message, self.retryable = kind, message, retryable
 
 
+GUIDE_CATS = {"device", "app"}      # 사용법 서브는 사용법 카드에서만 찾는다 — 사기 카드는 scam 서브 몫(한 질문에 두 일이 섞여도 서로 다른 답)
+
+
 async def guide_agent(q: str, f: dict, categories=None) -> dict:
-    a = kb.index().answer(q, device=f.get("device"), my_apps=f.get("apps"), categories=categories)
+    a = kb.index().answer(q, device=f.get("device"), my_apps=f.get("apps"), categories=categories or GUIDE_CATS)
     import datetime as _dt
     from app import cards
     today = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).strftime("%Y-%m-%d")

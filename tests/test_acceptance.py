@@ -118,3 +118,13 @@ def test_telemetry_is_optional_and_never_breaks_startup(monkeypatch):
     assert main._telemetry() == "error"
     import os
     assert "api/tts" in os.environ["OTEL_PYTHON_FASTAPI_EXCLUDED_URLS"]
+
+
+def test_loop_cap_ends_with_structured_reason():
+    """턴 상한(MAX_TURNS=12)을 넘으면 더 돌지 않고 구조화한 이유로 끝낸다(1주 2차시 AC-3 · api_spec.md 3절)."""
+    from app.main import SESSIONS, MAX_TURNS
+    sid = start()["session_id"]
+    SESSIONS[sid]["turns"] = MAX_TURNS                      # 다음 호출이 13번째 턴
+    ev = sse(f"/api/scam/turn?session_id={sid}&choice=-1")
+    assert len(ev) == 1 and ev[0]["type"] == "final" and ev[0]["done"] is True
+    assert ev[0]["result"] == "fail" and ev[0]["error"]["type"] == "loop_cap"

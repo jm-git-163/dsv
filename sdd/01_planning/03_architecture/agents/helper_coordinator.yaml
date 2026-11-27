@@ -8,6 +8,6 @@ order:                    # 우선순위가 코드에 고정
   - 애매함 → 명확화 질문(clarify), 기종이 필요하면 기종 질문
   - 그다음 handoff · scam · guide · life · companion 중 해당하는 것만
 parallelism: asyncio.to_thread 로 진짜 동시 실행, 서브마다 AGENT_TIMEOUT 6초 (tests/test_helper.py 가 1초짜리 2개가 1.6초 안에 끝남을 확인)
-error_propagation: 서브 실패·시간 초과 → {agent, ok:false, kind, retryable} 구조화 에러 → 나머지로 부분 답 + "○○는 지금 못 했어요" 커버리지 문구
+error_propagation: 서브 실패·시간 초과 → {agent, ok:false, isError, error:{errorCategory, isRetryable}} 구조화 에러 → 나머지로 부분 답 + "○○는 지금 못 했어요" 커버리지 문구
 case_facts: 세션마다 기종·내 앱·가족 호칭을 대화 기록과 따로 보관, 대화는 최근 8마디만
 tests: tests/test_helper.py (AC-H1~H9, 장애 주입)

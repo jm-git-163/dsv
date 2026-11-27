@@ -133,15 +133,40 @@ def read_gold() -> dict | None:
 
 STATUS: dict = {"last_run": None, "ok": None, "error": None, "count": None}
 
+# ---------- 회복력(3주 1차시 p.9·18-19, 생애주기 보강 s13): 지수 백오프 3회 → 서킷(연속 3회 실패 · 60초 · half-open 1회)
+RETRIES, BACKOFF_S = 3, 1.0
+CIRCUIT = {"fails": 0, "open_until": 0.0, "threshold": 3, "cooldown_s": 60.0}
 
-def run(service_key: str | None = None, fetcher=fetch) -> dict:
-    """한 번 수집. 성공하면 새 골드, 실패하면 예전 골드를 그대로 두고 오류만 기록."""
+
+def fetch_with_retry(fetcher, k: str, retries: int = RETRIES, base: float = BACKOFF_S, sleep=time.sleep) -> bytes:
+    """네트워크 실패(CollectError)만 1·2·4초 간격으로 다시 시도한다. 인증키 오류 같은 '응답이 온' 실패는 다시 해도 같으니 재시도하지 않는다."""
+    for i in range(retries):
+        try:
+            return fetcher(k)
+        except CollectError:
+            if i == retries - 1:
+                raise
+            sleep(base * (2 ** i))
+    raise CollectError("unreachable")
+
+
+def circuit_state(now: float | None = None) -> str:
+    now = time.monotonic() if now is None else now
+    if CIRCUIT["open_until"] and now < CIRCUIT["open_until"]:
+        return "open"
+    return "half_open" if CIRCUIT["open_until"] else "closed"
+
+
+def run(service_key: str | None = None, fetcher=fetch, sleep=time.sleep) -> dict:
+    """한 번 수집. 성공하면 새 골드, 실패하면 예전 골드를 그대로 두고 구조화한 이유(error)만 기록."""
     k = service_key if service_key is not None else key()
     STATUS.update(last_run=dt.datetime.now().isoformat(timespec="seconds"))
     if not k:
         STATUS.update(ok=False, error="no_key"); return STATUS
+    if circuit_state() == "open":                     # 막혀 있으면 부르지 않고 마지막 골드 그대로
+        STATUS.update(ok=False, error="circuit_open"); return STATUS
     try:
-        raw = fetcher(k)
+        raw = fetch_with_retry(fetcher, k, sleep=sleep)
         save_bronze(raw)
         items, total = parse(raw)
         keep, dropped = silver(items)
@@ -149,8 +174,12 @@ def run(service_key: str | None = None, fetcher=fetch) -> dict:
             raise CollectError("0 valid items")       # 빈 결과로 멀쩡한 골드를 덮지 않는다
         g = write_gold(keep, dropped, total, raw)
         STATUS.update(ok=True, error=None, count=g["count"])
+        CIRCUIT.update(fails=0, open_until=0.0)        # 성공 → 닫힘(half-open 시험 성공 포함)
     except CollectError as e:
         STATUS.update(ok=False, error=str(e))
+        CIRCUIT["fails"] += 1
+        if CIRCUIT["fails"] >= CIRCUIT["threshold"] or circuit_state() == "half_open":
+            CIRCUIT["open_until"] = time.monotonic() + CIRCUIT["cooldown_s"]   # half-open 시험이 실패하면 다시 열림
     return STATUS
 
 

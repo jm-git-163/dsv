@@ -3,10 +3,10 @@
 ## Delivery State
 | 슬롯 | 주소 | 이미지 | 상태(2026-11-27 08:04 KST 확인) |
 |---|---|---|---|
-| production | https://app-dsv20733.azurewebsites.net/new/ | `dsv20733acr.azurecr.io/dsv:v2`(2026-11-26 `release.sh` swap) | `/healthz` 200, `llm_mode: mock`, scenarios 10 |
-| dev | https://app-dsv20733-dev.azurewebsites.net | swap 뒤 이전 이미지(`dsv:v1` 으로 추정 — 확인 필요) | `/healthz` 200 |
+| production | https://app-dsv20733.azurewebsites.net/new/ | `dsv20733acr.azurecr.io/dsv:<커밋 SHA>`(2026-11-27 부터 CD 자동 swap — 최근 1816de3) | `/healthz` 200, `llm_mode: mock`, scenarios 10 |
+| dev | https://app-dsv20733-dev.azurewebsites.net | swap 뒤 바로 전 PROD 이미지(swap 은 두 슬롯을 맞바꿈 — 되돌리기 = 다시 swap) | `/healthz` 200 |
 - 리소스: `rg-dsv20733` / `app-dsv20733` / `dsv20733acr`(koreacentral, Linux S1). 태그 team·week·owner(값은 포털 확인 필요). 관리 ID + AcrPull.
-- 배포 시각: 2026-11-26(정확한 시각 확인 필요). 자세한 이력·감사 추적은 `../02_delivery_status/README.md`.
+- 배포: 2026-11-26 첫 수동 배포, 2026-11-27 부터 main 푸시마다 CD 자동 배포(시각·커밋은 GitHub Actions 실행 기록). 자세한 이력·감사 추적은 `../02_delivery_status/README.md`.
 - 상태 확인: `/healthz`(status·llm_mode·scenarios, 커밋 41e2e1d 이후 이미지는 telemetry 상태도).
 
 ## Deployment
@@ -24,7 +24,7 @@
 |---|---|---|---|
 | 살아 있음 | `/healthz` 200 | App Service 상태 검사(healthCheckPath) | 있음 |
 | 5xx 오류율 | ≤ 1%(5분) — 넘으면 Rollback ② | App Service 기본 지표 | 경보 규칙 없음 |
-| 다음 대사 지연 | p95 ≤ 3초(AC-03) | 앱 계측(App Insights 요청 지연) | 코드에는 계측 추가(41e2e1d), 배포 반영 확인 필요 |
+| 다음 대사 지연 | p95 ≤ 3초(AC-03) | 앱 계측(App Insights 요청 지연) | 계측 켜짐(PROD /healthz telemetry:on, 2026-11-27) · 경보 규칙은 아직 없음 |
 | 첫 SSE 이벤트 | p95 ≤ 2초(`08_nonfunctional`) | 앱 계측 | 위와 같음 |
 | AI 호출 | 하루 ≤ 300회, 차단기 open 여부 | `/api/llm/status` | 있음(mode mock) |
 | 음성 생성 | 하루 ≤ 400문장 | `/api/tts/status` | 있음 |

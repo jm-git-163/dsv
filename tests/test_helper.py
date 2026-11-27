@@ -167,3 +167,30 @@ def test_subagent_timeout_really_cuts(monkeypatch):
     assert res["guide"]["ok"] and not res["scam"]["ok"] and res["scam"]["error"]["errorCategory"] == "transient"
     assert took < 1.2, f"시간 제한이 안 걸림: {took:.2f}초"
     assert ev[-1]["coverage_gaps"]                     # 빠진 부분을 알려 줌
+
+
+def test_case_facts_survive_20_turns():
+    """1주 2차시 AC-4: 20턴 뒤에도 핵심 사실(기종·내 앱·가족 호칭)은 남고, 대화 기록만 최근 8마디로 줄어든다(맥락 예산)."""
+    from app import helper
+    sid = "t20"
+    helper.SESS.pop(sid, None)
+    f = helper.facts(sid)
+    f.update(device="iphone", apps=["카카오톡"], family="큰딸")
+    for i in range(20):
+        helper.remember(sid, "user", f"질문 {i} " + "가" * 400)       # 긴 말도 300자로 자름
+        helper.remember(sid, "ai", f"대답 {i}")
+    f = helper.facts(sid)
+    assert f["device"] == "iphone" and f["apps"] == ["카카오톡"] and f["family"] == "큰딸"
+    assert len(f["turns"]) == 8 and f["n_user"] == 20 and f["turns"][-1]["text"] == "대답 19"
+    assert all(len(t["text"]) <= 300 for t in f["turns"])
+    assert sum(len(t["text"]) for t in f["turns"]) <= 8 * 300                 # 한 번에 보내는 대화 글자 상한
+
+
+def test_mixed_question_gets_two_different_cards():
+    """한 질문에 사기 확인 + 사용법이 섞이면 서로 다른 카드를 준다(사용법 서브는 device·app 카드에서만) — 발표 시연 ③."""
+    import asyncio
+    from app import helper
+    async def go():
+        return [e async for e in helper.run("mix", "택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요")]
+    res = {e["agent"]: (e.get("card") or {}).get("id") for e in asyncio.run(go()) if e["type"] == "result"}
+    assert set(res) == {"scam", "guide"} and res["scam"] != res["guide"] and res["guide"] == "G03"

@@ -12,7 +12,8 @@ import { sfx } from "@/lib/sfx";
 import { cn } from "@/lib/utils";
 import { Ansimi } from "@/components/Ansimi";
 
-type Start = { session_id: string; ai_notice: string; hint_mode: boolean; scenario: { id: string; title: string; stages: number }; sms: { from: string; text: string; link_label: string } };
+type ToolCall = { tool: string; question: string; sql?: string; rows?: number; error?: string };
+type Start = { session_id: string; ai_notice: string; difficulty?: number; hint_mode: boolean; scenario: { id: string; title: string; stages: number }; sms: { from: string; text: string; link_label: string }; director_tool?: ToolCall[] };
 type Turn = { caller: string; technique: string; stage: number; stages: number; line: string; llm: string; grounding: string[]; choices: string[]; hint: string | null };
 type Summary = { good: string; remember: string; risky_count: number; scenario: string; flow: string; source: string };
 type Phase = "load" | "sms" | "ring" | "noanswer" | "call" | "done" | "error";
@@ -27,7 +28,10 @@ export default function ScamPlay() {
 
   useEffect(() => {
     post<Start>("/api/scam/start", { alias: store.get("alias", "") || "손님", scenario: qs.get("s") || null })
-      .then(s => { setS(s); setPhase("sms"); sfx("notification"); say("문자가 왔어요. 어떻게 할지 골라 보세요."); })
+      .then(s => {
+        // 감독(director)이 시작할 때 부른 NL2SQL 툴 기록을 'AI가 어떻게 움직이는지 보기'에 먼저 보여 준다(발표 시연용)
+        setTrace((s.director_tool ?? []).map(c => c.error ? `▶ director → ${c.tool}("${c.question}") 실패: ${c.error}` : `▶ director → ${c.tool}("${c.question}") ${c.rows ?? 0}행 · 난이도 ${s.difficulty ?? "?"}${s.hint_mode ? " · 힌트" : ""}`));
+        setS(s); setPhase("sms"); sfx("notification"); say("문자가 왔어요. 어떻게 할지 골라 보세요."); })
       .catch(() => setPhase("error"));
     return () => es.current?.close();
   }, []);

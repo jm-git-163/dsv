@@ -75,3 +75,40 @@ def test_api_latest(monkeypatch):
     r = c.get("/api/welfare/latest?limit=1").json()
     assert r["count"] == 2 and len(r["items"]) == 1 and r["items"][0]["link"].startswith("https://www.bokjiro.go.kr/")
     assert "serviceKey" not in json.dumps(r) and set(r["status"]) == {"last_run", "ok", "error", "count"}   # 키 값·주소는 내보내지 않음
+
+
+@pytest.fixture(autouse=True)
+def _reset_circuit():
+    cw.CIRCUIT.update(fails=0, open_until=0.0)
+    yield
+    cw.CIRCUIT.update(fails=0, open_until=0.0)
+
+
+def test_backoff_retries_network_errors_only():
+    calls, waits = [], []
+    def flaky(k):
+        calls.append(1)
+        if len(calls) < 3:
+            raise cw.CollectError("fetch failed: URLError")
+        return OK_XML.encode()
+    st = cw.run("k", fetcher=flaky, sleep=waits.append)
+    assert st["ok"] is True and len(calls) == 3 and waits == [1.0, 2.0]          # 지수 백오프 1·2초
+    calls.clear(); waits.clear()
+    st = cw.run("k", fetcher=lambda k: (calls.append(1), PORTAL_ERR.encode())[1], sleep=waits.append)
+    assert st["ok"] is False and len(calls) == 1 and waits == []                   # 인증키 오류는 다시 해도 같다 → 재시도 안 함
+
+
+def test_circuit_opens_after_three_failed_runs_and_half_open(monkeypatch):
+    cw.run("k", fetcher=lambda k: OK_XML.encode())
+    calls = []
+    def down(k):
+        calls.append(1); raise cw.CollectError("fetch failed: URLError")
+    for _ in range(3):
+        cw.run("k", fetcher=down, sleep=lambda s: None)
+    assert cw.circuit_state() == "open" and len(calls) == 9                       # 3번 × 재시도 3회
+    st = cw.run("k", fetcher=down, sleep=lambda s: None)
+    assert st["error"] == "circuit_open" and len(calls) == 9 and cw.read_gold()["count"] == 2   # 부르지 않고 마지막 골드 유지
+    cw.CIRCUIT["open_until"] = 1.0                                                  # 60초가 지났다고 치면 half-open
+    assert cw.circuit_state() == "half_open"
+    st = cw.run("k", fetcher=lambda k: OK_XML.encode())
+    assert st["ok"] is True and cw.circuit_state() == "closed"

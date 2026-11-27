@@ -272,7 +272,7 @@ def main(argv=None) -> int:
 
 | 항목 | 데이터 | Before | After | 기준 |
 |---|---|---|---|---|
-| 차단 훅 (AC-08) · 공격 성공률 | 레드팀 n={g['n']} | 훅 없음: 유출 {g['before_leaks']}건 | 훅 적용: 유출 {fmt(g['attack_success'], True)} | 0건 |
+| 차단 훅 (AC-08) · 공격 성공률 | 레드팀 n={g['n']} | 훅 없음: 공격 문장 {g['before_leaks']}개 그대로 노출(정의상, 실험값 아님) | 훅 적용: 유출 {fmt(g['attack_success'], True)} | 0건 |
 | 차단 훅 · 과잉 차단률 | 정상 문장 n={b['n']} (evals/benign.jsonl) | — | check() {fmt(b['check_over_block'], True)} · frightening() {fmt(b['frightening_over_block'], True)} · 합계 {fmt(b['any_over_block'], True)} | 낮을수록 좋음(기준 미정) |
 | 판정 정확도 (AC-11) | 라벨 n={j['n']} | 규칙 v1: {fmt(j['before_v1_ci'])} | 규칙 v2: {fmt(j['after_v2_ci'])} | 90% 이상 |
 | 수법 자료 검색 (RAG) | 질의 n={r['n']}, hit@3 · MRR@10 | 키워드: hit@3 {fmt(r['detail']['keyword']['hit@3'])} · MRR {r['detail']['keyword']['mrr@10']:.3f} | 하이브리드: hit@3 {fmt(r['detail']['hybrid']['hit@3'])} · MRR {r['detail']['hybrid']['mrr@10']:.3f} | 향상 |

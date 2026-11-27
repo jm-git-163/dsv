@@ -18,7 +18,7 @@
 | 10 | D4 | 검증 게이트 재시도에 상한, 소진 시 이관 | LLM 재시도 0 → 바로 대본, SQL 검사 실패 → 카탈로그 1위 쿼리, 그래도 안 되면 감독은 기본 난이도 | app/nl2sql.py `to_sql` · app/agents.py Director | 운영성 | 충족 |
 | 11 | D4 | 평가셋·회귀 테스트·모델 채점 | 레드팀 28 · 판정 라벨 32 · RAG 15 · 카드 24 · 과잉 차단 52 · NL2SQL EX 10, CI eval gate. 모델 채점(LLM-as-judge)은 쓰지 않고 규칙 판정 | evals/ · evals/results.md · .github/workflows/ci.yml | 요구정합 | 충족 |
 | 12 | D5 컨텍스트 | case facts·컴팩션·캐싱 | case facts(기종·앱·가족 호칭)를 대화와 따로, 대화는 최근 8마디만 보냄. 프롬프트 캐싱은 안 씀(프롬프트가 짧음) | app/helper.py `facts()`·`remember()` | 실현가능성 | 부분 — 캐싱 없음(이유 기록) |
-| 13 | D5 | 에러 전파·에스컬레이션 페이로드 구조화 | `{agent, ok:false, kind, retryable}` → coordinator 가 커버리지 문구, 루프 상한은 `{type:"loop_cap"}` | app/helper.py `_safe()` · app/main.py | 운영성 | 충족 |
+| 13 | D5 | 에러 전파·에스컬레이션 페이로드 구조화 | `{agent, ok:false, isError, error:{errorCategory, isRetryable}}` → coordinator 가 커버리지 문구, 루프 상한은 `{type:"loop_cap"}` | app/helper.py `_safe()` · app/main.py | 운영성 | 충족 |
 | 14 | D5 | 보정된 신뢰도·층화 표집·출처 보존 | 모든 안내 카드에 출처·날짜, 근거 임계값으로 '모른다'. 자기 신고 신뢰도는 라우팅에 안 씀. 층화 표집은 안 함(평가셋이 작음) | data/ 카드 · app/kb.py · evals/results.md | 거버넌스 | 부분 — 층화 표집 없음 |
 
 ## 2. 루브릭 6기준 자가 채점 (100점)

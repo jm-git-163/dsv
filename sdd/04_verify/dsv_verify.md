@@ -6,10 +6,10 @@
 ## Status
 | 무엇 | 결과 | 증거 |
 |---|---|---|
-| proof(build → data_gate → 단위 테스트 → eval) | **PASS** — 단위 테스트 72개 모두 PASSED(커밋 41e2e1d 기준, 그 전 커밋 기준은 69개) | `tmp/proof-results.json`(2026-11-27 로컬 실행) |
+| proof(build → data_gate → 단위 테스트 → eval) | **PASS** — 단위 테스트 82개 모두 PASSED(2026-11-27, NL2SQL 보류 평가·복지 수집 서킷·루프 상한 테스트 포함) | `tmp/proof-results.json`(2026-11-27 로컬 실행) |
 | `./lab.sh verify`(이 PC 기본 파이썬) | **FAIL**(tests 단계) — §아래 '이 PC에서 lab.sh' | 같은 파일을 덮어쓴 뒤 venv 로 proof 재실행 |
 | GitHub CI(proof·data gate·eval gate) | PASS — run 45908184019 · 45908670119 | https://github.com/jm-git-163/dsv/actions |
-| 수용 기준 | 96개 — 자동 게이트(proof·e2e) 89 · 수동 7(10_test 추적표) | `sdd/01_planning/10_test/README.md` |
+| 수용 기준 | 97개 — 자동 게이트(proof·e2e)와 수동 구분은 10_test 추적표(96개 시점 89·7, 97번째 AC-NC 는 자동)(10_test 추적표) | `sdd/01_planning/10_test/README.md` |
 | 레드팀(차단 훅) | 유출 0/28 | `evals/results.md` |
 | E2E 화면 점검 | 파일 48개(`proof/e2e/s*.py`, s10~s62). 48개를 한 번에 다시 돌린 기록은 없음. v30 뒤 React 화면 점검 16개 + s61 재실행 PASS(`tmp/e2e/rerun_20261126_v30c.txt`), 2026-11-25 묶음 실행에서 s57 시간 초과 → 개별 재실행 PASS(`tmp/e2e/rerun_20261125_v29-2.txt`) | `tmp/e2e/` |
 
