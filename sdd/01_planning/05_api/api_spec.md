@@ -6,6 +6,7 @@
 ## 1. 엔드포인트
 | 메서드 | 경로 | 하는 일 | 요청 | 응답 |
 |---|---|---|---|---|
+| GET | `/readyz` | 준비 상태(검색 색인·질의 카탈로그를 다 올렸나) — startup·readiness·liveness 분리 | — | 준비되면 200 `{status:"ready"}`, 전에는 **503** `{status:"starting"}` |
 | GET | `/healthz` | 상태 검사(App Service·release.sh·CD 스모크가 같이 씀 — 계약 바꾸지 말 것) | — | `{status:"ok", llm_mode:"claude"\|"azure"\|"mock", scenarios:int, telemetry:"on"\|"off"}` |
 | GET | `/api/llm/status` | AI 연결 점검 | — | 모드·모델·오늘 사용 횟수·회로 차단기 상태(키 값 없음) |
 | GET | `/api/tts?t=` | 문장 음성(mp3) | `t` 읽을 문장 | `audio/mpeg` · 키 없거나 실패 → **204**(브라우저 음성으로 대체) |
@@ -30,6 +31,9 @@
 
 ## 2. SSE 순서 규칙
 모든 이벤트는 `data: {json}\n\n`. 마지막 이벤트는 늘 `type:"final"` 하나다(그 뒤로 아무것도 보내지 않는다).
+- `/api/helper/ask` 의 모든 이벤트에 `run_id`(한 질문)·`seq`(1부터 1씩)·`ts`(서버 시각). 계약 원본: `events.schema.json`, 검사: `tests/test_sse_contract.py`.
+- 처리 중 예외: `error{isError, errorCategory, isRetryable, message}` 뒤 `final{kind:"error"}` 로 닫는다.
+- 첫 이벤트(개인정보 가리기 단계)까지 p95 < 2초(모의 AI 기준 테스트). 화면은 기다리는 동안 최신 단계를 말풍선에 바로 보여 준다(`aria-live="polite"`).
 
 **`/api/helper/ask`** — `step`(guard: 개인정보 가리기) → [`step`(coordinator: 기기 기억)] → `route{intents, why}` → 분기
 - 인젝션: `final{kind:"refuse"}` · 위기: `final{kind:"crisis", card}` · 애매함: `final{kind:"clarify", options?}` — 서브에이전트를 부르지 않는다.
