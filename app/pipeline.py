@@ -75,6 +75,19 @@ def gold(rows: list[dict]) -> list[dict]:
              "safe_action": r["safe_action"], "source": r["source"]} for r in rows]
 
 
+def data_version() -> dict:
+    """입력 원본(raw) 파일별 sha256 앞 16자 + 전체 버전. 같은 입력이면 같은 값 — 빌드 시각 대신 이것으로 재현성을 본다(#128·#190)."""
+    files = {}
+    for name in ("phishing_cases.jsonl", "guides.jsonl"):
+        files[name] = hashlib.sha256((ROOT / "raw" / name).read_bytes()).hexdigest()[:16]
+    for name in ("scenarios.json", "lessons.json", "health.json", "public_info.json", "sql_catalog.json"):
+        p = ROOT / name
+        if p.exists():
+            files[name] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    allv = hashlib.sha256("".join(f"{k}:{v};" for k, v in sorted(files.items())).encode()).hexdigest()[:12]
+    return {"data_version": allv, "inputs_sha256_16": files}
+
+
 def run() -> dict:
     b = bronze()
     s, dropped = silver(b)
@@ -84,7 +97,8 @@ def run() -> dict:
     (out / "chunks.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     gd, gdrop = guides()
     (out / "guides.json").write_text(json.dumps(gd, ensure_ascii=False, indent=1), encoding="utf-8")
-    manifest = {"built_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "bronze": len(b), "silver": len(s),
+    # 빌드 시각은 넣지 않는다 — 같은 입력이면 manifest 도 같아야(두 번 돌려도 바뀌지 않음, git 상태가 늘 깨끗)
+    manifest = {**data_version(), "bronze": len(b), "silver": len(s),
                 "gold_chunks": len(g), "dropped": dropped, "guides": len(gd), "guides_dropped": gdrop,
                 "lineage": {"phishing_cases.jsonl": "공식 기관 안내·보도 요약 재구성", "guides.jsonl": "공식 누리집·제조사 도움말·보도(출처·날짜 필드)"}}
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")

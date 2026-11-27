@@ -12,7 +12,7 @@
 변경마다 (기존 PASS 유지 / 새 AC PASS / 깨진 것 / 고친 것)을 `sdd/04_verify/dsv_verify.md`에 적는다. SKIP은 통과가 아니다.
 
 ## AC ↔ 증빙 추적표 (feature spec 에서 자동 생성)
-AC 99개(2026-11-27 집계, v30 드리프트 반영 + 새 AC: AC-DV·DC·DS·PD·LC·NC·RT·CI) — 자동 게이트(proof·e2e) 92 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 72 passed(2026-11-27 proof, 커밋 41e2e1d 기준 — 그 전 커밋 기준은 69), 화면 점검 E2E `proof/e2e/s*.py` 48개(s10~s62).
+AC 100개(2026-11-27 집계, v30 드리프트 반영 + 새 AC: AC-DV·DC·DS·PD·LC·NC·RT·CI·DQ) — 자동 게이트(proof·e2e) 93 · 수동 7(운영·수동 증빙 5: AC-02·10·S2·U2·B3, 별도 QA 스크립트 2: AC-VOL·QA). 레드팀 28건 0유출(evals/results.md), 단위 테스트 72 passed(2026-11-27 proof, 커밋 41e2e1d 기준 — 그 전 커밋 기준은 69), 화면 점검 E2E `proof/e2e/s*.py` 48개(s10~s62).
 
 | AC | 증빙(테스트·E2E·평가) | 자동 게이트 |
 |---|---|---|
@@ -115,3 +115,4 @@ AC 99개(2026-11-27 집계, v30 드리프트 반영 + 새 AC: AC-DV·DC·DS·PD�
 | AC-NC | tests/test_nl2sql_catalog.py(카탈로그 모양·검색·few-shot·보류 질문 top-3 100%·access_failure) · evals 'NL2SQL 질의 카탈로그 검색' 행 | proof(pytest) · eval |
 | AC-RT | tests/test_nl2sql_retry.py(오류 첨부 재시도·상한 3회·같은 오류 반복 중단·정보 없으면 되묻기·카탈로그 대체) · evals/nl2sql_retry_results.md(모의 생성기) | proof(pytest) |
 | AC-CI | tests/test_conflict.py(사실 추출·같은 값은 상충 아님·상충 문서 주입 → 양쪽 값+출처+날짜·conflict 로그) · E2E s62(혜택 화면 상충 안내 상자) | proof(pytest) · e2e |
+| AC-DQ | tests/test_data_pipeline.py(계약 정상 0·불량 1, 실버 이유, 브론즈 불변, 두 번 돌려도 같은 골드) · tools/data_gate.py · tools/repro_check.py | proof(data_gate·pytest) |

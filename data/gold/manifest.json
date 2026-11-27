@@ -1,5 +1,14 @@
 {
- "built_at": "2026-11-27T08:16:40",
+ "data_version": "0a70ba8cace1",
+ "inputs_sha256_16": {
+  "phishing_cases.jsonl": "8f8cdcc53a767eb2",
+  "guides.jsonl": "4a93d31d40c298f6",
+  "scenarios.json": "db3c4f8fe0b58c2a",
+  "lessons.json": "751022b2631c0fd5",
+  "health.json": "05d064a391f00e8f",
+  "public_info.json": "0c8249f09c96f54b",
+  "sql_catalog.json": "104d6d67a92bf2ad"
+ },
  "bronze": 26,
  "silver": 26,
  "gold_chunks": 26,

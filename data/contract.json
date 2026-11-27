@@ -1,0 +1,8 @@
+{
+ "_doc": "데이터 계약(2주 1차시 S3 · 대조표 #62·#69): tools/data_gate.py 가 이 파일을 읽어 검사한다. 위반이 하나라도 있으면 exit 1 → CI 에서 배포가 멈춘다.",
+ "phishing_cases.jsonl": {"required": ["id", "title", "tactic", "text", "safe_action", "source"], "guard_clean": ["text"], "pii_free": []},
+ "guides.jsonl": {"required": ["id", "title", "category", "text", "steps", "source", "date"], "categories": ["device", "app", "scam", "safety", "life", "crisis"], "guard_clean": [], "pii_free": ["text", "steps"]},
+ "scenarios.json": {"guard_clean_lines": true, "each_stage_has_safe_choice": true},
+ "lessons.json": {"required_per_lesson": ["source", "date"], "pii_free": true, "review_by_warn": true},
+ "health.json": {"review_by_warn": true}
+}

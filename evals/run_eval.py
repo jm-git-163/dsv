@@ -298,6 +298,18 @@ def seg_md(S: dict) -> str:
 """
 
 
+def run_meta() -> dict:
+    """결과가 어떤 데이터·코드에서 나왔는지(#128·#190)."""
+    import subprocess as _sp
+    from app import pipeline
+    try:
+        commit = _sp.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=H.parent).stdout.strip() or "?"
+    except OSError:
+        commit = "?"
+    return {"data_version": pipeline.data_version()["data_version"], "git_commit": commit,
+            "run_id": time.strftime("%Y%m%d-%H%M%S")}
+
+
 def eval_helper():
     from app import helper, kb
     rows, ix = load("helper_queries.jsonl"), kb.index()
@@ -402,8 +414,11 @@ def main(argv=None) -> int:
 ※ 평가 데이터는 직접 만든 소규모 세트입니다. 실제 어르신 사용 데이터가 아니므로 수치는 개발 단계 지표로만 봐야 합니다.
 """
     R["segments"] = eval_segments(R)
+    R["meta"] = run_meta()
     (H / "results.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     md += seg_md(R["segments"])
+    md += (f"\n## 재현 정보\n- 데이터 버전 `{R['meta']['data_version']}`(입력 파일 sha256 — `data/gold/manifest.json`) · 측정 코드 커밋 `{R['meta']['git_commit']}`"
+           f" · 실행 ID `{R['meta']['run_id']}`\n- 같은 데이터·코드로 두 번 돌려 숫자가 같은지: `python tools/repro_check.py`(시간 측정값 p95 는 제외)\n")
     (H / "results.md").write_text(md, encoding="utf-8"); print(md)
     if args.gate and not R["gate"]["pass"]:
         print("GATE FAIL", json.dumps(R["gate"]["checks"], ensure_ascii=False), file=sys.stderr)

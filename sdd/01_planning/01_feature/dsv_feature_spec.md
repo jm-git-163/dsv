@@ -1,6 +1,6 @@
 # 요구사항 (EARS) — 꿈결 안심 마을
 
-> 수용 기준 99개(2026-11-27 집계, AC-RT·AC-CI 추가). 두 번째 표의 패턴 표기 86개: Ubiquitous 26 · Event 37 · State 10 · Unwanted 11 · **Optional(Where) 2**(AC-DV·AC-DC) — EARS 5패턴 모두 사용. 첫 표 AC-01~13은 패턴 열 없이 문장으로 적었다. AC ↔ 테스트 추적표는 `sdd/01_planning/10_test/README.md`.
+> 수용 기준 100개(2026-11-27 집계, AC-RT·AC-CI·AC-DQ 추가). 두 번째 표의 패턴 표기 87개: Ubiquitous 27 · Event 37 · State 10 · Unwanted 11 · **Optional(Where) 2**(AC-DV·AC-DC) — EARS 5패턴 모두 사용. 첫 표 AC-01~13은 패턴 열 없이 문장으로 적었다. AC ↔ 테스트 추적표는 `sdd/01_planning/10_test/README.md`.
 > v30(2026-11-26) 드리프트 반영: AC-M1(만보기)·AC-EX(문자 퀴즈 5문제)·AC-GM(고리 문제는 생활 문제만)을 고치고, AC-DV·DC·DS·PD·LC를 더했다.
 
 | ID | 요구사항 (EARS) | 검증 |
@@ -110,3 +110,4 @@
 | AC-LC | Ubiquitous | 앱은 생활 연습을 중심에 두고 사기 연습은 한 곳(연습 탭 '사기 예방', 맨 아래)에만 둬야 한다(v30, 같은 사기 이야기 반복·잘못 익힌 습관 우려) — 홈에는 사기 전화·문자 연습 바로가기가 없어야 하고, 꿈결 스텝 고리 문제에는 사기 문자·전화 문제가 나오지 않아야 하며, 연습 탭은 '실전처럼 연습'(키오스크·송금·택시)을 먼저 보여야 한다. | proof/e2e/s44_react_smish.py(홈에 사기 연습 링크 0) · s59_dreamstep.py(놀이 중 사기 문제 0) · s42_react_shell.py(연습 탭에 '실전처럼 연습') — 연습 탭 안 순서는 E2E가 아직 보지 않음(web/src/data/menu.ts 확인) |
 | AC-RT | Unwanted | **If** AI가 만든 SQL이 검증(validate·EXPLAIN)에 실패하면, 시스템은 원래 질문·실패한 SQL·구체적 오류(error_code·message)를 붙여 다시 만들게 해야 하며(최대 3회), 같은 오류가 두 번 나오면 멈추고, 질문에 필요한 정보가 없으면(clarification_needed) 재시도하지 않고 되물어야 한다. 끝내 실패하면 카탈로그 쿼리로 대체한다(대조표 #72·#106, 2주 2차시 p.11·3주 2차시 p.12). | tests/test_nl2sql_retry.py · evals/nl2sql_retry_results.md(모의 생성기) |
 | AC-CI | Unwanted | **If** 같은 제도에 대해 정리해 둔 안내와 자동 수집한 복지 목록의 금액·나이 기준·문의 번호가 서로 겹치지 않으면, 시스템은 하나를 고르거나 평균 내지 않고 양쪽 값을 출처·날짜와 함께 보여 줘야 하고(AI 비서 답, 혜택 화면 '복지로 최신 목록'), conflict 로그(<data>/logs/conflicts.jsonl)를 남겨야 한다(대조표 #80, 2주 3차시 p.12 D5.6). | tests/test_conflict.py · E2E s62 |
+| AC-DQ | Ubiquitous | 시스템은 항상 데이터 계약(`data/contract.json`)을 지킨 원본만 골드로 만들어야 한다 — 필수 칸·출처·날짜 100%, 개인정보 0건, 사기 사례·대본은 차단 훅 통과, 장면마다 안전한 선택지 1개 이상. 위반이 하나라도 있으면 데이터 게이트가 exit 1 로 배포를 멈추고, 같은 입력이면 골드와 manifest(데이터 버전 = 입력 sha256)가 같아야 한다(대조표 #62·#69·#98·#100·#128). | tests/test_data_pipeline.py · tools/data_gate.py(CI) · tools/repro_check.py |
