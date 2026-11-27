@@ -34,6 +34,13 @@ DEVICE_WORDS = {"galaxy": ["갤럭시", "삼성"], "iphone": ["아이폰", "애�
 NAMES = re.compile(r"카카오톡|카톡|아이폰|갤럭시|삼성|애플|휴대폰|핸드폰|스마트폰|폰")
 
 
+def _tag_in(tag: str, query: str) -> bool:
+    """근거 판정용 태그 일치: 단어 앞부분이 같아야 한다('글씨가' ⊃ 글씨 O, '영상통화' ⊃ 통화 X). 띄어쓴 태그는 그대로 포함 검사."""
+    if " " in tag:
+        return tag in query
+    return any(w.startswith(tag) for w in re.findall(r"[가-힣A-Za-z0-9]+", query))
+
+
 def rewrite(q: str) -> str:
     extra = [v for k, v in REWRITE.items() if k in q]
     return q + (" " + " ".join(extra) if extra else "")
@@ -88,7 +95,7 @@ class GuideIndex:
                 boost += 0.003
             hits = sum(1 for t in d.get("tags", []) if t in query)  # rerank on exact intent words
             boost += 0.02 * hits
-            content_hits = sum(1 for t in d.get("tags", []) if t in query and not NAMES.fullmatch(t))
+            content_hits = sum(1 for t in d.get("tags", []) if _tag_in(t, query) and not NAMES.fullmatch(t))
             grounded = kw_content[i] >= 3.0 or content_hits > 0    # grounding threshold(이름 말고 내용이 맞아야)
             out.append(dict(d, score=round(s + boost, 4), grounded=grounded, hits=hits))
         out.sort(key=lambda d: -d["score"])

@@ -208,3 +208,36 @@ def test_howto_without_card_says_dont_know(q, dev):
         return [e async for e in helper.run("h5", q)]
     res = [e for e in asyncio.run(go()) if e["type"] == "result"]
     assert [r["agent"] for r in res] == ["guide"] and res[0]["card"]["found"] is False and "1800-0096" in res[0]["card"]["message"]
+
+
+def _run(q, dev=None):
+    import asyncio
+    from app import helper
+    sid = "t" + str(abs(hash(q)) % 99999)
+    helper.SESS.pop(sid, None); helper.facts(sid)["device"] = dev
+    async def go():
+        return [e async for e in helper.run(sid, q)]
+    return asyncio.run(go())
+
+
+@pytest.mark.parametrize("q,agent", [("검찰이라고 전화 왔는데 어떻게 해", "scam"), ("난방비 지원 받는 방법", "life"), ("노인일자리 신청 방법", "life"),
+                                     ("장기요양 등급 받는 방법", "life"), ("휴대폰 요금 감면 받는 법", "life"), ("딸이라고 카톡 왔는데 돈 보내 달래", "scam")])
+def test_answered_questions_never_add_dont_know(q, agent):
+    """R4 N14 회귀: 다른 서브가 답한 사용법 질문에 '자료가 없어요'를 덧붙이지 않는다(한 답 안에서 서로 반대되는 말 금지)."""
+    ev = _run(q)
+    assert [e["agent"] for e in ev if e["type"] == "result"] == [agent]
+    assert all("확실히 아는 자료가 없어요" not in (e.get("text") or "") for e in ev if e["type"] == "final")
+
+
+@pytest.mark.parametrize("q", ["딸이라고 카톡 왔는데 돈 보내 달래", "딸이 액정 깨졌다고 돈 부쳐 달래요", "은행이라고 전화 와서 계좌 옮기래요"])
+def test_family_or_bank_impersonation_is_high_risk(q):
+    """R4 N15: 가족·은행 사칭 + 돈 요구는 사기 위험 높음(메신저 피싱)."""
+    res = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert res and res[0]["level"] == "high"
+
+
+@pytest.mark.parametrize("q,dev", [("유튜브 소리 키우는 법", "galaxy"), ("손주한테 영상통화 거는 법", "galaxy")])
+def test_more_howto_without_card(q, dev):
+    """R4 N9 잔여: 동사 목록 밖('키우는')·태그 일부 겹침('영상통화' ⊃ 통화)도 '모른다'."""
+    res = [e for e in _run(q, dev) if e["type"] == "result"]
+    assert [r["agent"] for r in res] == ["guide"] and res[0]["card"]["found"] is False

@@ -1,0 +1,65 @@
+### 모르는 전화에 스팸 표시 켜는 법 (device=iphone)
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### 아이폰 모르는 전화 스팸 표시 켜는 법 (device=iphone)
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_call", "course": "smart", "label": "배움 교실: 전화 걸고 받기 · 번호 저장"}, {"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### 아이폰에서 카톡 사진 보내는 법 (device=iphone)
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_kakao", "course": "smart", "label": "배움 교실: 카카오톡 사진·영상통화"}, {"type": "benefit", "id": "phonebill", "label": "혜택 안내: 휴대폰 요금 감면", "phones": [["보건복지상담", "129"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### 갤럭시 와이파이 비밀번호 바꾸는 법 (device=galaxy)
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "guide 확인"}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": false, "message": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요."}, "ui": [{"type": "lesson", "id": "s_wifi", "course": "smart", "label": "배움 교실: 와이파이 연결 · 데이터 아끼기"}]}
+
+data: {"type": "final", "kind": "answer", "text": "그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.", "coverage": null, "coverage_gaps": []}
+
+
+
+### 택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요 (device=None)
+data: {"type": "step", "agent": "guard", "text": "개인정보 가리기 (없음)"}
+
+data: {"type": "route", "intents": ["scam", "guide"], "why": null}
+
+data: {"type": "step", "agent": "coordinator", "text": "scam · guide 동시에 확인"}
+
+data: {"type": "result", "agent": "scam", "ok": true, "level": "medium", "flags": [{"id": "link", "label": "모르는 링크가 있어요"}, {"id": "bait", "label": "흔한 미끼 문자 주제예요"}], "advice": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.", "card": {"found": true, "claim": "의심 문자를 카카오톡 '보호나라' 채널에 복사해서 보내면 스미싱인지 확인해 줘요. 문자 속 링크는 절대 누르지 마세요.", "title": "수상한 문자인지 확인하기 (보호나라)", "steps": ["카카오톡에서 '보호나라'를 검색해 채널 친구 추가", "의심 문자를 길게 눌러 '복사'", "보호나라 채팅창에 붙여넣고 보내기", "결과를 확인하고, 링크는 누르지 않기"], "source": "한국인터넷진흥원 스미싱·큐싱 상담 및 신고 안내", "date": "2026", "url": "https://www.kisa.or.kr/1020601", "id": "G10", "also": [{"id": "G14", "title": "부고장·청첩장 문자"}]}, "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
+
+data: {"type": "result", "agent": "guide", "ok": true, "card": {"found": true, "claim": "휴대폰 글자를 키워도 카카오톡 대화 글씨는 따로 바꿔야 할 수 있어요.", "title": "카카오톡 대화 글자 크게 하기", "steps": ["카카오톡을 열어요", "오른쪽 아래 '더보기(…)'를 누르고 톱니바퀴 '설정'을 눌러요", "'화면'을 눌러요", "'글자크기' 또는 '글자크기/글씨체'를 눌러요", "막대를 움직여 크기를 정해요"], "source": "카카오톡 설정 > 화면 > 글자크기 (aboda.kr, extrememanual 정리)", "date": "2025", "url": "", "id": "G03", "also": [{"id": "G01", "title": "갤럭시 글자 크게 하기"}, {"id": "G02", "title": "아이폰 글자 크게 하기"}]}, "ui": [{"type": "lesson", "id": "s_font", "course": "smart", "label": "배움 교실: 글자·화면 크게 하기"}, {"type": "benefit", "id": "scamline", "label": "혜택 안내: 사기 피해 신고·상담", "phones": [["경찰", "112"]], "stale": false}]}
+
+data: {"type": "final", "kind": "answer", "text": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '카카오톡 대화 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.", "coverage": null, "coverage_gaps": []}
+

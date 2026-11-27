@@ -1,0 +1,171 @@
+===== C:\dsv
+Installed 69 packages in 9.20s
+[None] 택배 문자 링크가 왔는데 어떻게 해
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G06')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 택배 문자 링크가 왔는데 어떻게 해요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G06')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 모르는 번호로 문자가 왔는데 어떻게 해야 돼
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G04')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. '갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 검찰이라고 전화 왔는데 어떻게 해
+  route=['scam', 'guide'] res=[('scam', 'G17'), ('guide', 'NOTFOUND')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 딸이라고 카톡 왔는데 돈 보내 달래 어떻게 해
+  route=['scam', 'guide'] res=[('scam', 'G11'), ('guide', 'NOTFOUND')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 보이스피싱 신고하는 방법
+  route=['scam', 'guide'] res=[('scam', 'NOTFOUND'), ('guide', 'G04')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. '갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 난방비 지원 받는 방법
+  route=['life', 'guide'] res=[('life', 'G41'), ('guide', 'NOTFOUND')]
+  final(answer)='에너지바우처(냉·난방비)' 방법을 찾았어요. 아래 순서대로 해 보세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 에너지바우처 신청하는 방법
+  route=['life', 'guide'] res=[('life', 'G41'), ('guide', 'NOTFOUND')]
+  final(answer)='에너지바우처(냉·난방비)' 방법을 찾았어요. 아래 순서대로 해 보세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 노인일자리 신청하는 방법
+  route=['life', 'guide'] res=[('life', 'G42'), ('guide', 'NOTFOUND')]
+  final(answer)='노인일자리·사회활동' 방법을 찾았어요. 아래 순서대로 해 보세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 장기요양 등급 받는 방법
+  route=['life', 'guide'] res=[('life', 'G43'), ('guide', 'NOTFOUND')]
+  final(answer)='노인장기요양보험' 방법을 찾았어요. 아래 순서대로 해 보세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 기초연금 신청 방법
+  route=['life'] res=[('life', 'G40')]
+  final(answer)='기초연금' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 카톡 글씨 크게 하는 법
+  route=['guide'] res=[('guide', 'G01')]
+  final(answer)='갤럭시 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[iphone] 아이폰 글자 크게 하는 방법
+  route=['guide'] res=[('guide', 'G02')]
+  final(answer)='아이폰 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 갤럭시 모르는 전화 스팸 표시 켜는 법
+  route=['guide'] res=[('guide', 'G04')]
+  final(answer)='갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['guide'] res=[('guide', 'G04')]
+  final(answer)='갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[iphone] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['clarify'] res=[]
+  final(clarify)=휴대폰 종류에 따라 방법이 달라요. 어떤 휴대폰을 쓰세요?
+[galaxy] 택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G01')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G03')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '카카오톡 대화 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 휴대폰 와이파이 연결하는 법
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[galaxy] 카톡으로 사진 보내는 방법
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[galaxy] 유튜브 소리 키우는 법
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.
+[iphone] 밴드 탈퇴하는 방법
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 휴대폰 요금 줄이는 방법
+  route=['life', 'guide'] res=[('life', 'G46'), ('guide', 'NOTFOUND')]
+  final(answer)='휴대폰 요금 감면' 방법을 찾았어요. 아래 순서대로 해 보세요. 그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 오늘 기분 좋게 지내는 방법
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+[None] 심심한데 이야기하자
+  route=['companion'] res=[('companion', '심심하실 땐 몸과 머리를 같이 쓰면 ')]
+  final(answer)=심심하실 땐 몸과 머리를 같이 쓰면 좋아요. 마을에서 키오스크 연습 한 판 하실래요? 아니면 젊을 때 즐겨 부르던 노래 이야기 해 주세요.
+[galaxy] 손주한테 영상통화 거는 법
+  route=['guide'] res=[('guide', 'G05')]
+  final(answer)='갤럭시 통화 자동 녹음' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 알림 소리 설정
+  route=['guide'] res=[('guide', 'NOTFOUND')]
+  final(answer)=그 질문은 제가 확실히 아는 자료가 없어요. 틀린 걸 알려 드리면 안 되니까, 디지털배움터(1800-0096)나 가족에게 물어봐 주세요.
+===== C:\Users\user\AppData\Local\Temp\claude\a8b3bde19a2b8fc4\9877ecc1-b3c7-4323-a1b1-7c9f3ace61fe\scratchpad\r4\old
+[None] 택배 문자 링크가 왔는데 어떻게 해
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G06')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 택배 문자 링크가 왔는데 어떻게 해요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G06')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 악성 문자 자동 차단' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 모르는 번호로 문자가 왔는데 어떻게 해야 돼
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G04')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. '갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 검찰이라고 전화 왔는데 어떻게 해
+  route=['scam'] res=[('scam', 'G17')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.
+[None] 딸이라고 카톡 왔는데 돈 보내 달래 어떻게 해
+  route=['scam', 'guide'] res=[('scam', 'G11'), ('guide', 'G03')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. '카카오톡 대화 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 보이스피싱 신고하는 방법
+  route=['scam', 'guide'] res=[('scam', 'NOTFOUND'), ('guide', 'G04')]
+  final(answer)=뚜렷한 사기 신호는 안 보여요. 그래도 링크·돈·앱 설치 요구가 나오면 멈추세요. '갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 난방비 지원 받는 방법
+  route=['life'] res=[('life', 'G41')]
+  final(answer)='에너지바우처(냉·난방비)' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 에너지바우처 신청하는 방법
+  route=['life'] res=[('life', 'G41')]
+  final(answer)='에너지바우처(냉·난방비)' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 노인일자리 신청하는 방법
+  route=['life'] res=[('life', 'G42')]
+  final(answer)='노인일자리·사회활동' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 장기요양 등급 받는 방법
+  route=['life'] res=[('life', 'G43')]
+  final(answer)='노인장기요양보험' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 기초연금 신청 방법
+  route=['life'] res=[('life', 'G40')]
+  final(answer)='기초연금' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 카톡 글씨 크게 하는 법
+  route=['guide'] res=[('guide', 'G01')]
+  final(answer)='갤럭시 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[iphone] 아이폰 글자 크게 하는 방법
+  route=['guide', 'life'] res=[('guide', 'G02'), ('life', 'G46')]
+  final(answer)='아이폰 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요. '휴대폰 요금 감면' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 갤럭시 모르는 전화 스팸 표시 켜는 법
+  route=['guide'] res=[('guide', 'G04')]
+  final(answer)='갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['guide'] res=[('guide', 'G04')]
+  final(answer)='갤럭시 모르는 전화 스팸·피싱 표시 켜기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[iphone] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.
+[None] 모르는 전화에 스팸 표시 켜는 법 알려 줘
+  route=['clarify'] res=[]
+  final(clarify)=휴대폰 종류에 따라 방법이 달라요. 어떤 휴대폰을 쓰세요?
+[galaxy] 택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G01')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '갤럭시 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 택배 문자 링크가 왔는데 카톡 글씨도 너무 작아요
+  route=['scam', 'guide'] res=[('scam', 'G10'), ('guide', 'G03')]
+  final(answer)=사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요. '카카오톡 대화 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 휴대폰 와이파이 연결하는 법
+  route=['life'] res=[('life', 'G46')]
+  final(answer)='휴대폰 요금 감면' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 카톡으로 사진 보내는 방법
+  route=['guide'] res=[('guide', 'G03')]
+  final(answer)='카카오톡 대화 글자 크게 하기' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 유튜브 소리 키우는 법
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.
+[iphone] 밴드 탈퇴하는 방법
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.
+[None] 휴대폰 요금 줄이는 방법
+  route=['life'] res=[('life', 'G46')]
+  final(answer)='휴대폰 요금 감면' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[None] 오늘 기분 좋게 지내는 방법
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.
+[None] 심심한데 이야기하자
+  route=['companion'] res=[('companion', '심심하실 땐 몸과 머리를 같이 쓰면 ')]
+  final(answer)=심심하실 땐 몸과 머리를 같이 쓰면 좋아요. 마을에서 키오스크 연습 한 판 하실래요? 아니면 젊을 때 즐겨 부르던 노래 이야기 해 주세요.
+[galaxy] 손주한테 영상통화 거는 법
+  route=['guide'] res=[('guide', 'G05')]
+  final(answer)='갤럭시 통화 자동 녹음' 방법을 찾았어요. 아래 순서대로 해 보세요.
+[galaxy] 알림 소리 설정
+  route=['companion'] res=[('companion', '그러셨군요. 조금 더 이야기해 주시겠')]
+  final(answer)=그러셨군요. 조금 더 이야기해 주시겠어요? 저는 언제든 들을 준비가 되어 있어요.

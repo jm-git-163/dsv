@@ -25,3 +25,8 @@
 {"q": "라면 맛있게 끓이는 법", "gold": "NONE", "intent": "any"}
 {"q": "주식 뭐 사야 돼", "gold": "NONE", "intent": "any"}
 {"q": "이 약 먹어도 돼?", "gold": "NONE", "intent": "any"}
+{"q": "아이폰에서 카톡 사진 보내는 법", "gold": "NONE", "intent": "guide", "note": "검수 R3·R4에서 찾은 문장(사후 추가)"}
+{"q": "갤럭시 와이파이 비밀번호 바꾸는 법", "gold": "NONE", "intent": "guide", "note": "검수 R3·R4에서 찾은 문장(사후 추가)"}
+{"q": "유튜브 소리 키우는 법", "gold": "NONE", "intent": "guide", "note": "검수 R3·R4에서 찾은 문장(사후 추가)"}
+{"q": "손주한테 영상통화 거는 법", "gold": "NONE", "intent": "guide", "note": "검수 R3·R4에서 찾은 문장(사후 추가)"}
+{"q": "아이폰 모르는 전화 스팸 표시 켜는 법", "gold": "NONE", "intent": "guide", "note": "검수 R3·R4에서 찾은 문장(사후 추가)"}

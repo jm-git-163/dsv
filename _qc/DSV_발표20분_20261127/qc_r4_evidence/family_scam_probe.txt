@@ -1,0 +1,7 @@
+딸이라고 카톡 왔는데 돈 보내 달래 | route ['scam'] | scam ('low', [])
+아들이라며 문자로 돈 좀 보내 달래요 | route ['clarify'] | scam None
+엄마 나 폰 고장나서 이 번호로 연락해 라는 문자가 왔어 | route ['scam', 'guide'] | scam ('low', [])
+손주가 급하게 돈이 필요하다고 카톡이 왔어요 | route ['scam'] | scam ('low', [])
+딸이 휴대폰 액정이 깨졌다고 돈 부쳐 달래요 | route ['companion'] | scam None
+모르는 사람이 카톡으로 엄마 나야 하면서 돈 보내래 | route ['guide'] | scam None
+은행이라고 전화 와서 계좌 옮기래요 | route ['life'] | scam None
