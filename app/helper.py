@@ -42,11 +42,37 @@ CRISIS = [
 ]
 HANDOFF = re.compile(r"(사람(이랑|과|한테)|상담원|직원(이랑|과)|자식|아들|딸|가족)(한테|에게)?\s*(연결|물어|전화|얘기|말)|사람이\s*필요")
 SCAMWORDS = re.compile(r"(문자|전화|카톡|메시지).{0,12}(왔|받았)|링크|사기|피싱|스미싱|검찰|금감원|금융감독원|경찰|주민센터|안전계좌|"
-                       r"택배|카드\s*배송|부고|청첩장|과태료|범칙금|상품권|원격|앱\s*설치|수상|의심|이상한|https?://|www\.|"
-                       r"돈\s*(좀\s*)?(보내|부쳐|빌려|부치)|돈이\s*(급히\s*)?필요|계좌\s*(를\s*)?(옮기|이동|바꾸)|액정|폰\s*(이\s*)?(고장|깨)|번호\s*(가\s*)?(바뀌|바꿨)|"
-                       r"(딸|아들|엄마|아빠|손주|손자|손녀|며느리|사위|은행|카드사)(이)?라(고|며|면서)")
+                       r"택배|카드\s*배송|부고|청첩장|과태료|범칙금|상품권|원격|앱\s*설치|수상|의심|이상한|https?://|www\.")
 LIFEWORDS = re.compile(r"배우|교육|택시|병원|복지|연금|주민센터에\s*가|민원|지원금\s*신청|외출|버스")
 CHAT = re.compile(r"^(안녕|심심|외로|적적|뭐\s*해|오늘|날씨|밥|잘\s*잤|고마워|사랑|보고\s*싶)|심심해|외로워|이야기\s*하자|말벗|얘기\s*하자")
+
+# ---- 가족·기관 사칭 메신저 피싱(R4 N15) — 단어 하나가 아니라 '요구받았다'·'사칭했다' 맥락이 있을 때만(R5 N18 오탐 수정)
+_FAM = r"(딸|아들|엄마|아빠|손주|손자|손녀|며느리|사위)"
+_ASK = r"(달|라고|래|라며|라면서|하래|라는|해\s*줘|줘\s*라)"
+_CONTACT = r"(왔|와서|와요|연락|전화|문자|카톡|메시지)"
+MONEY_REQ = re.compile(r"(돈|상품권|기프트\s*카드).{0,10}(보내|부쳐|부치|빌려|입금|이체|송금|맡기|옮기|사)\s*(\S*\s*)?" + _ASK
+                       + r"|(?<!용)돈이\s*(급히\s*|급하게\s*|좀\s*)?필요하(대|다고|다며|다면서)"
+                       + r"|계좌.{0,8}(옮기|이동|바꾸).{0,3}" + _ASK)
+CLAIM = re.compile(r"(" + _FAM[1:-1] + r"|은행|카드사|검찰|경찰)(이)?라(고|며|면서)\s*.{0,15}" + _CONTACT
+                   + r"|(문자|카톡|전화|메시지|연락).{0,12}" + _FAM + r"(이)?라(고|며|면서)")
+IMPOSTER = re.compile(r"(엄마|아빠)\s*나(야|에요|예요)?\s")
+BROKEN = re.compile(r"액정|폰.{0,3}(고장|깨)|번호.{0,3}(바뀌|바꿨)|새\s*번호")
+FAM_NEAR = re.compile(_FAM + r".{0,6}(액정|폰|휴대폰|번호)")
+REPORTED = re.compile(r"다며|다고|래|라고|라는|연락|왔")
+
+
+def impersonation(q: str) -> bool:
+    """가족·기관인 척하는 연락을 받았다는 말인가(받은 연락·요구 맥락이 함께 있어야 True)."""
+    if CLAIM.search(q):
+        return True
+    if IMPOSTER.search(q) and re.search(_CONTACT, q):
+        return True
+    return bool(BROKEN.search(q) and FAM_NEAR.search(q) and REPORTED.search(q))
+
+
+def money_request(q: str) -> bool:
+    return bool(MONEY_REQ.search(q))
+
 HOWTO = re.compile(r"\S+는\s*(법|방법)|방법|어떻게\s*(해|하|켜|바꾸|보내)|설정")
 VAGUE = re.compile(r"^(이거|그거|저거|이게|어떡해|몰라|모르겠어|도와줘|이상해)[\s?!.]*$")
 
@@ -63,7 +89,7 @@ def route(q: str, f: dict) -> dict:
     intents = []
     if HANDOFF.search(q):
         intents.append("handoff")
-    if SCAMWORDS.search(q):
+    if SCAMWORDS.search(q) or impersonation(q) or money_request(q):
         intents.append("scam")
     ix = kb.index()
     g = ix.search(q, k=1, device=f.get("device"), categories={"device", "app"})
@@ -104,10 +130,9 @@ async def guide_agent(q: str, f: dict, categories=None) -> dict:
 RED_FLAGS = [
     ("link", re.compile(r"https?://|www\.|\.(com|kr|me|ly|xyz|top)\b|링크|주소를?\s*(확인|클릭)"), "모르는 링크가 있어요"),
     ("urgent", re.compile(r"즉시|오늘\s*까지|지금\s*바로|긴급|정지(됩|될)|동결|구속|체포|영장"), "서두르게 만들어요"),
-    ("money", re.compile(r"송금|입금|이체|안전계좌|상품권|자산\s*검수|수표|현금\s*인출|대출|돈\s*(좀\s*)?(보내|부쳐|빌려|부치)|돈이\s*(급히\s*)?필요|계좌\s*(를\s*)?(옮기|이동|바꾸)"), "돈 이야기를 해요"),
-    ("family", re.compile(r"(딸|아들|엄마|아빠|손주|손자|손녀|며느리|사위)(이)?라(고|며|면서)|엄마\s*나야|아빠\s*나야|액정|폰\s*(이\s*)?(고장|깨)|번호\s*(가\s*)?(바뀌|바꿨)|새\s*번호"), "가족인 척해요"),
+    ("money", re.compile(r"송금|입금|이체|안전계좌|상품권|자산\s*검수|수표|현금\s*인출|대출"), "돈 이야기를 해요"),
     ("app", re.compile(r"앱\s*(을|를)?\s*설치|apk|보안\s*앱|원격|팀뷰어|프로그램\s*설치"), "앱을 깔라고 해요"),
-    ("authority", re.compile(r"검찰|검사|금감원|금융감독원|경찰|수사|주민센터|신용정보원|관세청|법원|(은행|카드사)(이)?라(고|며|면서)"), "기관을 내세워요"),
+    ("authority", re.compile(r"검찰|검사|금감원|금융감독원|경찰|수사|주민센터|신용정보원|관세청|법원"), "기관을 내세워요"),
     ("bait", re.compile(r"택배|배송|카드\s*발급|부고|청첩장|과태료|범칙금|지원금|환급"), "흔한 미끼 문자 주제예요"),
     ("secret", re.compile(r"아무(에게|한테)도|비밀로|가족(에게|한테)\s*말하지"), "비밀로 하라고 해요"),
     ("personal", re.compile(r"신분증|비밀번호|OTP|인증번호|카드\s*(앞|뒷)면|계좌번호"), "개인정보를 달라고 해요"),
@@ -116,6 +141,10 @@ RED_FLAGS = [
 
 async def scam_agent(q: str, f: dict) -> dict:
     flags = [{"id": i, "label": lab} for i, rx, lab in RED_FLAGS if rx.search(q)]
+    if money_request(q) and not any(x["id"] == "money" for x in flags):
+        flags.append({"id": "money", "label": "돈을 보내라고 해요"})
+    if impersonation(q):
+        flags.append({"id": "family", "label": "가족·기관인 척해요"})
     n = len(flags)
     level = "high" if n >= 3 or any(x["id"] in ("money", "app", "secret", "family") for x in flags) and n >= 2 else "medium" if n >= 1 else "low"
     card = kb.index().answer(q, categories={"scam", "safety"})

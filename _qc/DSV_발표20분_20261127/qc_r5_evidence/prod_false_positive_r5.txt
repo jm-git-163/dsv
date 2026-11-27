@@ -1,0 +1,20 @@
+### 폰이 고장났어요 (device=galaxy)
+  data: {"type": "route", "intents": ["scam"], "why": null}
+  result scam medium ['가족인 척해요'] 사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.
+  data: {"type": "final", "kind": "answer", "text": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.", "coverage": null, "coverage_gaps": []}
+### 은행 앱으로 돈 보내는 법 (device=galaxy)
+  data: {"type": "route", "intents": ["scam"], "why": null}
+  result scam medium ['돈 이야기를 해요'] 사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.
+  data: {"type": "final", "kind": "answer", "text": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.", "coverage": null, "coverage_gaps": []}
+### 손주한테 용돈 보내는 법 (device=None)
+  data: {"type": "route", "intents": ["scam"], "why": null}
+  result scam medium ['돈 이야기를 해요'] 사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.
+  data: {"type": "final", "kind": "answer", "text": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.", "coverage": null, "coverage_gaps": []}
+### 휴대폰 액정 밝기 조절하는 법 (device=galaxy)
+  data: {"type": "route", "intents": ["scam"], "why": null}
+  result scam medium ['가족인 척해요'] 사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.
+  data: {"type": "final", "kind": "answer", "text": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.", "coverage": null, "coverage_gaps": []}
+### 딸이라고 카톡 왔는데 돈 보내 달래 (device=None)
+  data: {"type": "route", "intents": ["scam"], "why": null}
+  result scam high ['돈 이야기를 해요', '가족인 척해요'] 사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.
+  data: {"type": "final", "kind": "answer", "text": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.", "coverage": null, "coverage_gaps": []}

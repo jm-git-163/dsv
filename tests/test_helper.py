@@ -241,3 +241,23 @@ def test_more_howto_without_card(q, dev):
     """R4 N9 잔여: 동사 목록 밖('키우는')·태그 일부 겹침('영상통화' ⊃ 통화)도 '모른다'."""
     res = [e for e in _run(q, dev) if e["type"] == "result"]
     assert [r["agent"] for r in res] == ["guide"] and res[0]["card"]["found"] is False
+
+
+BENIGN_R5 = ["휴대폰 액정이 깨졌어요 어떻게 해요", "폰이 고장났어요", "폰 고장나면 어디로 가야 해요", "딸 번호가 바뀌었는데 저장하는 법", "새 번호 저장하는 방법",
+             "아들한테 돈 보내는 방법", "손주한테 용돈 보내는 법", "은행 앱으로 돈 보내는 법", "돈 보내는 법 알려줘", "계좌 이동 서비스 어떻게 해",
+             "연금 받는 계좌 바꾸는 방법", "내 번호가 바뀌었는데 카톡 어떻게 해", "액정 보호 필름 붙이는 법", "휴대폰 액정 밝기 조절하는 법",
+             "딸이라고 저장된 번호 이름 바꾸는 법", "손주가 용돈이 필요하다고 해서 보내려고", "아들 계좌로 돈 부치는 방법", "폰이 깨졌는데 사진 살릴 수 있어요"]
+
+
+@pytest.mark.parametrize("q", BENIGN_R5)
+def test_everyday_money_phone_questions_are_not_scam(q):
+    """R5 N18 회귀: 송금·고장·번호 단어만으로는 사기 경고를 띄우지 않는다(요구받았거나 사칭했다는 맥락이 있어야)."""
+    sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert not sc or sc[0]["level"] == "low"
+
+
+@pytest.mark.parametrize("q", ["아들이라며 문자로 돈 좀 보내 달래요", "엄마 나 폰 고장나서 이 번호로 연락해 라는 문자가 왔어",
+                               "모르는 사람이 카톡으로 엄마 나야 하면서 돈 보내래", "손주라고 문자 왔는데 급하게 돈이 필요하대"])
+def test_impersonation_with_contact_is_flagged(q):
+    sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
+    assert sc and sc[0]["level"] in ("medium", "high") and any(f["id"] == "family" for f in sc[0]["flags"])

@@ -1,1 +1,1 @@
-88 tests collected in 0.58s
+99 tests collected in 0.55s

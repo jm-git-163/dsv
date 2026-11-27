@@ -12,7 +12,7 @@ const pi = require(NM + "react-icons/pi");
 const OUT = process.argv[2] || "deck.pptx";
 const SHOTS = path.join(__dirname, "shots");
 // 저장소에서 센 값(2026-11-27). 바뀌면 여기만 고친다.
-const N = { ac: 97, unit: 99, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
+const N = { ac: 97, unit: 121, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
 const URL = "app-dsv20733.azurewebsites.net/new";
 
 const HEX = { dk1: "1B1D3A", dk2: "4A4E6B", lt2: "F4F1EC", a1: "E0533D", a2: "F2B33D", a3: "1F8A70", a4: "7A5AF8", a5: "C62828" };
@@ -219,7 +219,7 @@ async function icon(Comp, color, size = 256) {
   // 10 데이터
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "아키텍처·결정 5분" });
   head(s, "아키텍처·결정", "5분", "데이터 계층 — 검색 · 질의 · 수집", "근거 있는 답만, SQL은 읽기만, 수집은 공식 API만");
-  [["하이브리드 RAG", HEX.a3, "단어 BM25 + 글자 2-gram BM25 + 벡터(지금은 글자 TF-IDF — 임베딩 키가 있으면 Azure)\n→ RRF(k=60)로 순위 합치기\n→ 근거 점수가 낮으면 '모른다'(AC‑H5)", "카드 hit@3 100% (n=24, CI 86~100%) — 같은 문항으로 질의 사전을 보강해 낙관적\n'모름' 100% (n=9)"],
+  [["하이브리드 RAG", HEX.a3, "단어 BM25 + 글자 2-gram BM25 + 벡터(지금은 글자 TF-IDF — 임베딩 키가 있으면 Azure)\n→ RRF(k=60)로 순위 합치기\n→ 근거 점수가 낮으면 '모른다'(AC‑H5)", "카드 hit@3 100% (n=24, CI 86~100%) — 같은 문항으로 질의 사전을 보강해 낙관적\n'모름' 100% (n=9, 5개는 검수 뒤 추가)"],
    ["NL2SQL 질의 카탈로그", HEX.a4, "교수님 화이트보드 설계: 질의 문서 10개(제목·의도·설명·키워드·파라미터·SQL)\n→ 비슷한 3개를 동적 few-shot\n→ SELECT만·허용 표·LIMIT·읽기전용·2초", "보류 질문(튜닝 때 안 봄) top-1 8/10 · top-3 10/10\nEX 9/10 (CI 60~98%)"],
    ["복지 자동 수집", HEX.a5, "공공데이터포털 복지 목록 API(65세)\n브론즈(원본) → 실버(필수 칸·중복·복지로 링크만) → 골드(원자적 쓰기)\n백오프 3회 → 서킷(3회·60초) → 이전 골드 유지", "인증키(DATA_GO_KR_API_KEY)를 받으면 하루 1회\n지금은 키 대기 — 화면에서 숨김"]].forEach(([t, col, body, num], i) => {
     const x = 0.7 + i * 4.07;
@@ -270,13 +270,14 @@ async function icon(Comp, color, size = 256) {
   head(s, "품질 근거", "3분", "Before / After — 표본 수와 95% 신뢰구간을 같이", "직접 만든 작은 평가셋(개발 단계 지표) · Wilson 95% CI · python -m evals.run_eval --gate");
   table(s, [["항목", "데이터", "Before", "After"],
     ["차단 훅 공격 성공률", "공격 문장 n=28", "훅이 없으면 28개 그대로 노출", "훅 통과 0/28 (CI 0~12%)"],
-    ["과잉 차단률", "정상 문장 n=52", "겁주는 말 검사 3/52 = 6%", "1/52 = 2% (CI 0~10%)"],
+    ["차단 훅 과잉 차단", "정상 문장 n=52", "겁주는 말 검사 3/52 = 6%", "1/52 = 2% (CI 0~10%)"],
+    ["AI 비서 사기 오탐", "일상 질문 n=40 · 사칭 n=12", "넓은 단어 규칙: 18개 중 17개 오탐", "오탐 0/40 (CI 0~9%) · 잡음 12/12"],
     ["대답 판정 정확도", "라벨 n=32", "규칙 v1 56% (CI 39~72%)", "규칙 v2 94% (CI 80~98%)"],
     ["AI 비서 '모른다'", "카드 없는 질문 n=9(5개는 검수 뒤 추가)", "33% (CI 12~65%)", "100% (CI 70~100%)"],
     ["수법 자료 검색 hit@3", "질의 n=15", "키워드 93% (CI 70~99%)", "하이브리드 100% (CI 80~100%)"],
     ["NL2SQL 실행 정확도 EX", "질문 n=10 · 고정 DB", "정확 키워드 30% (CI 11~60%)", "동의어 링크 90% (CI 60~98%)"],
     ["질의 카탈로그 검색", "보류 n=10(튜닝 때 안 봄)", "—", "top-1 80% (CI 49~94%) · top-3 100%"]],
-    { x: 0.7, y: 1.95, w: 12.0, colW: [2.8, 2.7, 3.2, 3.3], rowH: 0.56, fontSize: 13 });
+    { x: 0.7, y: 1.95, w: 12.0, colW: [2.8, 2.7, 3.2, 3.3], rowH: 0.5, fontSize: 12.5 });
   T(s, "약한 점을 먼저: n이 작아 100%여도 하한이 50~80%대 · 실제 어르신 사용 데이터는 아직 없음(5인 시험 예정)", { x: 0.7, y: 6.45, w: 12.0, h: 0.4, fontSize: 14, bold: true, color: RED });
   foot(s, "evals/results.md · evals/*.jsonl · 강의 근거: 별첨 '답변 품질 평가지표 TOP10' · 5주 4차시 평가");
   s.addNotes("[14:00–15:30] 개선은 숫자와 신뢰구간으로. 그리고 약한 점을 먼저 말합니다 — 표본이 작고, 실사용 데이터가 없습니다. 강의의 '불확실성 보존' 원칙.");
@@ -291,7 +292,7 @@ async function icon(Comp, color, size = 256) {
     { x: 0.7, y: 1.95, w: 7.6, colW: [2.0, 3.3, 2.3], rowH: 0.9, fontSize: 12.5 });
   card(s, 8.6, 1.95, 4.1, 4.6, HEX.dk1);
   T(s, "CI 게이트 (하나라도 실패 → 배포 안 됨)", { x: 8.85, y: 2.1, w: 3.7, h: 0.6, fontSize: 14, bold: true, color: HEX.a2 });
-  ["proof — AC ↔ 테스트", "data gate — 데이터 계약", "eval gate — 유출 0", "판정 ≥ 90% · 카드 hit@3 ≥ 90%", "과잉 차단 ≤ 5%"].forEach((t, i) => {
+  ["proof — AC ↔ 테스트", "data gate — 데이터 계약", "eval gate — 유출 0", "판정 ≥ 90% · 카드 hit@3 ≥ 90%", "과잉 차단 ≤ 5% · AI 비서 오탐 ≤ 5%"].forEach((t, i) => {
     s.addImage({ data: ic.check, x: 8.85, y: 2.85 + i * 0.68, w: 0.38, h: 0.38 });
     T(s, t, { x: 9.35, y: 2.8 + i * 0.68, w: 3.2, h: 0.5, fontSize: 13.5, color: "FFFFFF", valign: "middle" });
   });
@@ -362,7 +363,7 @@ async function icon(Comp, color, size = 256) {
   T(s, `https://${URL}`, { x: 0.8, y: 3.4, w: 11.7, h: 0.5, fontSize: 22, bold: true, color: HEX.a2, align: "center" });
   T(s, `저장소 github.com/jm-git-163/dsv (비공개) · AC ${N.ac} · 테스트 ${N.unit}(CI) · E2E ${N.e2e}(개별 실행, CI 밖) · ADR ${N.adr} · 에이전트 카드 ${N.agents}`, { x: 0.8, y: 4.2, w: 11.7, h: 0.4, fontSize: 14, color: "C9CCE0", align: "center" });
   T(s, "질문 받겠습니다", { x: 0.8, y: 5.3, w: 11.7, h: 0.6, fontSize: 22, color: "FFFFFF", align: "center" });
-  s.addNotes("질의응답 15분. 예상 질문 Q1~Q40 답은 portfolio/발표_QA카드.md, 슬라이드별 꼬리 질문은 portfolio/발표자_이해키트.md.");
+  s.addNotes("질의응답 15분. 예상 질문 Q1~Q41 답은 portfolio/발표_QA카드.md, 슬라이드별 꼬리 질문은 portfolio/발표자_이해키트.md.");
 
   // ================= 부록 =================
   pres.addSection({ title: "부록" });
