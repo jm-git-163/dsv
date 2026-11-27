@@ -3,7 +3,7 @@
 실행 로그가 아니라 '지금 코드가 이렇게 되어 있다'만 적는다. 서술 순서: Absorbed Planning → entry → router → leaf → modules → behavior.
 
 ## Absorbed Planning
-- 01_feature 의 AC 99개(2026-11-27) 중 자동 게이트(proof·e2e)로 묶인 것 92개, 수동·운영·QA 스크립트 7개 — 10_test 추적표 참고. ADR-001~007 반영.
+- 01_feature 의 AC 100개(2026-11-27) 중 자동 게이트(proof·e2e)로 묶인 것 93개, 수동·운영·QA 스크립트 7개 — 10_test 추적표 참고. ADR-001~007 반영.
 - 레퍼런스 구조와 다른 점: 서비스 코드는 `services/` 대신 단일 서비스 `app/`(FastAPI 1개 컨테이너, ADR-002 App Service). 나눌 이유(독립 배포·스케일 차이)가 아직 없어서 비례성 원칙으로 합쳐 둠.
 
 ## entry

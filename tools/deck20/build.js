@@ -12,7 +12,7 @@ const pi = require(NM + "react-icons/pi");
 const OUT = process.argv[2] || "deck.pptx";
 const SHOTS = path.join(__dirname, "shots");
 // 저장소에서 센 값(2026-11-27). 바뀌면 여기만 고친다.
-const N = { ac: 99, unit: 141, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
+const N = { ac: 100, unit: 198, e2e: 48, adr: 7, agents: 9, red: 28, benign: 52 };
 const URL = "app-dsv20733.azurewebsites.net/new";
 
 const HEX = { dk1: "1B1D3A", dk2: "4A4E6B", lt2: "F4F1EC", a1: "E0533D", a2: "F2B33D", a3: "1F8A70", a4: "7A5AF8", a5: "C62828" };

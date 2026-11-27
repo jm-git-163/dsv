@@ -134,9 +134,10 @@ class CardIndex:
             self.vec = CharTfidf(texts)
 
     def search(self, query: str, k: int = 3, kinds: set[str] | None = None, device: str | None = None,
-               legs: tuple[str, ...] = ("kw", "bg", "vec")) -> list[dict]:
+               legs: tuple[str, ...] = ("kw", "bg", "vec"), rerank: bool = True, rewrite_q: bool = True) -> list[dict]:
+        """rerank·rewrite_q 는 평가(evals/rag_modes_eval.py)에서 한 단계씩 끄고 기여를 재려고 둔 스위치 — 운영은 늘 켬."""
         from app.kb import rewrite
-        q = rewrite(query)
+        q = rewrite(query) if rewrite_q else query
         content = [w for w in _words(q) if len(w) >= 2]             # '수·것' 같은 한 글자 기능어는 근거로 치지 않는다
         raw = {"kw": self.kw.scores(content), "bg": self.bg.scores(_bigrams(q))}
         try:
@@ -161,7 +162,7 @@ class CardIndex:
             hits = sum(1 for w in c["keywords"] if w and len(w) >= 2 and w in kq)
             title_hit = any(t in kq for t in [c["title"]] + [x for x in c["title"].replace("·", " ").replace("(", " ").replace(")", " ").split() if len(x) >= 2])
             grounded = raw["kw"][i] >= 3.0 or raw["vec"][i] >= (0.55 if self.vector_mode == "azure-embedding" else 0.42) or hits > 0 or title_hit
-            out.append(dict(c, score=round(s + 0.01 * hits + (0.05 if title_hit else 0), 4), grounded=grounded,
+            out.append(dict(c, score=round(s + ((0.01 * hits + (0.05 if title_hit else 0)) if rerank else 0), 4), grounded=grounded,
                             legs={leg: round(raw[leg][i], 3) for leg in raw}))
         out.sort(key=lambda c: -c["score"])
         return out[:k]

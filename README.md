@@ -58,7 +58,7 @@ flowchart TB
 | # | 구성 | 위치 |
 |---|---|---|
 | 1 | README | 이 문서 |
-| 2 | SDD 정본 | [sdd/](sdd/) — 00_sources · [01_planning](sdd/01_planning/)(EARS AC 99개 [spec](sdd/01_planning/01_feature/dsv_feature_spec.md)·ADR 7개·데이터 계보·NFR·보안) · [02_plan](sdd/02_plan/01_feature/dsv_todos.md) · [03_build](sdd/03_build/INDEX.md) · [04_verify](sdd/04_verify/dsv_verify.md) · [05_operate](sdd/05_operate/) · 99_toolchain |
+| 2 | SDD 정본 | [sdd/](sdd/) — 00_sources · [01_planning](sdd/01_planning/)(EARS AC 100개 [spec](sdd/01_planning/01_feature/dsv_feature_spec.md)·ADR 7개·데이터 계보·NFR·보안) · [02_plan](sdd/02_plan/01_feature/dsv_todos.md) · [03_build](sdd/03_build/INDEX.md) · [04_verify](sdd/04_verify/dsv_verify.md) · [05_operate](sdd/05_operate/) · 99_toolchain |
 | 3 | 소스·인프라·하네스 | [app/](app/) · [web/](web/) · [infra/main.bicep](infra/main.bicep) · [deploy/](deploy/) · [.claude/](.claude/) · [.mcp.json](.mcp.json) · [.agentic-dev/contract.json](.agentic-dev/contract.json) · [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 | 4 | 평가 리포트 | [evals/results.md](evals/results.md) · `python -m evals.run_eval --gate` |
 | 5 | 운영 증빙 | [런북](sdd/05_operate/01_runbooks/app.md) · [배포 상태](sdd/05_operate/02_delivery_status/README.md) · [portfolio/captures/](portfolio/captures/)(캡처 아직 없음) |

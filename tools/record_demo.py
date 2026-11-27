@@ -131,7 +131,7 @@ async def main():
             pass
         await go("/new/tv/kiosk", "안심이 TV — 1분 안팎 영상, 큰 자막·느리게 보기 · 일레븐랩스 목소리", 9000)
         await go("/new/pet", "반려동물 친구 — 새로 그린 15종 · 옷 입은 그림을 통째로 바꿔 끼움(코드 그림 SVG 없음)", 7000)
-        await go("/new/", "끝 — 수업은 한 번, 연습은 매일.\n테스트 141 · 화면 점검 48\nCI 게이트: 유출 0 · 판정 ≥90% · 과잉 차단 ≤5% · AI 비서 오탐 ≤5%\n푸시 → CI → DEV 슬롯 → PROD", 6000)
+        await go("/new/", "끝 — 수업은 한 번, 연습은 매일.\n테스트 198 · 화면 점검 48\nCI 게이트: 유출 0 · 판정 ≥90% · 과잉 차단 ≤5% · AI 비서 오탐 ≤5%\n푸시 → CI → DEV 슬롯 → PROD", 6000)
         state["on"] = False; await shot_task; state["sec"] = asyncio.get_event_loop().time() - state["t0"]
         await ctx.close(); await b.close()
 
