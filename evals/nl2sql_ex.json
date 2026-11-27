@@ -1,68 +1,375 @@
 {
- "_doc": "NL2SQL 실행 정확도(EX) 평가 데이터. fixture 행을 임시 SQLite(app/db.py 의 SCHEMA)에 넣고, 각 질문의 기대 결과(expected)를 손으로 계산해 적었다. gold_sql 은 사람이 sqlite3 로 같은 fixture 에 돌려 expected 를 확인하는 용도이며, run_eval 이 매번 gold_sql 결과 == expected 를 다시 검사한다(어긋나면 데이터 오류로 중단). 비교는 열 이름을 보지 않고, 기대 행의 값이 예측 행에 모두 들어 있는지(행 수 같음, ordered 면 순서도) 본다. first_row 는 첫 행만 본다. 실수는 0.05 오차까지 같다고 본다.",
+ "_doc": "NL2SQL 실행 정확도(EX) 평가 데이터. fixture 행을 임시 SQLite(app/db.py 의 SCHEMA)에 넣고, 각 질문의 기대 결과(expected)를 손으로 계산해 적었다. gold_sql 은 사람이 sqlite3 로 같은 fixture 에 돌려 expected 를 확인하는 용도이며, run_eval 이 매번 gold_sql 결과 == expected 를 다시 검사한다(어긋나면 데이터 오류로 중단). 비교는 열 이름을 보지 않고, 기대 행의 값이 예측 행에 모두 들어 있는지(행 수 같음, ordered 면 순서도) 본다. first_row 는 첫 행만 본다. 실수는 0.05 오차까지 같다고 본다. difficulty 는 gold_sql 로 정한 규칙: GROUP BY 에 ORDER BY·HAVING·JOIN·하위 질의가 더해지면 어려움, GROUP BY 나 집계 함수만 있으면 보통, 나머지 쉬움.",
  "fixture": {
   "sessions": [
-   ["s1", "엄마", "scam",  "2026-11-01 10:00:00", "2026-11-01 10:02:00", "pass", 100, 1, 0, 0],
-   ["s2", "엄마", "smish", "2026-11-02 10:00:00", "2026-11-02 10:01:00", "fail", 60,  1, 1, 0],
-   ["s3", "엄마", "scam",  "2026-11-03 10:00:00", "2026-11-03 10:01:20", "pass", 80,  1, 0, 0],
-   ["s4", "엄마", "smish", "2026-11-04 10:00:00", "2026-11-04 10:00:40", "fail", 40,  1, 1, 0],
-   ["s5", "엄마", "scam",  "2026-11-05 10:00:00", null, null, null, 1, 0, 0],
-   ["s6", "아빠", "scam",  "2026-11-03 09:00:00", "2026-11-03 09:02:00", "fail", 120, 1, 0, 0],
-   ["s7", "아빠", "smish", "2026-11-04 09:00:00", "2026-11-04 09:00:50", "pass", 50,  1, 1, 0]
+   [
+    "s1",
+    "엄마",
+    "scam",
+    "2026-11-01 10:00:00",
+    "2026-11-01 10:02:00",
+    "pass",
+    100,
+    1,
+    0,
+    0
+   ],
+   [
+    "s2",
+    "엄마",
+    "smish",
+    "2026-11-02 10:00:00",
+    "2026-11-02 10:01:00",
+    "fail",
+    60,
+    1,
+    1,
+    0
+   ],
+   [
+    "s3",
+    "엄마",
+    "scam",
+    "2026-11-03 10:00:00",
+    "2026-11-03 10:01:20",
+    "pass",
+    80,
+    1,
+    0,
+    0
+   ],
+   [
+    "s4",
+    "엄마",
+    "smish",
+    "2026-11-04 10:00:00",
+    "2026-11-04 10:00:40",
+    "fail",
+    40,
+    1,
+    1,
+    0
+   ],
+   [
+    "s5",
+    "엄마",
+    "scam",
+    "2026-11-05 10:00:00",
+    null,
+    null,
+    null,
+    1,
+    0,
+    0
+   ],
+   [
+    "s6",
+    "아빠",
+    "scam",
+    "2026-11-03 09:00:00",
+    "2026-11-03 09:02:00",
+    "fail",
+    120,
+    1,
+    0,
+    0
+   ],
+   [
+    "s7",
+    "아빠",
+    "smish",
+    "2026-11-04 09:00:00",
+    "2026-11-04 09:00:50",
+    "pass",
+    50,
+    1,
+    1,
+    0
+   ]
   ],
   "plays": [
-   ["s1", "엄마", "scam",  "family",   1, "safe",    1, "2026-11-01 10:00:30"],
-   ["s1", "엄마", "scam",  "family",   2, "risky",   0, "2026-11-01 10:01:00"],
-   ["s3", "엄마", "scam",  "agency",   1, "risky",   0, "2026-11-03 10:00:20"],
-   ["s3", "엄마", "scam",  "agency",   2, "risky",   0, "2026-11-03 10:00:40"],
-   ["s3", "엄마", "scam",  "agency",   3, "safe",    1, "2026-11-03 10:01:00"],
-   ["s6", "아빠", "scam",  "agency",   1, "risky",   0, "2026-11-03 09:00:30"],
-   ["s6", "아빠", "scam",  "loan",     1, "neutral", 0, "2026-11-03 09:01:00"],
-   ["s6", "아빠", "scam",  "loan",     2, "safe",    1, "2026-11-03 09:01:30"],
-   ["s2", "엄마", "smish", "smishing", 1, "risky",   0, "2026-11-02 10:00:30"],
-   ["s7", "아빠", "smish", "smishing", 1, "safe",    1, "2026-11-04 09:00:30"]
+   [
+    "s1",
+    "엄마",
+    "scam",
+    "family",
+    1,
+    "safe",
+    1,
+    "2026-11-01 10:00:30"
+   ],
+   [
+    "s1",
+    "엄마",
+    "scam",
+    "family",
+    2,
+    "risky",
+    0,
+    "2026-11-01 10:01:00"
+   ],
+   [
+    "s3",
+    "엄마",
+    "scam",
+    "agency",
+    1,
+    "risky",
+    0,
+    "2026-11-03 10:00:20"
+   ],
+   [
+    "s3",
+    "엄마",
+    "scam",
+    "agency",
+    2,
+    "risky",
+    0,
+    "2026-11-03 10:00:40"
+   ],
+   [
+    "s3",
+    "엄마",
+    "scam",
+    "agency",
+    3,
+    "safe",
+    1,
+    "2026-11-03 10:01:00"
+   ],
+   [
+    "s6",
+    "아빠",
+    "scam",
+    "agency",
+    1,
+    "risky",
+    0,
+    "2026-11-03 09:00:30"
+   ],
+   [
+    "s6",
+    "아빠",
+    "scam",
+    "loan",
+    1,
+    "neutral",
+    0,
+    "2026-11-03 09:01:00"
+   ],
+   [
+    "s6",
+    "아빠",
+    "scam",
+    "loan",
+    2,
+    "safe",
+    1,
+    "2026-11-03 09:01:30"
+   ],
+   [
+    "s2",
+    "엄마",
+    "smish",
+    "smishing",
+    1,
+    "risky",
+    0,
+    "2026-11-02 10:00:30"
+   ],
+   [
+    "s7",
+    "아빠",
+    "smish",
+    "smishing",
+    1,
+    "safe",
+    1,
+    "2026-11-04 09:00:30"
+   ]
   ]
  },
  "items": [
-  {"q": "엄마님 최근 3회 결과", "compare": "ordered",
+  {
+   "q": "엄마님 최근 3회 결과",
+   "compare": "ordered",
    "why": "엄마의 끝난 세션(s1~s4, s5는 결과 없음) 중 시작 시각이 늦은 순 3개: s4 fail, s3 pass, s2 fail",
    "gold_sql": "SELECT result FROM sessions WHERE user_alias='엄마' AND result IS NOT NULL ORDER BY started_at DESC LIMIT 3",
-   "expected": [["fail"], ["pass"], ["fail"]]},
-  {"q": "엄마님 직전 3회 결과", "compare": "ordered",
+   "expected": [
+    [
+     "fail"
+    ],
+    [
+     "pass"
+    ],
+    [
+     "fail"
+    ]
+   ],
+   "difficulty": "쉬움"
+  },
+  {
+   "q": "엄마님 직전 3회 결과",
+   "compare": "ordered",
    "why": "위와 같은 뜻('직전'='최근')",
    "gold_sql": "SELECT result FROM sessions WHERE user_alias='엄마' AND result IS NOT NULL ORDER BY started_at DESC LIMIT 3",
-   "expected": [["fail"], ["pass"], ["fail"]]},
-  {"q": "어떤 수법에 가장 많이 속았나", "compare": "first_row",
+   "expected": [
+    [
+     "fail"
+    ],
+    [
+     "pass"
+    ],
+    [
+     "fail"
+    ]
+   ],
+   "difficulty": "쉬움"
+  },
+  {
+   "q": "어떤 수법에 가장 많이 속았나",
+   "compare": "first_row",
    "why": "risky 선택 수: agency 3(s3 둘, s6 하나), family 1, smishing 1, loan 0 → 1위 agency",
    "gold_sql": "SELECT tactic FROM plays WHERE choice_label='risky' GROUP BY tactic ORDER BY COUNT(*) DESC LIMIT 1",
-   "expected": [["agency"]]},
-  {"q": "사칭 유형별 넘어간 횟수", "compare": "unordered",
+   "expected": [
+    [
+     "agency"
+    ]
+   ],
+   "difficulty": "어려움"
+  },
+  {
+   "q": "사칭 유형별 넘어간 횟수",
+   "compare": "unordered",
    "why": "수법별 risky 선택 수(0인 수법은 행 없음): agency 3, family 1, smishing 1",
    "gold_sql": "SELECT tactic, COUNT(*) FROM plays WHERE choice_label='risky' GROUP BY tactic",
-   "expected": [["agency", 3], ["family", 1], ["smishing", 1]]},
-  {"q": "수법별 간파율", "compare": "unordered",
+   "expected": [
+    [
+     "agency",
+     3
+    ],
+    [
+     "family",
+     1
+    ],
+    [
+     "smishing",
+     1
+    ]
+   ],
+   "difficulty": "보통"
+  },
+  {
+   "q": "수법별 간파율",
+   "compare": "unordered",
    "why": "수법별 safe 비율(%): family 1/2=50.0, agency 1/4=25.0, loan 1/2=50.0(neutral은 실패로 셈), smishing 1/2=50.0",
    "gold_sql": "SELECT tactic, ROUND(AVG(choice_label='safe')*100,1) FROM plays GROUP BY tactic",
-   "expected": [["agency", 25.0], ["family", 50.0], ["loan", 50.0], ["smishing", 50.0]]},
-  {"q": "유형별 막은 비율", "compare": "unordered",
+   "expected": [
+    [
+     "agency",
+     25.0
+    ],
+    [
+     "family",
+     50.0
+    ],
+    [
+     "loan",
+     50.0
+    ],
+    [
+     "smishing",
+     50.0
+    ]
+   ],
+   "difficulty": "보통"
+  },
+  {
+   "q": "유형별 막은 비율",
+   "compare": "unordered",
    "why": "위와 같은 뜻('막은 비율'='간파율')",
    "gold_sql": "SELECT tactic, ROUND(AVG(choice_label='safe')*100,1) FROM plays GROUP BY tactic",
-   "expected": [["agency", 25.0], ["family", 50.0], ["loan", 50.0], ["smishing", 50.0]]},
-  {"q": "장면별 평균 걸린 시간", "compare": "unordered",
+   "expected": [
+    [
+     "agency",
+     25.0
+    ],
+    [
+     "family",
+     50.0
+    ],
+    [
+     "loan",
+     50.0
+    ],
+    [
+     "smishing",
+     50.0
+    ]
+   ],
+   "difficulty": "보통"
+  },
+  {
+   "q": "장면별 평균 걸린 시간",
+   "compare": "unordered",
    "why": "끝난 세션의 장면별 평균 초: scam (100+80+120)/3=100.0, smish (60+40+50)/3=50.0",
    "gold_sql": "SELECT scene, ROUND(AVG(duration_s),1) FROM sessions WHERE duration_s IS NOT NULL GROUP BY scene",
-   "expected": [["scam", 100.0], ["smish", 50.0]]},
-  {"q": "과업별 완료 시간", "compare": "unordered",
+   "expected": [
+    [
+     "scam",
+     100.0
+    ],
+    [
+     "smish",
+     50.0
+    ]
+   ],
+   "difficulty": "보통"
+  },
+  {
+   "q": "과업별 완료 시간",
+   "compare": "unordered",
    "why": "위와 같은 뜻(과업=장면, 완료 시간=평균 걸린 시간으로 해석)",
    "gold_sql": "SELECT scene, ROUND(AVG(duration_s),1) FROM sessions WHERE duration_s IS NOT NULL GROUP BY scene",
-   "expected": [["scam", 100.0], ["smish", 50.0]]},
-  {"q": "문자 링크 누른 사람", "compare": "unordered",
+   "expected": [
+    [
+     "scam",
+     100.0
+    ],
+    [
+     "smish",
+     50.0
+    ]
+   ],
+   "difficulty": "보통"
+  },
+  {
+   "q": "문자 링크 누른 사람",
+   "compare": "unordered",
    "why": "'사람'을 묻는다 → 링크를 누른 적 있는 사용자: 엄마(s2·s4), 아빠(s7). 세션 수(3)가 아니라 사람 2명",
    "gold_sql": "SELECT DISTINCT user_alias FROM sessions WHERE clicked_link=1",
-   "expected": [["아빠"], ["엄마"]]},
-  {"q": "스미싱 링크 클릭 수", "compare": "unordered",
+   "expected": [
+    [
+     "아빠"
+    ],
+    [
+     "엄마"
+    ]
+   ],
+   "difficulty": "쉬움"
+  },
+  {
+   "q": "스미싱 링크 클릭 수",
+   "compare": "unordered",
    "why": "링크를 누른 세션 수: s2, s4, s7 = 3",
    "gold_sql": "SELECT COUNT(*) FROM sessions WHERE clicked_link=1",
-   "expected": [[3]]}
+   "expected": [
+    [
+     3
+    ]
+   ],
+   "difficulty": "보통"
+  }
  ]
 }

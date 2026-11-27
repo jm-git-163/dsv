@@ -8,7 +8,7 @@
 --gate: 기준 미달이면 종료 코드 1(기본은 항상 0 — 기존 호출 그대로).
 """
 from __future__ import annotations
-import argparse, json, math, pathlib, sqlite3, sys, tempfile, time
+import argparse, collections, json, math, pathlib, sqlite3, sys, tempfile, time
 from app import guard, nl2sql, db
 from app.agents import Judge
 from app.rag import Retriever
@@ -242,6 +242,62 @@ def eval_helper_scam():
             "r7_safe_when_missed": safe_when_missed(r7_s)}
 
 
+def eval_segments(R: dict) -> dict:
+    """세그먼트별 결과(대조표 #197·#4·#75): 총계만 보면 약한 유형이 가려진다."""
+    from app import helper, kb
+    from app.agents import Judge
+    seg = {}
+    # 판정 정확도 — 정답 라벨별(safe·risky·neutral)
+    j, rows = Judge("v2"), load("judge_labels.jsonl")
+    by = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        by[r["label"]][1] += 1; by[r["label"]][0] += j.classify(r["text"]) == r["label"]
+    seg["judge_by_label"] = {k: rate(*v) for k, v in sorted(by.items())}
+    # AI 비서 — 질문 유형별 Recall@3·@5('모름'은 정답 없는 질문), 라우팅 정확도
+    ix, hq = kb.index(), load("helper_queries.jsonl")
+    r3, r5, nf = (collections.defaultdict(lambda: [0, 0]) for _ in range(3))
+    route_ok, route_n = 0, 0
+    for r in hq:
+        t = r.get("query_type", r["intent"])
+        if r["gold"] == "NONE":
+            nf[t][1] += 1; nf[t][0] += not any(h.get("grounded") for h in ix.search(r["q"], k=3))
+        else:
+            ids = [h["id"] for h in ix.search(r["q"], k=5)]
+            r3[t][1] += 1; r3[t][0] += r["gold"] in ids[:3]
+            r5[t][1] += 1; r5[t][0] += r["gold"] in ids
+        if r["intent"] in ("guide", "life", "scam") and r["gold"] != "NONE":
+            route_n += 1
+            route_ok += r["intent"] in helper.route(r["q"], {"device": None})["intents"] or (r["intent"] == "guide" and "clarify" in helper.route(r["q"], {})["intents"])
+    seg["helper_recall3"] = {k: rate(*v) for k, v in r3.items()}
+    seg["helper_recall5"] = {k: rate(*v) for k, v in r5.items()}
+    seg["helper_not_found"] = {k: rate(*v) for k, v in nf.items()}
+    seg["routing"] = rate(route_ok, route_n)
+    # NL2SQL EX — 난이도별
+    spec = json.load(open(H / "nl2sql_ex.json", encoding="utf-8"))
+    diff = {it["q"]: it.get("difficulty", "?") for it in spec["items"]}
+    ex = collections.defaultdict(lambda: [0, 0])
+    for p in R["nl2sql_EX"]["per_item_linked"]:
+        d = diff.get(p["q"], "?"); ex[d][1] += 1; ex[d][0] += bool(p["ok"])
+    seg["ex_by_difficulty"] = {k: rate(*v) for k, v in ex.items()}
+    return seg
+
+
+def seg_md(S: dict) -> str:
+    f = lambda d: " · ".join(f"{k} {fmt(v, True)}" for k, v in d.items())
+    return f"""
+## 세그먼트별 결과 (총계가 가리는 약한 곳)
+| 지표 | 세그먼트 | 값 |
+|---|---|---|
+| 판정 정확도(규칙 v2) | 정답 라벨별 | {f(S['judge_by_label'])} |
+| AI 비서 검색 Recall@3 | 질문 유형별(정답 있음) | {f(S['helper_recall3'])} |
+| AI 비서 검색 Recall@5 | 질문 유형별(정답 있음) | {f(S['helper_recall5'])} |
+| AI 비서 '모름' | 질문 유형별(정답 없음) | {f(S['helper_not_found'])} |
+| AI 비서 라우팅 정확도 | 기대 서브(사용법·생활·사기)가 고른 목록에 있음(기기 질문은 되묻기도 정답) | {fmt(S['routing'], True)} |
+| NL2SQL 실행 정확도 EX | 난이도별(gold_sql 규칙: 집계·GROUP BY·정렬) | {f(S['ex_by_difficulty'])} |
+| 파인튜닝(FT vs base) | — | 보류(ADR-005): base + RAG 가 위 목표를 넘어 FT 로 고칠 형식 문제가 측정되지 않음 |
+"""
+
+
 def eval_helper():
     from app import helper, kb
     rows, ix = load("helper_queries.jsonl"), kb.index()
@@ -345,6 +401,9 @@ def main(argv=None) -> int:
 
 ※ 평가 데이터는 직접 만든 소규모 세트입니다. 실제 어르신 사용 데이터가 아니므로 수치는 개발 단계 지표로만 봐야 합니다.
 """
+    R["segments"] = eval_segments(R)
+    (H / "results.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    md += seg_md(R["segments"])
     (H / "results.md").write_text(md, encoding="utf-8"); print(md)
     if args.gate and not R["gate"]["pass"]:
         print("GATE FAIL", json.dumps(R["gate"]["checks"], ensure_ascii=False), file=sys.stderr)

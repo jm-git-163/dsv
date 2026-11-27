@@ -68,6 +68,25 @@ RISK = re.compile(r"돈|현금|입금|송금|이체|계좌|통장|명의|개통|
 CONTACTED = re.compile(r"(라는|라면서|라며|이라는데|라는데)\s*(사람|문자|전화|카톡|연락|분)|라면서|이라는데")
 
 
+# 사기 '안내' 질문(경고가 아니라 도움): 피해 뒤 대처·사기 도구 사용법·특정 수법 문의 — 카드가 맞고 아래 중 하나가 있을 때만
+HELP = re.compile(r"어떡해|어쩌지|어쩌면|당했|속았|속아|돈.{0,6}보냈|잘못\s*보냈|입금했|이체했|송금했|빠져나갔|피해")
+GENERIC_TAGS = {"문자", "확인", "가족", "카드", "돈", "통장", "계좌", "택배", "주민센터", "교통", "결혼", "AI", "링크", "의심"}
+DISTINCT = re.compile(r"보호나라|지급정지|딥보이스|안심차단|118|부고|청첩장|과태료|범칙금|등본|위임장|명의도용|안전계좌|카드\s*배송")
+VICTIM = re.compile(r"당했|속았|속아|입금했|이체했|송금했|빠져나갔|돈.{0,6}보냈|잘못\s*보냈")   # 피해를 입었다는 말 — 그것만으로 '돈을 보냈다면' 안내
+
+
+def scam_info(q: str) -> bool:
+    if not (RECEIVED.search(q) or HELP.search(q) or DISTINCT.search(q)):
+        return False
+    if DISTINCT.search(q) or VICTIM.search(q):
+        return True
+    hit = kb.index().search(q, k=1, categories={"scam", "safety"})
+    if not (hit and hit[0].get("grounded")):
+        return False
+    specific = [t for t in hit[0].get("tags", []) if t in q and t not in GENERIC_TAGS]   # 그 수법만의 낱말이 맞아야
+    return bool(specific)
+
+
 def safety_net(q: str) -> bool:
     """누가 연락해 왔거나(받은 연락·~라는 사람) 무엇을 하라고 했는데, 돈·명의·앱·개인정보·투자 같은 위험한 주제가 함께 있으면 True."""
     return bool((THIRD_ASK.search(q) or RECEIVED.search(q) or CONTACTED.search(q)) and RISK.search(q))
@@ -117,7 +136,7 @@ def route(q: str, f: dict) -> dict:
     if HANDOFF.search(q):
         intents.append("handoff")
     sc = scam_context(q)
-    if sc["level"] != "low" or sc["suspect"] or safety_net(q):
+    if sc["level"] != "low" or sc["suspect"] or safety_net(q) or scam_info(q):
         intents.append("scam")      # 단어 하나(택배·주민센터…)나 '연락 왔다'만으로는 사기 확인으로 보내지 않는다(R6 N21·R7 N26)
     ix = kb.index()
     g = ix.search(q, k=1, device=f.get("device"), categories={"device", "app"})
@@ -185,13 +204,16 @@ async def scam_agent(q: str, f: dict) -> dict:
     level = scam_context(q)["level"]          # 경고 수준은 맥락(받은 연락·사칭·요구)으로, flags 는 이유 표시용
     if LINK.search(q) and len(flags) >= 3:    # 받은 문자를 그대로 붙여 넣은 경우: 링크 + 재촉·미끼·돈 신호가 겹치면 높음(AC-H6)
         level = "high"
+    info = level == "low" and not safety_net(q) and not SUSPECT.search(q)   # 피해 대처·도구 사용법 같은 안내 질문
     card = kb.index().answer(q, categories={"scam", "safety"})
     advice = {
         "high": "사기일 가능성이 매우 높아요. 링크를 누르지 말고, 돈·앱 설치·개인정보 요구에는 절대 응하지 마세요.",
         "medium": "사기일 수 있어요. 보낸 곳의 대표번호로 직접 확인하기 전에는 아무것도 누르거나 보내지 마세요.",
         "low": "이 말만으로는 사기인지 판단하기 어려워요. 돈·앱 설치·개인정보·링크 중 하나라도 요구받았다면 사기로 보고, 알고 있는 대표번호로 직접 확인하세요.",
     }[level]
-    return {"agent": "scam", "ok": True, "level": level, "flags": flags, "advice": advice, "card": card,
+    if info and card.get("found"):            # 경고가 아니라 안내: 맞는 카드를 순서대로(예: 돈을 보냈다면 이 순서대로)
+        advice = f"'{card['title']}' 안내를 찾았어요. 아래 순서대로 해 보세요."
+    return {"agent": "scam", "ok": True, "level": level, "flags": flags, "advice": advice, "card": card, "info": info,
             "actions": ["보호나라 카카오톡 채널에 문자 붙여넣어 확인", "의심되면 118 상담", "돈을 보냈다면 112·1332"]}
 
 

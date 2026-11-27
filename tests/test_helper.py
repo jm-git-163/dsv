@@ -299,3 +299,19 @@ def test_no_warning_for_strange_noise_or_received_only(q):
     """R7 N25·N26: '이상한' 한 단어, '연락 왔다 + 돈 단어'(요구 없음), 연락만 온 일상 대화는 경고하지 않는다."""
     sc = [e for e in _run(q) if e["type"] == "result" and e["agent"] == "scam"]
     assert not sc                                                     # 사기 경로로 아예 가지 않는다(R8 N31)
+
+
+@pytest.mark.parametrize("q,card", [("돈 보냈어요 어떡해", "G11"), ("속아서 입금했어요", "G11"), ("보호나라 어떻게 써요", "G10"),
+                                    ("카드 배송 왔다는데 신청 안 했어", "G13"), ("딸 목소리로 전화가 왔어", "G16"),
+                                    ("주민센터라고 전화왔어 등본 떼러 왔대", "G12")])
+def test_scam_help_questions_get_the_right_card_not_small_talk(q, card):
+    """세그먼트 평가가 찾은 회귀: 피해 뒤 대처·사기 도구 질문이 말벗으로 가면 안 된다 — 맞는 안내 카드를 맨 앞에."""
+    first = [e for e in _run(q) if e["type"] == "result"][0]
+    assert first["agent"] == "scam" and first["card"].get("id") == card
+
+
+@pytest.mark.parametrize("q", ["카드 분실 신고는 어떻게 해요", "손녀한테 문자 왔는데 글씨가 너무 작아요", "은행 앱 깔고 싶은데 어떻게 해요",
+                               "아들한테 용돈 받았다고 문자 보냈어요", "택배 보내는 방법"])
+def test_everyday_howto_is_not_sent_to_scam_info(q):
+    res = [e for e in _run(q) if e["type"] == "result"]
+    assert not res or res[0]["agent"] != "scam" or not res[0].get("info")
