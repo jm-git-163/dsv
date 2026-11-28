@@ -1,0 +1,9 @@
+# DSV Azure 전부 삭제 — 2026-11-28 23:47 (사용자 요청: Azure 추가 비용 0)
+- GitHub 자동 배포 연결 끊음: 저장소 변수 APP·RG·ACR, 비밀 AZURE_CLIENT_ID·AZURE_TENANT_ID·AZURE_SUBSCRIPTION_ID 삭제 → ci.yml deploy-dev 는 vars.APP 이 비어 있으면 건너뜀
+- rg-dsv20733 삭제(앱·요금제·DEV 슬롯·ACR·Application Insights·경보 그룹), 2분 — exists=false
+- ai_ai-dsv20733_..._managed(Application Insights 관리 작업 영역 그룹) 함께 삭제 — exists=false
+- 일시 삭제 Log Analytics 작업 영역 managed-ai-dsv20733-ws: 공식 절차(복구 → --force 영구 삭제), 복구용 그룹 삭제
+- CI 서비스 주체 권한(Contributor)은 rg-dsv20733 범위였으므로 그룹 삭제와 함께 사라짐
+- 구독 최종 상태: 리소스 그룹 0 · 리소스 0 · 일시 삭제 항목 0 · 예산 0 · 역할 할당은 구독 소유자(사람) 1개뿐 · 지출 한도 On
+- 실제 비용(Cost Management, 2026-11-25~28, 수집 지연 있음): rg-dsv20733 8,374원 + 관리 그룹 79원
+- 운영 주소 https://app-dsv20733.azurewebsites.net/ 는 더 이상 열리지 않음. 다시 올리려면 deploy/azure_deploy.sh(사람 승인 후)

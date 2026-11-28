@@ -1,0 +1,8 @@
+﻿# DSV Azure 삭제 직전 목록 — 2026-11-28T23:39:28
+rg-dsv20733	Microsoft.ContainerRegistry/registries	dsv20733acr
+rg-dsv20733	Microsoft.Web/serverFarms	plan-dsv20733
+rg-dsv20733	Microsoft.Web/sites	app-dsv20733
+rg-dsv20733	Microsoft.Insights/components	ai-dsv20733
+ai_ai-dsv20733_26afa60f-5823-4aa4-afdb-7db613800d04_managed	microsoft.operationalinsights/workspaces	managed-ai-dsv20733-ws
+rg-dsv20733	Microsoft.Web/sites/slots	app-dsv20733/dev
+rg-dsv20733	microsoft.insights/actiongroups	Application Insights Smart Detection
