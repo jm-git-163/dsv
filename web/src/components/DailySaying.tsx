@@ -53,6 +53,9 @@ export function DailySaying() {
     const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
     toast("그림을 저장했어요. 사진첩(갤러리)에서 카톡으로 보낼 수 있어요.");
   };
+  // 공유 창(Web Share)은 보안 주소(https·localhost)에서만 열린다. 집 와이파이 주소(http://192.168…)로 열면 저장만 되는데
+  // 버튼이 '카톡으로 보내기'라 고장처럼 보였다(2026-11-29 엄마 폰 시연) → 그럴 땐 버튼 이름부터 '저장해서 보내기'로.
+  const direct = typeof window !== "undefined" && window.isSecureContext && typeof navigator.share === "function";
   const share = async () => {
     if (busy) return; setBusy(true); sfx("press");
     try {
@@ -75,7 +78,8 @@ export function DailySaying() {
         <p className="text-[0.85rem] font-bold text-coral">{greet()} · {dateLabel()}</p>
         <p className="whitespace-pre-line text-[1.35rem] font-extrabold leading-snug" data-testid="saying-text">{s.t}</p>
         {s.by && <p className="text-[0.95rem] font-semibold text-sub">— {s.by}</p>}
-        <Button className="w-full" onClick={share} disabled={busy} data-testid="saying-share"><ShareNetwork size={24} weight="fill" />{busy ? "그림 만드는 중…" : "카톡으로 보내기"}</Button>
+        <Button className="w-full" onClick={share} disabled={busy} data-testid="saying-share"><ShareNetwork size={24} weight="fill" />{busy ? "그림 만드는 중…" : direct ? "카톡으로 보내기" : "그림 저장해서 카톡으로 보내기"}</Button>
+        {!direct && <p className="text-[0.9rem] font-semibold text-sub">이 주소에서는 카톡 창이 바로 안 열려요. 저장한 그림을 카톡에서 사진으로 보내 주세요.</p>}
         <div className="grid grid-cols-2 gap-2">
           <Button variant="secondary" size="md" onClick={() => save()} data-testid="saying-save"><DownloadSimple size={22} weight="bold" />그림 저장</Button>
           <Button variant="secondary" size="md" onClick={() => { setShift(n => n + 1); sfx("press"); }} data-testid="saying-next"><ArrowsClockwise size={22} weight="bold" />다른 글</Button>
