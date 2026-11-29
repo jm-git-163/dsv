@@ -22,7 +22,8 @@ export function AppShell() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-[560px] flex-col">
       <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line/60 bg-paper/80 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-xl">
-        <h1 className="flex-1 truncate text-[1.25rem] font-extrabold tracking-tight">{title}</h1>
+        {/* 360px 휴대폰에서 '꿈결 안심 …'으로 잘렸다(2026-11-29) → 좁은 화면에선 글자를 조금 줄인다 */}
+        <h1 className="min-w-0 flex-1 truncate text-[clamp(1rem,5vw,1.25rem)] font-extrabold tracking-tight">{title}</h1>
         {!inSos && <Link to="/sos" className="flex min-h-12 items-center gap-1.5 rounded-full bg-danger px-4 text-[0.85rem] font-extrabold text-white shadow-[0_4px_0_#8e1c1c] active:translate-y-0.5" aria-label="혹시 사기를 당했어요? 지금 도움 받기">
           <Siren size={22} weight="fill" /> 도와줘요
         </Link>}

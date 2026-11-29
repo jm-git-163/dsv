@@ -108,3 +108,5 @@ button { -webkit-tap-highlight-color: transparent; }
 .sim-range::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #3d7bd8; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+/* 미션 카드가 위에 붙어 있는 연습 화면: 맨 아래 버튼·숫자판도 카드와 아래 메뉴 사이로 올려 보낼 수 있게 아래 여백을 더 준다(2026-11-29) */
+main:has([data-testid="task-head"]) { padding-bottom: calc(9rem + 40vh); }

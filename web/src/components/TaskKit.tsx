@@ -22,19 +22,19 @@ export function TaskHead({ T, icon: I, tone, children }: { T: Task; icon: Icon; 
     return () => clearTimeout(id);
   }, [T.mistakes]);
   useEffect(() => { setOops(false); }, [T.index]);   // 맞게 누르면 바로 웃음 + 폴짝
+  // 휴대폰에서 연습 화면으로 저절로 내려가면 미션·지금 할 일이 화면 밖으로 밀려났다(2026-11-29 실사용 시연: '카페 미션이 안 보임').
+  // → 카드를 작게 만들어 머리글 바로 아래에 붙여 둔다(스크롤해도 늘 보임). 연습 화면은 이 카드 아래로 맞춰 내려간다(lib/task.ts useAutoScroll).
   return (
-    <Card className="space-y-3 p-4">
-      <div className="flex items-start gap-3">
-        <span className={cn("grid size-11 shrink-0 place-items-center rounded-2xl", TONE[tone][0])}><I size={26} weight="fill" /></span>
-        <p className="text-[0.98rem] font-semibold leading-snug [&_b]:font-extrabold"><b>미션</b> {children}</p>
+    <Card data-testid="task-head" className="sticky top-[calc(61px+max(12px,env(safe-area-inset-top)))] z-20 space-y-1.5 px-3 py-2.5 shadow-lift">
+      <div className="flex items-start gap-2 text-[0.98rem] font-semibold leading-snug [&_b]:font-extrabold">
+        <span className={cn("grid size-8 shrink-0 place-items-center rounded-xl", TONE[tone][0])}><I size={20} weight="fill" /></span>
+        <p className="min-w-0 flex-1"><b>미션</b> {children}</p>
+        <span className="shrink-0 pt-0.5 text-[0.85rem] font-extrabold text-sub" aria-label={`${T.total}단계 중 ${Math.min(T.index + 1, T.total)}단계`}>{Math.min(T.index + 1, T.total)} / {T.total}</span>
       </div>
-      <div className="flex items-center gap-3 text-[0.9rem] font-extrabold text-sub">
-        <span>{Math.min(T.index + 1, T.total)} / {T.total}</span>
-        <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-line"><span className={cn("block h-full rounded-full transition-[width] duration-300", TONE[tone][1])} style={{ width: `${(T.index / T.total) * 100}%` }} /></span>
-      </div>
-      <div className="flex items-start gap-3 rounded-2xl bg-paper p-3" role="note">
-        <Ansimi mood={oops ? "think" : "smile"} cheer={T.index} listen className="size-16 shrink-0" />
-        <p className="text-[1rem] font-bold leading-relaxed"><b className="block text-[0.82rem] font-extrabold text-coral">지금 할 일</b>{T.step?.say}</p>
+      <span className="block h-1.5 overflow-hidden rounded-full bg-line"><span className={cn("block h-full rounded-full transition-[width] duration-300", TONE[tone][1])} style={{ width: `${(T.index / T.total) * 100}%` }} /></span>
+      <div className="flex items-start gap-2 rounded-2xl bg-paper px-2.5 py-2" role="note">
+        <Ansimi mood={oops ? "think" : "smile"} cheer={T.index} listen className="size-11 shrink-0" />
+        <p className="text-[1rem] font-bold leading-snug"><b className="mr-1 text-[0.85rem] font-extrabold text-coral">지금 할 일</b>{T.step?.say}</p>
       </div>
     </Card>
   );

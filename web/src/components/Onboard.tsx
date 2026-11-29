@@ -29,8 +29,10 @@ export function Onboard({ onDone }: { onDone: () => void }) {
       <p className="text-[0.9rem] font-extrabold text-sub">처음 오셨네요 · {step + 1} / 3</p>
       {step === 0 && <>
         <p className="flex items-center gap-2 text-[1.2rem] font-extrabold"><UserCircle size={28} weight="fill" className="text-coral" />어떻게 불러 드릴까요?</p>
-        <input value={name} onChange={e => setName(e.target.value)} placeholder="예: 영희 (실명이 아니어도 돼요)" aria-label="부르실 이름" maxLength={20}
+        <input value={name} onChange={e => setName(e.target.value)} placeholder="예: 영희" aria-label="부르실 이름" maxLength={20}
           className="h-14 w-full rounded-2xl bg-paper px-4 text-[1.1rem] font-bold ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-coral" />
+        {/* 휴대폰 폭에서 안내 문구가 입력칸 안에서 잘려 보였다(2026-11-29) → 칸 밖에 한 줄로 */}
+        <p className="text-[0.95rem] font-semibold text-sub">실명이 아니어도 돼요.</p>
       </>}
       {step === 1 && <>
         <p className="flex items-center gap-2 text-[1.2rem] font-extrabold"><DeviceMobile size={28} weight="fill" className="text-violet" />쓰시는 휴대폰은요?</p>

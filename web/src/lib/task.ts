@@ -53,7 +53,17 @@ export function useAutoScroll(T: Task, frameTestId: string, deps: unknown[]) {
     const id = requestAnimationFrame(() => {
       const card = document.querySelector("[data-testid='confirm-card']"), help = T.guided || T.spot;
       const el = card ?? document.querySelector(help ? "[data-target='true']" : `[data-testid='${frameTestId}']`);
-      el?.scrollIntoView({ block: card ? "start" : help ? "center" : "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (!el) return;
+      // 위에 붙어 있는 머리글·미션 카드(task-head)와 아래 메뉴에 가리지 않는 '보이는 칸' 안에 맞춘다(2026-11-29)
+      const bar = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;     // 미션 카드는 내려가면 이 아래에 붙는다
+      const head = document.querySelector("[data-testid='task-head']")?.getBoundingClientRect().height ?? 0;
+      const nav = document.querySelector("nav[aria-label='주 메뉴']")?.getBoundingClientRect().height ?? 0;
+      const top = bar + head + 8, bottom = innerHeight - nav - 8, r = el.getBoundingClientRect();
+      let dy: number;
+      if (card) dy = r.top - top;                                                         // 확인 카드: 맨 위부터
+      else if (help) dy = (r.top + r.bottom) / 2 - (top + bottom) / 2;                    // 눌러야 할 곳: 보이는 칸 한가운데
+      else dy = r.top < top || r.height > bottom - top ? r.top - top : r.bottom > bottom ? r.bottom - bottom : 0;  // 연습 화면: 가능한 만큼 보이게
+      if (Math.abs(dy) > 2) scrollBy({ top: dy, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
     return () => cancelAnimationFrame(id);
   }, [...deps, T.index, T.spot]);
