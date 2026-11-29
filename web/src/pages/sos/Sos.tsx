@@ -67,7 +67,7 @@ function SosSteps({ kind }: { kind: string }) {
   return (
     <div className="space-y-3">
       {toastNode}
-      <Card className="sticky top-[4.6rem] z-20 flex items-center gap-3 p-3.5">
+      <Card className="sticky top-[calc(var(--hdr,73px)+8px)] z-20 flex items-center gap-3 p-3.5">
         <IconTile icon={I} tone={f.tone} size={48} />
         <div className="min-w-0 flex-1"><b className="block text-[1.02rem] font-extrabold leading-snug">{f.t}</b>
           <span data-testid="sos-left" className="text-[0.88rem] font-bold text-sub">{left ? `남은 일 ${left}개` : "모두 하셨어요. 정말 잘하셨어요!"}</span></div>

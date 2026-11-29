@@ -38,15 +38,24 @@ export function speechLevel(): number | null {
   return null;
 }
 
+// 말 차례 번호: 앞 말의 음성을 받아 오는 사이에 새 말이 시작되면, 늦게 도착한 앞 말은 버린다.
+// (2026-11-29 엄마 폰 시연: 버튼을 빨리 누르면 두 목소리가 겹치거나 버벅임 — 받아 오는 중인 음성은 취소되지 않았다)
+let turn = 0;
 export async function say(text: string) {
   lastSpeech = text;
   if (!store.get("voice", true)) return;
+  const my = ++turn;
   try { audio?.pause(); speechSynthesis.cancel(); } catch { /* 없음 */ }
+  audio = null;
   emit(false);
   try {
     const r = await fetch(`/api/tts?t=${encodeURIComponent(text)}`);
+    if (my !== turn) return;                                  // 그사이 다른 말이 시작됨
     if (r.ok && r.status !== 204) {
-      const a = new Audio(URL.createObjectURL(await r.blob()));
+      const blob = await r.blob();
+      if (my !== turn) return;
+      try { (audio as HTMLAudioElement | null)?.pause(); speechSynthesis.cancel(); } catch { /* 없음 */ }
+      const a = new Audio(URL.createObjectURL(blob));
       audio = a; measure(a);
       a.onplay = () => emit(true);
       a.onended = a.onpause = a.onerror = () => { if (audio === a) emit(false); };
@@ -60,7 +69,9 @@ export async function say(text: string) {
       return;
     }
   } catch { emit(false); /* 네트워크 문제 → 브라우저 음성 */ }
+  if (my !== turn) return;
   try {
+    speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = 0.95;
     an = null;
     u.onstart = () => emit(true);

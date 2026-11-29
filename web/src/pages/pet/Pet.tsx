@@ -65,7 +65,7 @@ function PetRun() {
     if (busy.current) return; busy.current = true;
     const [fname] = PETFOOD[P.sp] ?? PETFOOD.dog;
     setFeed("pour"); sfx("press"); say(`${fname}를 줄게요.`);
-    document.querySelector("[data-testid=pet-stage]")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    // (펫 칸이 위에 붙어 있어 늘 보이므로 화면을 펫 쪽으로 옮기지 않는다 — 옮기면 버튼이 화면 밖으로 나갔다)
     window.setTimeout(() => { setFeed("eat"); sfx("press"); }, 1200);
     window.setTimeout(() => { setFeed("happy"); sfx("achievement"); float("💕", 3); float("✨", 2); talk(`냠냠, 배불러요! ${SP.sound} 어르신도 식사 꼭 챙기세요!`); }, 3300);
     window.setTimeout(() => { update(q => { q.hunger = Math.min(100, q.hunger + 30); q.joy = Math.min(100, q.joy + 8); q.energy = Math.max(0, q.energy - 3); }); setFeed(null); busy.current = false; }, 4300);
@@ -88,11 +88,11 @@ function PetRun() {
   const pose = feed === "eat" ? "eat" : feed === "happy" ? "happy" : mood === "sleepy" ? "sleep" : mood === "love" ? "happy" : "sit";
   const svgMood = feed === "happy" ? "love" : mood;
   const hungerShown = feed === "eat" || feed === "happy" ? Math.min(100, p.hunger + 30) : p.hunger;
+  // 휴대폰에서 버튼을 누르면 펫이 화면 위로 사라졌다(2026-11-29 엄마 폰 시연: '밥 줄 때 누렁이가 안 보임') → 상태 막대는 펫 칸 안에 작게
   const meter = (label: string, v: number, color: string, key: string) => (
-    <div className="flex items-center gap-3 text-[0.95rem] font-extrabold" data-meter={key}>
-      <span className="w-16 shrink-0">{label}</span>
-      <span className="h-3.5 flex-1 overflow-hidden rounded-full bg-line"><span className="block h-full rounded-full transition-[width] duration-[1400ms] ease-out" style={{ width: `${Math.round(v)}%`, background: color }} /></span>
-      <span className="w-9 shrink-0 text-right" data-value>{Math.round(v)}</span>
+    <div className="min-w-0 flex-1 text-left text-[0.85rem] font-extrabold" data-meter={key}>
+      <span className="flex justify-between"><span>{label}</span><span data-value>{Math.round(v)}</span></span>
+      <span className="mt-0.5 block h-2.5 overflow-hidden rounded-full bg-white/80 ring-1 ring-line/60"><span className="block h-full rounded-full transition-[width] duration-[1400ms] ease-out" style={{ width: `${Math.round(v)}%`, background: color }} /></span>
     </div>);
   // v30: 옛 옷장(코드 그림 SVG로 바뀌던 것)은 뺐고, 옷 입은 3D 그림 한 벌을 통째로 바꿔 끼우는 새 옷장(OUTFIT_INFO)
   const tabs: [Tab, string, typeof Heart][] = [["care", "돌보기", Heart], ["snack", "간식", ForkKnife], ["trick", "재롱", Sparkle], ["closet", P.sp === "fish" ? "꾸미기" : "옷장", TShirt]];
@@ -102,14 +102,14 @@ function PetRun() {
   return (
     <div className="space-y-4">
       {toastNode}
-      <Card className="relative overflow-hidden bg-gradient-to-b from-[#fff4ea] to-[#eaf6e2] px-4 pb-4 pt-4 text-center" data-testid="pet-stage">
+      <Card className="sticky top-[var(--hdr,73px)] z-20 overflow-hidden bg-gradient-to-b from-[#fff4ea] to-[#eaf6e2] px-3 pb-3 pt-3 text-center shadow-lift" data-testid="pet-stage">
         <motion.p key={line} initial={{ opacity: 0, y: 6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} data-testid="pet-line"
-          className="relative mx-auto mb-2 max-w-[92%] rounded-2xl bg-white px-4 py-2.5 text-[1.02rem] font-bold leading-snug shadow-card">{line}</motion.p>
+          className="relative mx-auto mb-1 max-w-[94%] rounded-2xl bg-white px-3.5 py-2 text-[1rem] font-bold leading-snug shadow-card">{line}</motion.p>
         <div className="relative mx-auto w-fit">
           <button onClick={() => { if (!busy.current) act("joy", 8, ["헤헤, 간지러워요!", "또 쓰다듬어 주세요~", `${SP.sound} 좋아요!`][Math.floor(Math.random() * 3)], "💕", "t-wiggle"); }}
             aria-label={`${p.name} 쓰다듬기`} className="block">
             <span key={`${anim.cls}-${anim.n}`} className={cn("petbox inline-block", feed === "eat" ? "t-eat" : feed === "happy" ? "t-jump" : anim.cls)}>
-              <PetImg key={`${pose}-${look}`} kind={look} pose={pose} mood={svgMood} size={210} className="max-w-[62vw]" />
+              <PetImg key={`${pose}-${look}`} kind={look} pose={pose} mood={svgMood} size={150} className="max-h-[22vh] w-auto max-w-[46vw]" />
             </span>
           </button>
           {/* 그릇: 붓는 동안 펫 발밑에. 먹는 3D 그림에는 그릇이 그려져 있다 */}
@@ -121,16 +121,11 @@ function PetRun() {
           {feed === "pour" && Array.from({ length: 16 }, (_, i) => <i key={i} className="kib" style={{ background: fcol, left: `${44 + ((i * 37) % 12)}%`, top: "38%", ["--fall" as string]: "95px", animationDelay: `${i * 35}ms` }} />)}
         </div>
         {floats.map(f => <span key={f.id} className="float-up" style={{ left: `${f.left}%`, top: "35%" }} onAnimationEnd={() => setFloats(x => x.filter(y => y.id !== f.id))}>{f.em}</span>)}
-        <p className="mt-1 text-[1.3rem] font-extrabold">{p.name} <span className="text-[0.85rem] font-semibold text-sub">· {P.kind} · {streak}일 연속 만남</span></p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <button onClick={photo} className="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white text-[0.95rem] font-extrabold ring-1 ring-line"><Camera size={20} weight="fill" className="text-coral" />사진 찍기</button>
-          <button onClick={() => nav("/pet/pick")} className="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white text-[0.95rem] font-extrabold ring-1 ring-line"><ArrowsClockwise size={20} weight="bold" />친구 바꾸기</button>
+        <div className="mt-1 flex gap-3">
+          {meter("배부름", hungerShown, "linear-gradient(90deg,#FFD866,#FF9A62)", "hunger")}
+          {meter("기분", p.joy, "linear-gradient(90deg,#FF8FB1,#FF5A3C)", "joy")}
+          {meter("기운", p.energy, "linear-gradient(90deg,#8CC4FF,#3B86F0)", "energy")}
         </div>
-      </Card>
-      <Card className="space-y-2.5 p-4">
-        {meter("배부름", hungerShown, "linear-gradient(90deg,#FFD866,#FF9A62)", "hunger")}
-        {meter("기분", p.joy, "linear-gradient(90deg,#FF8FB1,#FF5A3C)", "joy")}
-        {meter("기운", p.energy, "linear-gradient(90deg,#8CC4FF,#3B86F0)", "energy")}
       </Card>
       <div role="tablist" className="grid grid-cols-4 gap-1.5 rounded-[var(--radius-card)] bg-white p-1.5 shadow-card ring-1 ring-line/70">
         {tabs.map(([k, t, I]) => (
@@ -193,6 +188,13 @@ function PetRun() {
         </div>
       </div>}
 
+      <Card className="space-y-2 p-3 text-center">
+        <p className="text-[1.2rem] font-extrabold">{p.name} <span className="text-[0.85rem] font-semibold text-sub">· {P.kind} · {streak}일 연속 만남</span></p>
+        <div className="grid grid-cols-2 gap-2">
+          <button onClick={photo} className="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white text-[0.95rem] font-extrabold ring-1 ring-line"><Camera size={20} weight="fill" className="text-coral" />사진 찍기</button>
+          <button onClick={() => nav("/pet/pick")} className="flex min-h-12 items-center justify-center gap-1.5 rounded-2xl bg-white text-[0.95rem] font-extrabold ring-1 ring-line"><ArrowsClockwise size={20} weight="bold" />친구 바꾸기</button>
+        </div>
+      </Card>
       <div className="grid grid-cols-2 gap-3">
         <Button variant="secondary" size="md" onClick={() => nav("/walk")}><PersonSimpleWalk size={22} weight="bold" />같이 산책 게임</Button>
         <Button variant="secondary" size="md" onClick={() => nav("/practice")}><HandPointing size={22} weight="fill" />연습하러 가기</Button>

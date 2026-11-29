@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { NavigationArrow, FirstAidKit, Lightbulb, Fire, Snowflake, Warning, CheckCircle, Trophy } from "@phosphor-icons/react";
 import { Card, SectionTitle } from "@/components/ui/card";
@@ -14,6 +14,7 @@ type Health = { term?: { name: string; meaning: string; next?: { name: string; d
   weather_rules: Parameters<typeof wxAlerts>[1] & { sources: string }; air_note: string; data_version: string; stale: boolean };
 
 export default function HealthPage() {
+  const picked = useRef(false);   // 사람이 방금 고름 → 날씨가 오면 보이게 내려 줌
   const [H, setH] = useState<Health | null>(null), [city, setCity] = useState(store.get("city", "")), [wx, setWx] = useState<Wx | null | undefined>(undefined), [locating, setLocating] = useState(false);
   const [toastNode, toast] = useToast(4500);
   useEffect(() => { fetch("/api/health/today").then(r => r.json()).then(setH).catch(() => setH(null)); }, []);
@@ -29,12 +30,18 @@ export default function HealthPage() {
     if (!H) return;
     if (!city) { setWx(undefined); say(`오늘은 절기 ${H.term?.name}이에요. '지금 내 위치로 알려 주세요'를 누르면 계신 곳 날씨에 맞춰 알려 드려요.`); return; }
     setWx(undefined);
-    weather(city).then(v => { setWx(v); const al = wxAlerts(v, H.weather_rules);
+    weather(city).then(v => { setWx(v); if (picked.current) { picked.current = false; showWx(); } const al = wxAlerts(v, H.weather_rules);
       say(v ? `${placeLabel(city)} 지금 ${Math.round(v.temp)}도, 체감 ${Math.round(v.feel)}도예요. ${al.map(a => a[1] + ". " + a[2]).join(" ")}` : "날씨를 불러오지 못했어요."); });
   }, [H, city]);
   if (!H) return <div className="grid min-h-[50vh] place-items-center"><img src="/static/icons/mascot_think.png" alt="불러오는 중" className="size-20 animate-bounce" /></div>;
-  const pickCity = (c: string) => { store.set("city", c); setCity(c); };
+  // 도시를 눌러도 날씨 칸이 아래에 떠서 안 보였다(2026-11-29 시연) → 고르면 날씨 칸이 보이게 내려 준다
+  const showWx = () => setTimeout(() => { const el = document.querySelector<HTMLElement>("[data-testid=wx-box]"); if (!el) return;
+    const r = el.getBoundingClientRect(), nav = document.querySelector("nav[aria-label='주 메뉴']")?.getBoundingClientRect().top ?? innerHeight;
+    const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8;
+    if (r.bottom > nav - 8) scrollBy({ top: Math.min(r.bottom - nav + 16, r.top - top), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, 350);
+  const pickCity = (c: string) => { store.set("city", c); setCity(c); picked.current = true; showWx(); };
   const geo = async () => { setLocating(true); const ok = await locateMe(); setLocating(false);
+    picked.current = true;
     if (!ok) toast("위치를 알 수 없었어요. 휴대폰 위치 기능이 켜져 있는지 확인하거나 도시를 골라 주세요."); setCity(store.get("city", "")); };
   const al = wx ? wxAlerts(wx, H.weather_rules) : [];
   return (

@@ -27,6 +27,10 @@ export default function Benefit() {
   let list = P.items.filter(it => cat === "all" || it.cat === cat);
   if (mine.size) list = [...list.filter(match), ...list.filter(it => !match(it))];
   const toggleF = (k: string) => { const n = new Set(mine); n.has(k) ? n.delete(k) : n.add(k); store.set("pubf", [...n]); setMine(n); sfx("press"); };
+  // 조건·분류를 눌러도 결과 목록은 한참 아래에서 바뀌어 안 보였다(2026-11-29 시연) → 고른 결과 수를 바로 밑에 보여 주고, 분류를 고르면 목록으로 내려 준다
+  const hits = mine.size ? list.filter(it => match(it) && !it.tags.includes("all")).length : 0;
+  const toList = () => requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>("[data-testid=benefit-list]"); if (!el) return;
+    const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8; scrollBy({ top: el.getBoundingClientRect().top - top - 60, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   const mapQ = encodeURIComponent("행정복지센터");
   return (
     <div className="space-y-4">
@@ -45,10 +49,13 @@ export default function Benefit() {
       <p className="px-1 text-[0.95rem] font-extrabold">나에게 해당하는 것을 눌러 주세요(여러 개 가능)</p>
       <div className="flex flex-wrap gap-2" data-testid="filters">{P.filters.map(([k, t]) => (
         <button key={k} aria-pressed={mine.has(k)} data-f={k} onClick={() => toggleF(k)} className={cn("min-h-12 rounded-full px-4 text-[0.95rem] font-extrabold ring-1", mine.has(k) ? "bg-teal text-white ring-teal" : "bg-white ring-line")}>{mine.has(k) ? "✓ " : ""}{t}</button>))}</div>
+      {mine.size > 0 && <button onClick={() => { sfx("press"); toList(); }} data-testid="benefit-hits" aria-live="polite"
+        className="sticky bottom-[calc(var(--nav,95px)+8px)] z-20 flex min-h-12 w-full items-center justify-center gap-1.5 rounded-2xl bg-teal-soft px-4 text-[1rem] font-extrabold text-[#0a524c] shadow-lift ring-1 ring-teal/30">
+        나에게 해당할 수 있는 혜택 {hits}개 · 바로 보기 ↓</button>}
       <div className="flex gap-2 overflow-x-auto pb-1">
-        <button aria-pressed={cat === "all"} onClick={() => setCat("all")} className={cn("min-h-12 shrink-0 rounded-full px-4 text-[0.92rem] font-extrabold ring-1", cat === "all" ? "bg-ink text-white ring-ink" : "bg-white ring-line")}>전체</button>
+        <button aria-pressed={cat === "all"} onClick={() => { setCat("all"); toList(); }} className={cn("min-h-12 shrink-0 rounded-full px-4 text-[0.92rem] font-extrabold ring-1", cat === "all" ? "bg-ink text-white ring-ink" : "bg-white ring-line")}>전체</button>
         {P.cats.map(([k, t, ic]) => { const I = CAT_ICON[ic] ?? ListBullets; return (
-          <button key={k} aria-pressed={cat === k} data-cat={k} onClick={() => setCat(k)} className={cn("flex min-h-12 shrink-0 items-center gap-1 rounded-full px-4 text-[0.92rem] font-extrabold ring-1", cat === k ? "bg-ink text-white ring-ink" : "bg-white ring-line")}><I size={18} weight="fill" />{t}</button>); })}
+          <button key={k} aria-pressed={cat === k} data-cat={k} onClick={() => { setCat(k); toList(); }} className={cn("flex min-h-12 shrink-0 items-center gap-1 rounded-full px-4 text-[0.92rem] font-extrabold ring-1", cat === k ? "bg-ink text-white ring-ink" : "bg-white ring-line")}><I size={18} weight="fill" />{t}</button>); })}
       </div>
       <div className="space-y-2" data-testid="benefit-list">
         {list.map(it => { const hit = mine.size > 0 && match(it) && !it.tags.includes("all"), isOpen = open === it.id;

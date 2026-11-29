@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function PhoneSim({ scenes, onDone, label }: { scenes: Scene[]; onDone?: () => void; label: string }) {
   const [i, setI] = useState(0), [done, setDone] = useState(false), [miss, setMiss] = useState<string | null>(null);
   const s = scenes[Math.min(i, scenes.length - 1)];
-  const first = useRef(true), box = useRef<HTMLDivElement>(null);
+  const first = useRef(true), box = useRef<HTMLDivElement>(null), hint = useRef<HTMLDivElement>(null);
   useEffect(() => { if (first.current) { first.current = false; return; } if (!done) say(s.hint); }, [i]);   // 첫 장면은 강의 안내 음성이 대신 읽음
   // 휴대폰 화면 전체(아래 탭 줄까지)가 앱 아래 메뉴에 가리지 않게 보이도록
   // 장면이 바뀔 때마다: ① 휴대폰 전체가 보이게 ② 그래도 반짝이는 곳이 휴대폰 안 목록 아래나 앱 아래 메뉴에 가려 있으면 그곳을 가운데로
@@ -24,10 +24,18 @@ export function PhoneSim({ scenes, onDone, label }: { scenes: Scene[]; onDone?: 
     if (list) { const f = list.getBoundingClientRect(), r = t.getBoundingClientRect();
       if (r.bottom > f.bottom - 6) list.scrollBy({ top: r.bottom - f.bottom + 16, behavior: behavior() });
       else if (r.top < f.top) list.scrollBy({ top: r.top - f.top - 12, behavior: behavior() }); }
-    const r = t.getBoundingClientRect(), nav = document.querySelector("nav")?.getBoundingClientRect().top ?? innerHeight;
+    // 노란 안내는 머리글 아래에 붙어 있다(2026-11-29) → 위쪽 한계는 '머리글 + 안내' 아래
+    const r = t.getBoundingClientRect(), nav = document.querySelector("nav[aria-label='주 메뉴']")?.getBoundingClientRect().top ?? innerHeight;
+    const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 70) + (hint.current?.getBoundingClientRect().height ?? 0) + 12;
     if (r.bottom > nav - 12) window.scrollBy({ top: r.bottom - nav + 28, behavior: behavior() });
-    else if (r.top < 70) window.scrollBy({ top: r.top - 90, behavior: behavior() });
+    else if (r.top < top) window.scrollBy({ top: r.top - top - 8, behavior: behavior() });
   };
+  // 다 하면 '아래 다음을 눌러 주세요' → 그 '다음' 버튼이 아래 메뉴에 가리지 않게 올려 준다
+  const showNext = () => setTimeout(() => {
+    const nx = [...document.querySelectorAll<HTMLElement>("main button")].find(b => !b.closest("[data-testid=phone-sim]") && !!b.textContent?.trim().startsWith("다음"));
+    const nav = document.querySelector("nav[aria-label='주 메뉴']")?.getBoundingClientRect().top ?? innerHeight, r = nx?.getBoundingClientRect();
+    if (r && r.bottom > nav - 12) window.scrollBy({ top: r.bottom - nav + 24, behavior: behavior() });
+  }, 400);
   useEffect(() => { const el = box.current; if (!el) return;
     const a = setTimeout(() => el.scrollIntoView({ block: "nearest", behavior: behavior() }), 250);
     const b = setTimeout(reveal, 800), c = setTimeout(reveal, 1700);   // 처음 열 때(자료 받는 중) 늦게 자리 잡는 경우까지
@@ -37,7 +45,7 @@ export function PhoneSim({ scenes, onDone, label }: { scenes: Scene[]; onDone?: 
   const ok = () => {
     sfx("press"); setMiss(null); setWhy(null);
     if (i + 1 < scenes.length) setI(i + 1);
-    else { setDone(true); sfx("success"); say("잘하셨어요! 아래 '다음'을 눌러 주세요."); onDone?.(); }
+    else { setDone(true); sfx("success"); say("잘하셨어요! 아래 '다음'을 눌러 주세요."); onDone?.(); showNext(); }
   };
   // 틀린 곳: 그 자리에 정해 둔 설명(why)이 있으면 그걸(예: 가짜 은행 앱, 1234 같은 쉬운 비밀번호), 없으면 '반짝이는 곳' 안내
   const wrong = (id: string) => {
@@ -50,12 +58,13 @@ export function PhoneSim({ scenes, onDone, label }: { scenes: Scene[]; onDone?: 
   return (
     <div ref={box} className="scroll-mb-28 scroll-mt-20 space-y-3" data-testid="phone-sim" data-scene={i} data-done={done || undefined}
       onClickCapture={() => setTimeout(reveal, 350)}>
-      <div className={cn("flex items-start gap-2 rounded-2xl p-3 text-[1.02rem] font-bold leading-relaxed", done ? "bg-teal-soft text-[#0a524c]" : why ? "bg-coral-soft text-[#8e2a14]" : "bg-honey-soft text-[#6b4600]")} role="status" data-testid="sim-hint">
+      {/* 휴대폰 화면을 누르다 보면 위의 안내(할 일·틀린 이유·잘하셨어요)가 화면 밖으로 밀렸다(2026-11-29 시연) → 머리글 아래에 붙인다 */}
+      <div ref={hint} className={cn("sticky top-[var(--hdr,73px)] z-20 flex items-start gap-2 rounded-2xl p-3 text-[1.02rem] font-bold leading-relaxed shadow-card ring-1 ring-black/5", done ? "bg-teal-soft text-[#0a524c]" : why ? "bg-coral-soft text-[#8e2a14]" : "bg-honey-soft text-[#6b4600]")} role="status" data-testid="sim-hint">
         {done ? <CheckCircle size={24} weight="fill" className="mt-0.5 shrink-0" /> : <HandTap size={24} weight="fill" className="mt-0.5 shrink-0" />}
         <span>{done ? "잘하셨어요! 아래 '다음'을 눌러 주세요." : why ? <>{why} <b className="font-extrabold">반짝이는 곳을 눌러 보세요.</b></> : s.hint}</span>
       </div>
       <div className="mx-auto w-full max-w-[340px] rounded-[2.4rem] bg-[#1c1916] p-2 shadow-lift" aria-label={`${label} 연습 화면`}>
-        <div className={cn("relative flex h-[26.5rem] flex-col overflow-hidden rounded-[2rem]", bg(s))} style={s.k === "free" ? { background: s.bg } : undefined}>
+        <div className={cn("relative flex h-[clamp(18rem,calc(100svh-var(--hdr,73px)-var(--nav,95px)-9rem),26.5rem)] flex-col overflow-hidden rounded-[2rem]", bg(s))} style={s.k === "free" ? { background: s.bg } : undefined}>
           <StatusBar dark={darkBar} />
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={i} className="relative flex min-h-0 flex-1 flex-col" initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -60, opacity: 0 }} transition={{ duration: 0.22 }}>

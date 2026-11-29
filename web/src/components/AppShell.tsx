@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { House, HandPointing, GraduationCap, Robot, UserCircle, SpeakerHigh, Siren } from "@phosphor-icons/react";
@@ -19,9 +20,18 @@ export function AppShell() {
   const title = TITLE[loc.pathname] ?? (loc.pathname.startsWith("/classroom") ? (loc.pathname.endsWith("/cert") ? "수료증" : "배움 교실")
     : loc.pathname.startsWith("/tv") ? "안심이 TV" : loc.pathname.startsWith("/sos") ? "지금 도와드릴게요" : loc.pathname.startsWith("/cook") ? "절기 요리 놀이" : "꿈결 안심 마을");
   const inSos = loc.pathname.startsWith("/sos");
+  // 머리글·아래 메뉴의 실제 높이(글자 크게 설정·아이폰 노치에 따라 달라짐)를 CSS 변수로: 위에 붙는 카드(--hdr)·아래 띠(--nav)가 가려지지 않게(2026-11-29)
+  const hdr = useRef<HTMLElement>(null), nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const set = () => { const s = document.documentElement.style;
+      if (hdr.current) s.setProperty("--hdr", `${Math.round(hdr.current.getBoundingClientRect().height)}px`);
+      if (nav.current) s.setProperty("--nav", `${Math.round(nav.current.getBoundingClientRect().height)}px`); };
+    set(); const ro = new ResizeObserver(set); hdr.current && ro.observe(hdr.current); nav.current && ro.observe(nav.current);
+    return () => ro.disconnect();
+  }, []);
   return (
     <div className="mx-auto flex min-h-dvh max-w-[560px] flex-col">
-      <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line/60 bg-paper/80 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-xl">
+      <header ref={hdr} className="sticky top-0 z-30 flex items-center gap-2 border-b border-line/60 bg-paper/80 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur-xl">
         {/* 360px 휴대폰에서 '꿈결 안심 …'으로 잘렸다(2026-11-29) → 좁은 화면에선 글자를 조금 줄인다 */}
         <h1 className="min-w-0 flex-1 truncate text-[clamp(1rem,5vw,1.25rem)] font-extrabold tracking-tight">{title}</h1>
         {!inSos && <Link to="/sos" className="flex min-h-12 items-center gap-1.5 rounded-full bg-danger px-4 text-[0.85rem] font-extrabold text-white shadow-[0_4px_0_#8e1c1c] active:translate-y-0.5" aria-label="혹시 사기를 당했어요? 지금 도움 받기">
@@ -39,7 +49,7 @@ export function AppShell() {
         </motion.main>
       </AnimatePresence>
 
-      <nav aria-label="주 메뉴" className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[560px] border-t border-line/70 bg-white/90 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl">
+      <nav ref={nav} aria-label="주 메뉴" className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[560px] border-t border-line/70 bg-white/90 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl">
         <ul className="grid grid-cols-5">
           {TABS.map(({ to, label, icon: I, also }) => (
             <li key={to}>

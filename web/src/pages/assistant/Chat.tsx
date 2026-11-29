@@ -99,7 +99,20 @@ export default function Chat({ mode }: { mode: "auto" | "companion" }) {
   const add = (who: Msg["who"], node: React.ReactNode) => { const id = ++idRef.current; setMsgs(m => [...m, { id, who, node }]); return id; };
   const drop = (id: number) => setMsgs(m => m.filter(x => x.id !== id));
   const update = (id: number, node: React.ReactNode) => setMsgs(m => m.map(x => (x.id === id ? { ...x, node } : x)));
-  useEffect(() => { end.current?.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [msgs.length]);
+  // 대답이 길어지면(생각하는 중 → 답, 카드 추가) 화면 아래로 생겨 안 보이거나, 맨 끝에 맞추느라 대답 첫 줄이 위로 지나갔다(2026-11-29 시연).
+  // → 내 마지막 질문 다음부터(대답 묶음) 볼 수 있는 만큼 올리되, 대답의 첫 줄은 머리글 아래에 남긴다. 아래 입력창·메뉴 높이만큼은 비운다.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const all = [...document.querySelectorAll<HTMLElement>("main [data-msg]")]; if (!all.length) return;
+      let k = all.length - 1; while (k > 0 && all[k].dataset.msg !== "me") k--;
+      const first = all[all.length - 1].dataset.msg === "me" ? all[all.length - 1] : all[Math.min(k + 1, all.length - 1)], last = all[all.length - 1];
+      const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 12;
+      const bottom = innerHeight - (end.current ? parseFloat(getComputedStyle(end.current).scrollMarginBottom) || 0 : 0);
+      const dy = Math.min(last.getBoundingClientRect().bottom - bottom, first.getBoundingClientRect().top - top);
+      if (dy > 4) scrollBy({ top: dy, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [msgs]);
 
   const send = (raw: string) => {
     const q = raw.trim().slice(0, 300); if (!q || busy) return;

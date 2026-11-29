@@ -138,7 +138,7 @@ export default function ScamPlay() {
               {turn.hint && <FbBox fb={{ label: "neutral", text: turn.hint }} />}
             </div>}
             {/* 끊기는 언제나 보이게(아래 메뉴 바로 위에 붙음, AC-06) */}
-            <div className="sticky bottom-[calc(88px+env(safe-area-inset-bottom))] z-20 -mx-4 bg-gradient-to-t from-paper from-70% to-transparent px-4 pb-2 pt-5">{/* 뒤에 깔린 띠: 잘린 글자가 비치지 않게 */}
+            <div className="sticky bottom-[var(--nav,95px)] z-20 -mx-4 bg-gradient-to-t from-paper from-70% to-transparent px-4 pb-2 pt-5">{/* 뒤에 깔린 띠: 잘린 글자가 비치지 않게 */}
               <Button data-testid="hangup" variant="danger" className="w-full shadow-lift" disabled={busy} onClick={() => callTurn(99)}><PhoneX size={28} weight="fill" />끊고 직접 확인하기</Button>
             </div>
             <details className="rounded-2xl bg-white p-4 ring-1 ring-line"><summary className="flex min-h-11 cursor-pointer items-center gap-2 text-[0.92rem] font-extrabold text-sub"><Cube size={20} />AI가 어떻게 움직이는지 보기 (발표용)</summary>

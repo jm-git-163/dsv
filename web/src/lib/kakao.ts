@@ -18,13 +18,26 @@ export function kakaoReady(): Promise<boolean> {
   })).catch(() => false);
   return ready;
 }
+// 카톡 미리보기 카드는 그림을 정사각형 가까이로 잘라 보여 준다 → 세로로 긴 성적표(1080×1350)는 아래가 잘렸다(2026-11-29 시연).
+// 카톡으로 보낼 때만 그림 전체가 들어가는 정사각형(여백 채움)으로 바꿔 올린다.
+async function toSquare(file: File): Promise<File> {
+  try {
+    const bmp = await createImageBitmap(file), S = Math.max(bmp.width, bmp.height);
+    if (bmp.width === bmp.height) return file;
+    const c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d")!;
+    x.fillStyle = "#FFF6EE"; x.fillRect(0, 0, S, S); x.drawImage(bmp, (S - bmp.width) / 2, (S - bmp.height) / 2);
+    const b = await new Promise<Blob | null>(r => c.toBlob(r, "image/png"));
+    return b ? new File([b], file.name, { type: "image/png" }) : file;
+  } catch { return file; }
+}
 export async function kakaoShareImage(file: File, title: string, desc: string): Promise<KakaoResult> {
   if (!(await kakaoReady())) return { ok: false, reason: lastErr || "no_key" };
   try {
+    file = await toSquare(file);
     const up = await K().Share.uploadImage({ file: [file] });
     const url = up?.infos?.original?.url; if (!url) return { ok: false, reason: "upload_failed" };
     const link = { mobileWebUrl: location.origin, webUrl: location.origin };
-    K().Share.sendDefault({ objectType: "feed", content: { title, description: desc, imageUrl: url, link }, buttons: [{ title: "꿈결 안심 마을 가 보기", link }] });
+    K().Share.sendDefault({ objectType: "feed", content: { title, description: desc, imageUrl: url, imageWidth: 800, imageHeight: 800, link }, buttons: [{ title: "꿈결 안심 마을 가 보기", link }] });
     return { ok: true };
   } catch (e: any) {
     const code = String(e?.code ?? e?.status ?? e?.error ?? ""), msg = String(e?.msg || e?.message || e || "");
